@@ -208,3 +208,44 @@ other-artist and listenability runs used native rates in place.
   raw JSON where applicable.
 
 A paper PDF will follow. Many boffins died to bring us this information.
+
+## Examples
+
+Install: `pip install numpy scipy` (Python 3.10+).
+
+Embed a message (stormtrooper preset — survives MP3 320k, detectable):
+
+    python3 deathstar.py embed master.wav --preset stormtrooper \
+        --key rebellion-key --message "Death Star plans!!" --out stego.wav
+
+Decode it (same preset, same key — CRC validates, wrong key fails clean):
+
+    python3 deathstar.py extract stego.wav --preset stormtrooper --key rebellion-key
+    # Death Star plans!!
+
+Stealth embed (darthvader — near-undetectable, lossless only, fragile):
+
+    python3 deathstar.py embed master.wav --preset darthvader \
+        --key rebellion-key --message "Death Star plans!!" --out stego.wav
+    python3 deathstar.py extract stego.wav --preset darthvader --key rebellion-key
+
+Ride-proof embed (grandmoff — survives gain rides):
+
+    python3 deathstar.py embed master.wav --preset grandmoff \
+        --key rebellion-key --message "Death Star plans!!" --out stego.wav
+
+Capacity embed (moff — threshold strong, gain-search decoder):
+
+    python3 deathstar.py embed master.wav --preset moff \
+        --key rebellion-key --message "Death Star plans!!" --out stego.wav
+    python3 deathstar.py extract stego.wav --preset moff --key rebellion-key
+
+Custom parameters (any option overrides the preset individually):
+
+    python3 deathstar.py embed master.wav --preset stormtrooper --ratio-db 1.0 \
+        --win-ms 50 --key rebellion-key --message-file plans.txt --out stego.wav
+    python3 deathstar.py extract stego.wav --preset stormtrooper --ratio-db 1.0 \
+        --win-ms 50 --key rebellion-key
+
+Notes: encode AFTER final mastering/dither; lossless delivery except
+stormtrooper, which survives MP3 320k. Key travels out of band.
