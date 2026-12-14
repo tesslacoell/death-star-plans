@@ -1,66 +1,210 @@
 # Could We Transmit the Plans to the Death Star Over Bandcamp?
 
-**Short answer: yes — but only the coordinates, not the blueprints, and only in the lossless download.**
+**Short answer: yes — but only the coordinates, not the blueprints.
+Lossless is the safe channel; one mode also survives MP3 320k.**
 
 A four-minute track carries a few dozen bytes this way: a key, a hash, a
 seed, a pointer. The plans themselves would need an album, and patience.
-Streaming destroys the message; the FLAC/WAV download preserves it
-bit-exact. Lossy codecs are not a bug in the scheme — they are its
-self-destruct mechanism.
+The FLAC/WAV download preserves the message bit-exact. Streaming bitrates
+destroy it — except differential weak mode, which rides through MP3
+320 kbps and is detectable by design. Mode follows the adversary.
 
 ## What this is
 
 A proof of concept for hiding a message in the *dynamics* of music —
 not in LSBs, not in echo or spread spectrum, but in whether short
 windows of the track sit just above or just below an exact amplitude
-threshold. Selection of which windows carry message bits is keyed
-(HMAC-SHA256, key transmitted out of band) and the remaining windows
-carry chaff, in the spirit of Rivest's winnow-and-chaff: an analyst can
-detect that *something* is embedded, but without the key the threshold
-crossings are just noise.
+threshold, or which of two adjacent windows is louder. Selection of
+which windows carry message bits is keyed (HMAC-SHA256, key transmitted
+out of band) and the remaining windows carry chaff, in the spirit of
+Rivest's winnow-and-chaff: an analyst can detect that *something* is
+embedded, but without the key the crossings are just noise. Detection
+is not decoding.
 
-Two encoding schemes are implemented:
+Two encoding schemes, one unified tool (`deathstar.py`):
 
-- **Threshold** (`dynstego.py`) — each selected 100 ms window's peak is
-  nudged to a margin above or below a threshold set at the carrier's
-  median window peak. Candidate windows are restricted to a ±3 dB band
-  around the threshold so quiet intros are never gain-ridden. The
-  decoder searches static gain offsets (±3 dB, CRC as oracle), so
-  level changes in distribution don't kill the payload.
+- **Threshold** — each selected window's peak (or RMS) is nudged to a
+  margin above or below a threshold set at the carrier's median window
+  statistic. Candidate windows are restricted to a ±3 dB band around
+  the threshold so quiet intros are never gain-ridden. The decoder
+  searches static gain offsets (±3 dB, CRC as oracle), so level changes
+  in distribution don't kill the payload.
 - **Differential** — each bit is which of two adjacent windows is
-  louder. Candidate pairs (peak ratio within 2 dB) are forced to a
-  ±1 dB ratio; a guard band pushes near-edge pairs out to 3 dB so the
-  candidate set can't drift. Gain — static or riding — cancels in the
-  comparison. Quieter, more robust, ~20% less capacity.
+  louder. Candidate pairs (peak ratio within a bound) are forced to a
+  target ratio, geometric-mean preserving; an optional guard band
+  pushes near-edge pairs outward so the candidate set can't drift
+  under gain rides. Gain — static or riding — cancels in the
+  comparison. Quieter than threshold, and the weak mode survives
+  MP3 320k.
 
-Both have weak modes (exact fixed margins, uniform chaff — trivially
-detectable, deliberately) and strong modes (distribution-matched
-margins sampled from the carrier's own statistics, temporally
-correlated Markov chaff, smoothed gain envelopes with verify-and-repair).
+Modes: **weak** (exact fixed margins/ratios, uniform chaff —
+trivially detectable, deliberately, codec-proof), **strong**
+(distribution-matched magnitudes sampled from the carrier's own
+statistics, chaff variants, smoothed gain envelopes with
+verify-and-repair), and **stealth** (differential only: no forced
+chaff, guard band off, touch-only-flips, payload-only, preserved
+magnitudes — classifier AUC ~0.54, near chance, but fragile).
 
-## How it works
+The original single-scheme modules (`dynstego.py`,
+`dynstego_differential.py`) are kept unchanged for report-level
+reproducibility. `deathstar.py` consolidates them with every measured
+option exposed.
 
-1. Encode **after** final mastering and dither, as the last step.
-   Mastering changes dynamics by nature and destroys embedded payloads;
-   measured, not assumed.
-2. Windows are 100 ms, statistic is window peak (RMS tested; peak wins
-   on masters, where the threshold sits at the ceiling).
-3. Framing is magic + length + payload + CRC32. Capacity on real
-   masters runs 300–800 bits per track depending on scheme and carrier.
-4. Decode needs the key and the threshold; everything else is derived
-   from the received file.
+## Install
+
+Python 3 with NumPy and SciPy only. ffmpeg is optional, for format
+conversion and reproducing the codec transforms.
+
+```sh
+python3 -m venv .venv
+.venv/bin/pip install numpy scipy
+.venv/bin/python deathstar.py --help
+```
+
+The tool reads and writes WAV. Convert FLAC/MP3/etc. to WAV first
+(`ffmpeg -i in.flac in.wav`); encode **after** final mastering and
+dither, as the last step — mastering changes dynamics by nature and
+destroys embedded payloads (measured, not assumed).
+
+## Presets
+
+Explicit options override preset values individually. Extract with the
+same preset/options used to embed.
+
+| Preset | Configuration | Use / tradeoff |
+|---|---|---|
+| `ctf` (default) | differential weak, ratio 1.5 dB, cand 2.5, guard 3.5, density 1/2, 100 ms | Survives MP3 320k (8/8 own corpus, 6/6 other-artist); spike-detectable — the clue trail. Decoder public, key is the puzzle. |
+| `empire` | differential stealth: chaff none, guard off, touch flips, payload-only, preserve magnitudes, density 1/2 | Stealthiest measured (AUC 0.541), quietest nulls; fragile to gain rides and dither. Lossless only. |
+| `robust` | differential strong, chaff tuned, guard on, density 1/2 | Survives static ±3 dB and gain rides; detectable (AUC 1.000). |
+| `capacity` | threshold strong, density 1/4, band ±3 dB, margin 0.5, gain-search ±3 dB | Most bits; stealthiest threshold mode (AUC 0.754); audible to a trained ear. Record the printed `thresh_db` for extract. |
+
+```sh
+# CTF / MP3-surviving
+deathstar.py embed in.wav --preset ctf --key "$KEY" \
+  --message 'flag{...}' --out out.wav
+deathstar.py extract out.wav --preset ctf --key "$KEY"
+
+# Stealth / robust
+deathstar.py embed in.wav --preset empire --key "$KEY" \
+  --message-file msg.bin --out out.wav
+deathstar.py extract out.wav --preset empire --key "$KEY" --out msg.bin
+
+# Capacity: note the printed thresh_db, pass it back at extract
+deathstar.py embed in.wav --preset capacity --key "$KEY" \
+  --message 'Death Star plans!!' --out out.wav
+deathstar.py extract out.wav --preset capacity --key "$KEY" \
+  --thresh-db -1.0159
+```
+
+Embed prints the resolved configuration, capacity in bits, framed
+size, threshold (threshold scheme), null level and peak. Wrong key or
+mismatched options fail CRC and exit non-zero. `--key-file` and
+`--message-file` take exact bytes (key file: trailing newline stripped).
+
+## Options
+
+All measured knobs are exposed; `deathstar.py embed --help` is the
+full list. Highlights:
+
+- `--scheme {threshold,differential}`, `--mode {weak,strong,stealth}`
+- `--win-ms` — window size (default 100; swept 25–500, see
+  `window-size-report-2026-12-14.md`)
+- `--density 1/2` / `--density-den 2` — selection density
+- Differential: `--ratio-db` (candidate bound = ratio+1 and guard =
+  ratio+2 unless `--cand-db`/`--guard-db` override), `--guard
+  {on,off,sampled}`, `--chaff {markov,tuned,carrier,none}`,
+  `--mag-floor`/`--mag-cap` (strong magnitude sampling; floor 0 =
+  untruncated), `--mag-mode {sample,preserve}`, `--touch
+  {all,flips}`, `--payload-only`, `--min-peak-db`
+- Threshold: `--statistic {peak,rms}`, `--channels {max,per,mid}`,
+  `--margin-db`, `--thresh-db` (default median-derived, printed),
+  `--candidate-band-db` (default 3, or `none`), `--max-nudge-db`,
+  `--gain-search-db`/`--gain-step-db` (decoder; 0 disables search)
+- `--out-format {preserve,float32,float64}` — preserve keeps the input
+  dtype and integer output clips at 0 dBFS (warned); float32 is
+  recommended for masters whose embedded peaks exceed 0 dBFS.
 
 ## Measured results (2026-12-14)
 
-- 8-track corpus (3 premasters, 5 masters), both schemes, weak and
-  strong: bit-exact decode everywhere.
-- Survives: FLAC, 16-bit TPDF dither, integer clipping, sample-rate
-  conversion, static gain (threshold, via search), gain rides
-  (differential, ±6 dB/30 s).
-- Destroyed by: MP3/AAC/Opus at every bitrate tested, embed-then-master.
+- 8-track own corpus (3 premasters, 5 masters) + 6 other-artist
+  lossless carriers: bit-exact decode in every configuration tested;
+  the scheme is not fitted to one mastering signature.
+- Survives: FLAC, 16-bit TPDF dither, integer clipping (carrier-
+  dependent), sample-rate conversion, static gain (threshold via
+  search; differential natively), gain rides (differential guarded,
+  ±6 dB/30 s), MP3 320k (differential weak ratio 1.0/1.5 only).
+- Destroyed by: MP3 ≤192k reliably, AAC/Opus, embed-then-master,
+  threshold gain rides, strong/stealth under lossy codecs.
+- Steganalysis (leave-one-track-out classifier): threshold weak AUC
+  0.999, threshold strong 0.754, differential weak/strong 1.000,
+  differential stealth (guard-none) 0.541. Detection ≠ decoding;
+  content stays key-bound in every mode.
 - Audibility (mastering engineer's ears): threshold-strong is audible
-  to a trained ear though the music survives; differential sounds
-  decent on premasters and pretty good on masters.
+  though the music survives; differential weak sounds like "an
+  inferior (not necessarily bad) master"; stealth variants sound
+  "pretty good". Not transparent; survivable, with plausible
+  deniability as a mediocre master.
+- Capacity: roughly 270–800 bits per track at 100 ms depending on
+  scheme/carrier; framing (magic+length+CRC32) costs 72 bits.
 
-Full spec, robustness matrix, and corpus results are in this repo.
+## Reproducing the reports
+
+Audio carriers are not in this repo (they are commercial masters and
+premaster work). Exact table values require the original carriers;
+the parameters, message (`Death Star plans!!`, 18 B unless a report
+says otherwise) and key (`rebellion-key`) below reproduce the method
+on any lossless carrier, and the findings generalize across the
+14 carriers tested. Sandbox corpus copies were 44.1 kHz float WAV;
+other-artist and listenability runs used native rates in place.
+
+- **Threshold corpus + robustness matrix**
+  (`robustness-matrix-2026-12-14.md`):
+  `--scheme threshold --mode {weak,strong} --density 1/4
+  --candidate-band-db 3 --margin-db 0.5 --chaff markov
+  --max-nudge-db {3.5 weak, 6 strong}`; threshold is the printed
+  median-derived value. The matrix's gain FAIL rows predate the
+  gain-search decoder — reproduce them with `--gain-search-db 0`;
+  with the default search those rows PASS. Codec/dither/SRC transforms
+  via ffmpeg (e.g. `ffmpeg -i out.wav -b:a 320k out.mp3`, decode back
+  to WAV, then extract with the same options).
+- **Differential corpus** (`differential-report-2026-12-14.md`):
+  `--scheme differential --mode weak --ratio-db 1.0` and
+  `--mode strong --chaff markov` (density 1/2, guard on).
+- **MP3 hardening** (`mp3-hardening-report-2026-12-14.md`):
+  differential weak at `--ratio-db {1.0,1.5,2.0}` (candidate/guard
+  bounds follow automatically), ffmpeg MP3 320k/192k round-trip,
+  extract at the same ratio. Ratio 1.5 = `--preset ctf`.
+- **Chaff variants** (`chaff-variants-report-2026-12-14.md`):
+  differential strong with `--chaff {tuned,carrier,none}`;
+  `--preset robust` is the tuned variant.
+- **Other-artists corpus** (`other-artists-corpus-2026-12-14.md`):
+  threshold weak/strong as above; differential `--preset ctf` and
+  `--preset robust`.
+- **Steganalysis classifier** (`steganalysis-classifier-2026-12-14.md`,
+  script `steganalysis_classifier.py`): leave-one-track-out logistic
+  regression on 30 s segment features; needs clean + embedded WAVs
+  per track (listenability set, not in repo).
+- **Detection fixes** (`detection-fixes-report-2026-12-14.md`, script
+  `detection_fixes_sweep.py`): variant table maps to options, e.g.
+  kitchen guard-none = `--mode strong --chaff none --mag-floor 0
+  --guard off --touch flips --payload-only`; preserve-flips
+  guard-none adds `--mag-mode preserve` and is `--preset empire`.
+- **Window size** (`window-size-report-2026-12-14.md`, script
+  `window_sweep.py`): `--win-ms {25,50,100,200,250,500}` per scheme;
+  100 ms is a good default, not magic.
+- **Spec and rulings**: `spec-2026-12-14.md`. **Prior art**:
+  `references.md` (Rivest chaffing-and-winnowing is the direct
+  ancestor; multi-threshold LSB is the nearest neighbor to
+  distinguish from).
+
+## Files
+
+- `deathstar.py` — unified tool (this README's subject)
+- `dynstego.py`, `dynstego_differential.py` — original modules, unchanged
+- `spec-2026-12-14.md`, `references.md`
+- Reports: robustness matrix, differential, MP3 hardening, chaff
+  variants, other-artists corpus, steganalysis classifier, detection
+  fixes, window size (all `*-2026-12-14.md`), with sweep scripts and
+  raw JSON where applicable.
+
 A paper PDF will follow. Many boffins died to bring us this information.
