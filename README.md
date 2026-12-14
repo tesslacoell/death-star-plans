@@ -73,30 +73,30 @@ same preset/options used to embed.
 
 | Preset | Configuration | Use / tradeoff |
 |---|---|---|
-| `ctf` (default) | differential weak, ratio 1.5 dB, cand 2.5, guard 3.5, density 1/2, 100 ms | Survives MP3 320k (8/8 own corpus, 6/6 other-artist); spike-detectable — the clue trail. Decoder public, key is the puzzle. |
-| `empire` | differential stealth: chaff none, guard off, touch flips, payload-only, preserve magnitudes, density 1/2 | Stealthiest measured (AUC 0.541), quietest nulls; fragile to gain rides and dither. Lossless only. |
-| `robust` | differential strong, chaff tuned, guard on, density 1/2 | Survives static ±3 dB and gain rides; detectable (AUC 1.000). |
-| `capacity` | threshold strong, density 1/4, band ±3 dB, margin 0.5, gain-search ±3 dB | Most bits; stealthiest threshold mode (AUC 0.754); audible to a trained ear. Record the printed `thresh_db` for extract. |
+| `stormtrooper` (default) | differential weak, ratio 1.5 dB, cand 2.5, guard 3.5, density 1/2, 100 ms | Survives MP3 320k (8/8 own corpus, 6/6 other-artist); spike-detectable — the clue trail. Decoder public, key is the puzzle. |
+| `darthvader` | differential stealth: chaff none, guard off, touch flips, payload-only, preserve magnitudes, density 1/2 | Stealthiest measured (AUC 0.541), quietest nulls; fragile to gain rides and dither. Lossless only. |
+| `grandmoff` | differential strong, chaff tuned, guard on, density 1/2 | Survives static ±3 dB and gain rides; detectable (AUC 1.000). |
+| `moff` | threshold strong, density 1/4, band ±3 dB, margin 0.5, gain-search ±3 dB | Most bits; stealthiest threshold mode (AUC 0.754); audible to a trained ear. Record the printed `thresh_db` for extract. |
 
 ```sh
 # CTF / MP3-surviving
-deathstar.py embed in.wav --preset ctf --key "$KEY" \
+deathstar.py embed in.wav --preset stormtrooper --key "$KEY" \
   --message 'flag{...}' --out out.wav
-deathstar.py extract out.wav --preset ctf --key "$KEY"
+deathstar.py extract out.wav --preset stormtrooper --key "$KEY"
 
-# Stealth / robust
-deathstar.py embed in.wav --preset empire --key "$KEY" \
+# Stealth / grandmoff
+deathstar.py embed in.wav --preset darthvader --key "$KEY" \
   --message-file msg.bin --out out.wav
-deathstar.py extract out.wav --preset empire --key "$KEY" --out msg.bin
+deathstar.py extract out.wav --preset darthvader --key "$KEY" --out msg.bin
 
 # Capacity: note the printed thresh_db, pass it back at extract
-deathstar.py embed in.wav --preset capacity --key "$KEY" \
+deathstar.py embed in.wav --preset moff --key "$KEY" \
   --message 'Death Star plans!!' --out out.wav
-deathstar.py extract out.wav --preset capacity --key "$KEY" \
+deathstar.py extract out.wav --preset moff --key "$KEY" \
   --thresh-db -1.0159
 ```
 
-Embed prints the resolved configuration, capacity in bits, framed
+Embed prints the resolved configuration, moff in bits, framed
 size, threshold (threshold scheme), null level and peak. Wrong key or
 mismatched options fail CRC and exit non-zero. `--key-file` and
 `--message-file` take exact bytes (key file: trailing newline stripped).
@@ -157,8 +157,8 @@ on any lossless carrier, and the findings generalize across the
 14 carriers tested. Sandbox corpus copies were 44.1 kHz float WAV;
 other-artist and listenability runs used native rates in place.
 
-- **Threshold corpus + robustness matrix**
-  (`robustness-matrix-2026-12-14.md`):
+- **Threshold corpus + grandmoffness matrix**
+  (`grandmoffness-matrix-2026-12-14.md`):
   `--scheme threshold --mode {weak,strong} --density 1/4
   --candidate-band-db 3 --margin-db 0.5 --chaff markov
   --max-nudge-db {3.5 weak, 6 strong}`; threshold is the printed
@@ -173,13 +173,13 @@ other-artist and listenability runs used native rates in place.
 - **MP3 hardening** (`mp3-hardening-report-2026-12-14.md`):
   differential weak at `--ratio-db {1.0,1.5,2.0}` (candidate/guard
   bounds follow automatically), ffmpeg MP3 320k/192k round-trip,
-  extract at the same ratio. Ratio 1.5 = `--preset ctf`.
+  extract at the same ratio. Ratio 1.5 = `--preset stormtrooper`.
 - **Chaff variants** (`chaff-variants-report-2026-12-14.md`):
   differential strong with `--chaff {tuned,carrier,none}`;
-  `--preset robust` is the tuned variant.
+  `--preset grandmoff` is the tuned variant.
 - **Other-artists corpus** (`other-artists-corpus-2026-12-14.md`):
-  threshold weak/strong as above; differential `--preset ctf` and
-  `--preset robust`.
+  threshold weak/strong as above; differential `--preset stormtrooper` and
+  `--preset grandmoff`.
 - **Steganalysis classifier** (`steganalysis-classifier-2026-12-14.md`,
   script `steganalysis_classifier.py`): leave-one-track-out logistic
   regression on 30 s segment features; needs clean + embedded WAVs
@@ -188,7 +188,7 @@ other-artist and listenability runs used native rates in place.
   `detection_fixes_sweep.py`): variant table maps to options, e.g.
   kitchen guard-none = `--mode strong --chaff none --mag-floor 0
   --guard off --touch flips --payload-only`; preserve-flips
-  guard-none adds `--mag-mode preserve` and is `--preset empire`.
+  guard-none adds `--mag-mode preserve` and is `--preset darthvader`.
 - **Window size** (`window-size-report-2026-12-14.md`, script
   `window_sweep.py`): `--win-ms {25,50,100,200,250,500}` per scheme;
   100 ms is a good default, not magic.
@@ -202,7 +202,7 @@ other-artist and listenability runs used native rates in place.
 - `deathstar.py` — unified tool (this README's subject)
 - `dynstego.py`, `dynstego_differential.py` — original modules, unchanged
 - `spec-2026-12-14.md`, `references.md`
-- Reports: robustness matrix, differential, MP3 hardening, chaff
+- Reports: grandmoffness matrix, differential, MP3 hardening, chaff
   variants, other-artists corpus, steganalysis classifier, detection
   fixes, window size (all `*-2026-12-14.md`), with sweep scripts and
   raw JSON where applicable.

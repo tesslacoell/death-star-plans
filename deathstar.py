@@ -562,10 +562,14 @@ STEALTH = dict(mode="stealth", ratio_db=1.0, cand_db=2.0, guard_db=3.0,
                payload_only=True, mag_mode="preserve")
 
 PRESETS = {
-    "ctf": dict(),  # BASE is the ctf configuration
-    "empire": dict(STEALTH),
+    "stormtrooper": dict(), "ctf": dict(),  # BASE is the ctf configuration
+    "darthvader": dict(STEALTH), "empire": dict(STEALTH),
+    "grandmoff": dict(mode="strong", ratio_db=1.0, cand_db=2.0, guard_db=3.0,
+                   chaff="tuned", guard="on"),
     "robust": dict(mode="strong", ratio_db=1.0, cand_db=2.0, guard_db=3.0,
                    chaff="tuned", guard="on"),
+    "moff": dict(scheme="threshold", mode="strong", density_den=4,
+                   candidate_band_db=3.0, margin_db=0.5, max_nudge_db=6.0),
     "capacity": dict(scheme="threshold", mode="strong", density_den=4,
                      chaff="markov", max_nudge_db=6.0),
 }
@@ -581,7 +585,7 @@ def resolve_config(explicit):
     if preset:
         cfg.update(PRESETS[preset])
     # Stealth mode brings its measured parameter set unless overridden.
-    if explicit.get("mode") == "stealth" and preset != "empire":
+    if explicit.get("mode") == "stealth" and preset not in ("empire", "darthvader"):
         for k, v in STEALTH.items():
             if k not in explicit:
                 cfg[k] = v
@@ -597,7 +601,7 @@ def resolve_config(explicit):
             cfg["guard_db"] = cfg["ratio_db"] + 2.0
     # Threshold scheme measured density is 1/4 of candidates.
     if cfg["scheme"] == "threshold" and "density_den" not in explicit \
-            and preset != "capacity":
+            and preset not in ("capacity", "moff"):
         cfg["density_den"] = 4
     return cfg
 
@@ -606,7 +610,7 @@ def validate(cfg, explicit):
     errs = []
     if cfg["scheme"] == "threshold" and cfg["mode"] == "stealth":
         errs.append("--mode stealth is differential-only "
-                    "(use --preset empire)")
+                    "(use --preset darthvader)")
     if cfg["win_ms"] <= 0:
         errs.append("--win-ms must be positive")
     if cfg["density_den"] < 1:
@@ -672,8 +676,8 @@ def parse_band(s):
 
 def add_options(p):
     s = argparse.SUPPRESS  # only options actually passed appear in vars()
-    p.add_argument("--preset", choices=["ctf", "empire", "robust",
-                                        "capacity"], default=s,
+    p.add_argument("--preset", choices=["stormtrooper", "moff", "grandmoff", "darthvader",
+                                        "ctf", "empire", "robust", "capacity"], default=s,
                    help="ctf: diff weak ratio1.5 (MP3 320k, detectable); "
                         "empire: diff stealth guard-none (AUC~0.54, "
                         "fragile); robust: diff strong tuned guard-on "
