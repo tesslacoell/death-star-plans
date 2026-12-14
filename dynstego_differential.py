@@ -92,7 +92,7 @@ def capacity(x, sr, win_ms=100, density_den=2):
     cand, _ = candidates(vals)
     return len(cand) // density_den
 
-def encode(x, sr, payload, key, win_ms=100, density_den=2, mode="weak"):
+def encode(x, sr, payload, key, win_ms=100, density_den=2, mode="weak", chaff="markov"):
     y = x.copy()
     if y.ndim == 1: y = y[:, None]
     vals, n, total = window_peaks(y, sr, win_ms)
@@ -105,7 +105,26 @@ def encode(x, sr, payload, key, win_ms=100, density_den=2, mode="weak"):
         for j in range(7, -1, -1): bits.append((byte >> j) & 1)
     if len(bits) > len(sel):
         raise ValueError(f"payload needs {len(bits)} bits, capacity {len(sel)}")
+    chaff_mode = chaff
     chaff = chaff_bits(key, pairs, mode)
+    if mode == "strong" and chaff_mode == "tuned":
+        signs = np.array([1.0 if ratio[p] >= 0 else -1.0 for p in cand])
+        ac = float(np.corrcoef(signs[:-1], signs[1:])[0, 1]) if len(signs) > 2 else 0.0
+        p_stay = min(0.95, max(0.05, (ac + 1) / 2))
+        stream = hmac_stream(key, b"diff-chaff-tuned", pairs)
+        bit = stream[0] & 1; chaff = []
+        for i in range(pairs):
+            if stream[i] / 255.0 > p_stay:
+                bit ^= 1
+            chaff.append(bit)
+    elif mode == "strong" and chaff_mode == "carrier":
+        pool_signs = [1 if ratio[p] >= 0 else 0 for p in range(pairs)
+                      if p not in cand_set and abs(ratio[p]) < 90]
+        stream = hmac_stream(key, b"diff-chaff-carrier", pairs * 4)
+        chaff = []
+        for i in range(pairs):
+            u = struct.unpack(">I", stream[i*4:i*4+4])[0]
+            chaff.append(pool_signs[u % len(pool_signs)] if pool_signs else 0)
     desired = {p: (bits[k] if k < len(bits) else chaff[p]) for k, p in enumerate(sel)}
     # strong: distribution-matched ratio magnitudes from candidate |ratio|
     pool = np.sort(np.abs(ratio[cand])); pool = pool[pool >= 0.3] if len(pool[pool >= 0.3]) else np.array([WEAK_RATIO_DB])
@@ -115,6 +134,8 @@ def encode(x, sr, payload, key, win_ms=100, density_den=2, mode="weak"):
         if vals[a] <= 0 or vals[b] <= 0: continue
         gm = np.sqrt(vals[a] * vals[b])
         if p in cand_set:
+            if mode == "strong" and chaff_mode == "none" and p not in desired:
+                continue
             want = desired.get(p, chaff[p])
             if mode == "strong":
                 r = hmac_stream(key, b"diff-ratio" + struct.pack(">Q", p), 2)
@@ -154,9 +175,13 @@ def encode(x, sr, payload, key, win_ms=100, density_den=2, mode="weak"):
             if v2[a] <= 0 or v2[b] <= 0: continue
             gm = np.sqrt(v2[a] * v2[b])
             if p in cand_set:
-                want = desired.get(p, chaff[p])
-                rr = 10 ** (0.5 / 20)
-                ta, tb = (gm * rr, gm / rr) if want else (gm / rr, gm * rr)
+                if mode == "strong" and chaff_mode == "none" and p not in desired:
+                    rr = 10 ** ((abs(ratio[p]) / 2) / 20)
+                    ta, tb = (gm * rr, gm / rr) if ratio[p] >= 0 else (gm / rr, gm * rr)
+                else:
+                    want = desired.get(p, chaff[p])
+                    rr = 10 ** (0.5 / 20)
+                    ta, tb = (gm * rr, gm / rr) if want else (gm / rr, gm * rr)
             else:
                 rr = 10 ** ((GUARD_DB / 2) / 20)
                 s = 1 if ratio[p] >= 0 else -1
@@ -183,13 +208,14 @@ def main():
         p.add_argument("--win-ms", type=float, default=100)
         p.add_argument("--density-den", type=int, default=2)
         p.add_argument("--mode", choices=["weak", "strong"], default="strong")
+        p.add_argument("--chaff", choices=["markov", "tuned", "carrier", "none"], default="markov")
     a = ap.parse_args()
     sr, data = wavfile.read(a.inp)
     x, dtype, scale = to_float(data)
     key = a.key.encode()
     if a.cmd == "embed":
         y = encode(x, sr, a.message.encode(), key, win_ms=a.win_ms,
-                   density_den=a.density_den, mode=a.mode)
+                   density_den=a.density_den, mode=a.mode, chaff=a.chaff)
         out = np.clip(y * scale, -scale, scale - 1).astype(dtype) if scale > 1 else y.astype(np.float32)
         wavfile.write(a.out, sr, out)
         print(f"embedded {len(a.message)} bytes ({a.mode}) -> {a.out}")
