@@ -1,0 +1,658 @@
+{
+  "none-d2-flips": {
+    "auc": 0.9979188345473465,
+    "per_track_auc": {
+      "whitelines-premaster": 1.0,
+      "whitelines-master": 1.0,
+      "nightclub-premaster": 1.0,
+      "sabrina-premaster": 1.0,
+      "golden-master": 1.0,
+      "more-master": 1.0,
+      "innocente-master": 1.0,
+      "digitalghost-master": 1.0
+    },
+    "per_track": {
+      "whitelines-premaster": {
+        "ok": true,
+        "cap": 629,
+        "null": -51.46294760932558,
+        "center": 0.037943696450428395,
+        "spike3": 0.1303549571603427,
+        "guardzone": 0.004283965728274173
+      },
+      "whitelines-master": {
+        "ok": true,
+        "cap": 785,
+        "null": -38.21674759453126,
+        "center": 0.37454100367197063,
+        "spike3": 0.02876376988984088,
+        "guardzone": 0.0006119951040391676
+      },
+      "nightclub-premaster": {
+        "ok": true,
+        "cap": 268,
+        "null": -43.27151734363608,
+        "center": 0.017641597028783658,
+        "spike3": 0.18012999071494892,
+        "guardzone": 0.002785515320334262
+      },
+      "sabrina-premaster": {
+        "ok": true,
+        "cap": 342,
+        "null": -45.564193237805945,
+        "center": 0.029814665592264304,
+        "spike3": 0.145044319097502,
+        "guardzone": 0.0024174053182917004
+      },
+      "golden-master": {
+        "ok": true,
+        "cap": 417,
+        "null": -39.896784640559886,
+        "center": 0.45652173913043476,
+        "spike3": 0.05533596837944664,
+        "guardzone": 0.001976284584980237
+      },
+      "more-master": {
+        "ok": true,
+        "cap": 404,
+        "null": -40.89469952752157,
+        "center": 0.5113378684807256,
+        "spike3": 0.023809523809523808,
+        "guardzone": 0.0
+      },
+      "innocente-master": {
+        "ok": true,
+        "cap": 780,
+        "null": -38.08797597252684,
+        "center": 0.4552929085303186,
+        "spike3": 0.0724563206577595,
+        "guardzone": 0.0020554984583761563
+      },
+      "digitalghost-master": {
+        "ok": true,
+        "cap": 304,
+        "null": -38.56803025465855,
+        "center": 0.4458161865569273,
+        "spike3": 0.05212620027434842,
+        "guardzone": 0.0013717421124828531
+      }
+    },
+    "mean_null": -41.99536202257072,
+    "mean_center": 0.29111370818023163,
+    "mean_spike3": 0.08600263124796412
+  },
+  "kitchen-d2": {
+    "auc": 0.8755202913631633,
+    "per_track_auc": {
+      "whitelines-premaster": 0.97,
+      "whitelines-master": 0.66,
+      "nightclub-premaster": 1.0,
+      "sabrina-premaster": 1.0,
+      "golden-master": 0.9444444444444444,
+      "more-master": 0.8,
+      "innocente-master": 0.8368055555555556,
+      "digitalghost-master": 0.8125
+    },
+    "per_track": {
+      "whitelines-premaster": {
+        "ok": true,
+        "cap": 629,
+        "null": -55.329753477742585,
+        "center": 0.04957160342717258,
+        "spike3": 0.0024479804161566705,
+        "guardzone": 0.06487148102815178
+      },
+      "whitelines-master": {
+        "ok": true,
+        "cap": 785,
+        "null": -45.32694619528919,
+        "center": 0.5006119951040392,
+        "spike3": 0.0,
+        "guardzone": 0.015299877600979192
+      },
+      "nightclub-premaster": {
+        "ok": true,
+        "cap": 268,
+        "null": -42.65794514779116,
+        "center": 0.02321262766945218,
+        "spike3": 0.008356545961002786,
+        "guardzone": 0.04271123491179202
+      },
+      "sabrina-premaster": {
+        "ok": true,
+        "cap": 342,
+        "null": -46.847208678985,
+        "center": 0.035455278001611606,
+        "spike3": 0.0016116035455278,
+        "guardzone": 0.035455278001611606
+      },
+      "golden-master": {
+        "ok": true,
+        "cap": 417,
+        "null": -42.92132875318531,
+        "center": 0.5879446640316206,
+        "spike3": 0.0009881422924901185,
+        "guardzone": 0.022727272727272728
+      },
+      "more-master": {
+        "ok": true,
+        "cap": 404,
+        "null": -45.37479419317354,
+        "center": 0.6405895691609977,
+        "spike3": 0.0,
+        "guardzone": 0.015873015873015872
+      },
+      "innocente-master": {
+        "ok": true,
+        "cap": 780,
+        "null": -42.48600375104651,
+        "center": 0.6002055498458376,
+        "spike3": 0.001541623843782117,
+        "guardzone": 0.01593011305241521
+      },
+      "digitalghost-master": {
+        "ok": true,
+        "cap": 304,
+        "null": -40.57060583862924,
+        "center": 0.5432098765432098,
+        "spike3": 0.0,
+        "guardzone": 0.03566529492455418
+      }
+    },
+    "mean_null": -45.189323254480314,
+    "mean_center": 0.37260014547299264,
+    "mean_spike3": 0.0018682370073699365
+  },
+  "kitchen-d4": {
+    "auc": 0.8969823100936525,
+    "per_track_auc": {
+      "whitelines-premaster": 0.98,
+      "whitelines-master": 0.71,
+      "nightclub-premaster": 1.0,
+      "sabrina-premaster": 1.0,
+      "golden-master": 0.9444444444444444,
+      "more-master": 0.8,
+      "innocente-master": 0.8263888888888888,
+      "digitalghost-master": 0.8125
+    },
+    "per_track": {
+      "whitelines-premaster": {
+        "ok": true,
+        "cap": 314,
+        "null": -55.81001153565066,
+        "center": 0.04895960832313342,
+        "spike3": 0.0024479804161566705,
+        "guardzone": 0.06487148102815178
+      },
+      "whitelines-master": {
+        "ok": true,
+        "cap": 392,
+        "null": -45.615625447997445,
+        "center": 0.50734394124847,
+        "spike3": 0.0,
+        "guardzone": 0.015299877600979192
+      },
+      "nightclub-premaster": {
+        "ok": true,
+        "cap": 134,
+        "null": -42.68279293354806,
+        "center": 0.025069637883008356,
+        "spike3": 0.008356545961002786,
+        "guardzone": 0.04271123491179202
+      },
+      "sabrina-premaster": {
+        "ok": true,
+        "cap": 171,
+        "null": -45.90132903599616,
+        "center": 0.0362610797743755,
+        "spike3": 0.0016116035455278,
+        "guardzone": 0.035455278001611606
+      },
+      "golden-master": {
+        "ok": true,
+        "cap": 208,
+        "null": -44.24447973938694,
+        "center": 0.5859683794466403,
+        "spike3": 0.0009881422924901185,
+        "guardzone": 0.022727272727272728
+      },
+      "more-master": {
+        "ok": true,
+        "cap": 202,
+        "null": -45.31332611542937,
+        "center": 0.6303854875283447,
+        "spike3": 0.0,
+        "guardzone": 0.015873015873015872
+      },
+      "innocente-master": {
+        "ok": true,
+        "cap": 390,
+        "null": -42.39862914763034,
+        "center": 0.5976361767728674,
+        "spike3": 0.001541623843782117,
+        "guardzone": 0.01593011305241521
+      },
+      "digitalghost-master": {
+        "ok": true,
+        "cap": 152,
+        "null": -41.178577884137766,
+        "center": 0.5404663923182441,
+        "spike3": 0.0013717421124828531,
+        "guardzone": 0.03429355281207133
+      }
+    },
+    "mean_null": -45.39309647997209,
+    "mean_center": 0.37151133791188545,
+    "mean_spike3": 0.002039704771430293
+  },
+  "tuned-d2-floor.05-guard-sampled": {
+    "auc": 0.9984391259105099,
+    "per_track_auc": {
+      "whitelines-premaster": 1.0,
+      "whitelines-master": 1.0,
+      "nightclub-premaster": 1.0,
+      "sabrina-premaster": 1.0,
+      "golden-master": 1.0,
+      "more-master": 1.0,
+      "innocente-master": 1.0,
+      "digitalghost-master": 1.0
+    },
+    "per_track": {
+      "whitelines-premaster": {
+        "ok": true,
+        "cap": 629,
+        "null": -48.09252934506422,
+        "center": 0.033659730722154224,
+        "spike3": 0.0024479804161566705,
+        "guardzone": 0.06487148102815178
+      },
+      "whitelines-master": {
+        "ok": true,
+        "cap": 785,
+        "null": -35.60565671573969,
+        "center": 0.16707466340269278,
+        "spike3": 0.0,
+        "guardzone": 0.015299877600979192
+      },
+      "nightclub-premaster": {
+        "ok": true,
+        "cap": 268,
+        "null": -38.904391540037246,
+        "center": 0.016713091922005572,
+        "spike3": 0.008356545961002786,
+        "guardzone": 0.04271123491179202
+      },
+      "sabrina-premaster": {
+        "ok": true,
+        "cap": 342,
+        "null": -41.053044100564584,
+        "center": 0.022562449637389202,
+        "spike3": 0.0016116035455278,
+        "guardzone": 0.035455278001611606
+      },
+      "golden-master": {
+        "ok": true,
+        "cap": 417,
+        "null": -35.70931756534225,
+        "center": 0.11857707509881422,
+        "spike3": 0.0009881422924901185,
+        "guardzone": 0.022727272727272728
+      },
+      "more-master": {
+        "ok": true,
+        "cap": 404,
+        "null": -37.02134286145926,
+        "center": 0.17687074829931973,
+        "spike3": 0.0,
+        "guardzone": 0.015873015873015872
+      },
+      "innocente-master": {
+        "ok": true,
+        "cap": 780,
+        "null": -34.023407201925096,
+        "center": 0.14696813977389517,
+        "spike3": 0.001541623843782117,
+        "guardzone": 0.01593011305241521
+      },
+      "digitalghost-master": {
+        "ok": true,
+        "cap": 304,
+        "null": -35.17446614417773,
+        "center": 0.17146776406035666,
+        "spike3": 0.0,
+        "guardzone": 0.03566529492455418
+      }
+    },
+    "mean_null": -38.19801943428876,
+    "mean_center": 0.10673670786457845,
+    "mean_spike3": 0.0018682370073699365
+  },
+  "kitchen-d2-untrunc": {
+    "auc": 0.8723985431841832,
+    "per_track_auc": {
+      "whitelines-premaster": 0.94,
+      "whitelines-master": 0.65,
+      "nightclub-premaster": 1.0,
+      "sabrina-premaster": 1.0,
+      "golden-master": 0.9444444444444444,
+      "more-master": 0.8,
+      "innocente-master": 0.8645833333333334,
+      "digitalghost-master": 0.8125
+    },
+    "per_track": {
+      "whitelines-premaster": {
+        "ok": true,
+        "cap": 629,
+        "null": -55.37043199656516,
+        "center": 0.05018359853121175,
+        "spike3": 0.0024479804161566705,
+        "guardzone": 0.06487148102815178
+      },
+      "whitelines-master": {
+        "ok": true,
+        "cap": 785,
+        "null": -46.27341749510243,
+        "center": 0.5140758873929009,
+        "spike3": 0.0,
+        "guardzone": 0.015299877600979192
+      },
+      "nightclub-premaster": {
+        "ok": true,
+        "cap": 268,
+        "null": -42.68589180233324,
+        "center": 0.02692664809656453,
+        "spike3": 0.008356545961002786,
+        "guardzone": 0.04271123491179202
+      },
+      "sabrina-premaster": {
+        "ok": true,
+        "cap": 342,
+        "null": -46.864805816276586,
+        "center": 0.037066881547139406,
+        "spike3": 0.0016116035455278,
+        "guardzone": 0.035455278001611606
+      },
+      "golden-master": {
+        "ok": true,
+        "cap": 417,
+        "null": -44.51734358127092,
+        "center": 0.633399209486166,
+        "spike3": 0.0009881422924901185,
+        "guardzone": 0.022727272727272728
+      },
+      "more-master": {
+        "ok": true,
+        "cap": 404,
+        "null": -47.26835904239695,
+        "center": 0.68140589569161,
+        "spike3": 0.0,
+        "guardzone": 0.017006802721088437
+      },
+      "innocente-master": {
+        "ok": true,
+        "cap": 780,
+        "null": -43.310183218885776,
+        "center": 0.6187050359712231,
+        "spike3": 0.0010277492291880781,
+        "guardzone": 0.01593011305241521
+      },
+      "digitalghost-master": {
+        "ok": true,
+        "cap": 304,
+        "null": -41.846403598955945,
+        "center": 0.5857338820301783,
+        "spike3": 0.0,
+        "guardzone": 0.03566529492455418
+      }
+    },
+    "mean_null": -46.01710456897338,
+    "mean_center": 0.39343712984337426,
+    "mean_spike3": 0.0018040026805456817
+  },
+  "kitchen-guard-none": {
+    "auc": 0.5482570239334027,
+    "per_track_auc": {
+      "whitelines-premaster": 0.525,
+      "whitelines-master": 0.53,
+      "nightclub-premaster": 0.5816326530612245,
+      "sabrina-premaster": 0.6015625,
+      "golden-master": 0.5416666666666666,
+      "more-master": 0.7,
+      "innocente-master": 0.5555555555555556,
+      "digitalghost-master": 0.75
+    },
+    "per_track": {
+      "whitelines-premaster": {
+        "ok": true,
+        "cap": 629,
+        "null": -58.36200372757885,
+        "center": 0.05324357405140759,
+        "spike3": 0.0024479804161566705,
+        "guardzone": 0.12484700122399021
+      },
+      "whitelines-master": {
+        "ok": true,
+        "cap": 785,
+        "null": -49.28200385508703,
+        "center": 0.51468788249694,
+        "spike3": 0.0,
+        "guardzone": 0.02386780905752754
+      },
+      "nightclub-premaster": {
+        "ok": true,
+        "cap": 268,
+        "null": -47.7458991939434,
+        "center": 0.027855153203342618,
+        "spike3": 0.008356545961002786,
+        "guardzone": 0.15691736304549675
+      },
+      "sabrina-premaster": {
+        "ok": true,
+        "cap": 342,
+        "null": -54.39845453676519,
+        "center": 0.0378726833199033,
+        "spike3": 0.0032232070910556,
+        "guardzone": 0.1385979049153908
+      },
+      "golden-master": {
+        "ok": true,
+        "cap": 417,
+        "null": -49.3114147171093,
+        "center": 0.6472332015810277,
+        "spike3": 0.001976284584980237,
+        "guardzone": 0.04743083003952569
+      },
+      "more-master": {
+        "ok": true,
+        "cap": 404,
+        "null": -50.748875032266774,
+        "center": 0.699546485260771,
+        "spike3": 0.0011337868480725624,
+        "guardzone": 0.023809523809523808
+      },
+      "innocente-master": {
+        "ok": true,
+        "cap": 780,
+        "null": -49.21326075156591,
+        "center": 0.6223021582733813,
+        "spike3": 0.0020554984583761563,
+        "guardzone": 0.041109969167523124
+      },
+      "digitalghost-master": {
+        "ok": true,
+        "cap": 304,
+        "null": -44.74439181134051,
+        "center": 0.6323731138545954,
+        "spike3": 0.0,
+        "guardzone": 0.04252400548696845
+      }
+    },
+    "mean_null": -50.47578795320712,
+    "mean_center": 0.4043892815051711,
+    "mean_spike3": 0.0023991629199555014
+  },
+  "preserve-flips": {
+    "auc": 0.8571800208116546,
+    "per_track_auc": {
+      "whitelines-premaster": 0.94,
+      "whitelines-master": 0.63,
+      "nightclub-premaster": 1.0,
+      "sabrina-premaster": 1.0,
+      "golden-master": 0.9444444444444444,
+      "more-master": 0.8,
+      "innocente-master": 0.8263888888888888,
+      "digitalghost-master": 0.8125
+    },
+    "per_track": {
+      "whitelines-premaster": {
+        "ok": true,
+        "cap": 629,
+        "null": -54.72528016262204,
+        "center": 0.04895960832313342,
+        "spike3": 0.0024479804161566705,
+        "guardzone": 0.06425948592411261
+      },
+      "whitelines-master": {
+        "ok": true,
+        "cap": 785,
+        "null": -46.36433020723703,
+        "center": 0.5214198286413708,
+        "spike3": 0.0,
+        "guardzone": 0.015299877600979192
+      },
+      "nightclub-premaster": {
+        "ok": true,
+        "cap": 268,
+        "null": -42.45836660186128,
+        "center": 0.025998142989786442,
+        "spike3": 0.008356545961002786,
+        "guardzone": 0.04271123491179202
+      },
+      "sabrina-premaster": {
+        "ok": true,
+        "cap": 342,
+        "null": -46.776783461695494,
+        "center": 0.0362610797743755,
+        "spike3": 0.0016116035455278,
+        "guardzone": 0.035455278001611606
+      },
+      "golden-master": {
+        "ok": true,
+        "cap": 417,
+        "null": -43.86793869129545,
+        "center": 0.6225296442687747,
+        "spike3": 0.0009881422924901185,
+        "guardzone": 0.022727272727272728
+      },
+      "more-master": {
+        "ok": true,
+        "cap": 404,
+        "null": -45.962637760956966,
+        "center": 0.6666666666666666,
+        "spike3": 0.0,
+        "guardzone": 0.017006802721088437
+      },
+      "innocente-master": {
+        "ok": true,
+        "cap": 780,
+        "null": -42.9143818710763,
+        "center": 0.6125385405960946,
+        "spike3": 0.0010277492291880781,
+        "guardzone": 0.01644398766700925
+      },
+      "digitalghost-master": {
+        "ok": true,
+        "cap": 304,
+        "null": -40.94248045460644,
+        "center": 0.5775034293552812,
+        "spike3": 0.0,
+        "guardzone": 0.03566529492455418
+      }
+    },
+    "mean_null": -45.501524901418875,
+    "mean_center": 0.3889846175769355,
+    "mean_spike3": 0.0018040026805456817
+  },
+  "preserve-flips-guard-none": {
+    "auc": 0.540582726326743,
+    "per_track_auc": {
+      "whitelines-premaster": 0.56,
+      "whitelines-master": 0.5,
+      "nightclub-premaster": 0.5612244897959183,
+      "sabrina-premaster": 0.6015625,
+      "golden-master": 0.5694444444444444,
+      "more-master": 0.66,
+      "innocente-master": 0.5243055555555556,
+      "digitalghost-master": 0.53125
+    },
+    "per_track": {
+      "whitelines-premaster": {
+        "ok": true,
+        "cap": 629,
+        "null": -57.160018368657546,
+        "center": 0.052019583843329255,
+        "spike3": 0.0024479804161566705,
+        "guardzone": 0.12484700122399021
+      },
+      "whitelines-master": {
+        "ok": true,
+        "cap": 785,
+        "null": -49.46572432090492,
+        "center": 0.52203182374541,
+        "spike3": 0.0,
+        "guardzone": 0.02386780905752754
+      },
+      "nightclub-premaster": {
+        "ok": true,
+        "cap": 268,
+        "null": -47.05480598693475,
+        "center": 0.02692664809656453,
+        "spike3": 0.008356545961002786,
+        "guardzone": 0.15691736304549675
+      },
+      "sabrina-premaster": {
+        "ok": true,
+        "cap": 342,
+        "null": -53.92197292919056,
+        "center": 0.037066881547139406,
+        "spike3": 0.0032232070910556,
+        "guardzone": 0.1385979049153908
+      },
+      "golden-master": {
+        "ok": true,
+        "cap": 417,
+        "null": -47.589979023872296,
+        "center": 0.6363636363636364,
+        "spike3": 0.001976284584980237,
+        "guardzone": 0.04743083003952569
+      },
+      "more-master": {
+        "ok": true,
+        "cap": 404,
+        "null": -48.24112069137393,
+        "center": 0.6848072562358276,
+        "spike3": 0.0011337868480725624,
+        "guardzone": 0.023809523809523808
+      },
+      "innocente-master": {
+        "ok": true,
+        "cap": 780,
+        "null": -47.84136293078143,
+        "center": 0.6161356628982528,
+        "spike3": 0.0020554984583761563,
+        "guardzone": 0.04162384378211716
+      },
+      "digitalghost-master": {
+        "ok": true,
+        "cap": 304,
+        "null": -43.12832170771476,
+        "center": 0.6241426611796982,
+        "spike3": 0.0,
+        "guardzone": 0.04252400548696845
+      }
+    },
+    "mean_null": -49.30041324492878,
+    "mean_center": 0.39993676923873234,
+    "mean_spike3": 0.0023991629199555014
+  }
+}

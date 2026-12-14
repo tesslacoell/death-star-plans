@@ -1,0 +1,67 @@
+{
+  "threshold-weak": {
+    "pooled_auc": 0.9994797086368367,
+    "per_track": {
+      "whitelines-premaster": 1.0,
+      "whitelines-master": 1.0,
+      "nightclub-premaster": 1.0,
+      "sabrina-premaster": 1.0,
+      "golden-master": 1.0,
+      "more-master": 1.0,
+      "innocente-master": 1.0,
+      "digitalghost-master": 1.0
+    }
+  },
+  "threshold-strong": {
+    "pooled_auc": 0.7544224765868887,
+    "per_track": {
+      "whitelines-premaster": 0.38,
+      "whitelines-master": 0.87,
+      "nightclub-premaster": 0.5918367346938775,
+      "sabrina-premaster": 0.4375,
+      "golden-master": 0.9166666666666666,
+      "more-master": 1.0,
+      "innocente-master": 0.9444444444444444,
+      "digitalghost-master": 1.0
+    }
+  },
+  "diff-weak1.0": {
+    "pooled_auc": 1.0,
+    "per_track": {
+      "whitelines-premaster": 1.0,
+      "whitelines-master": 1.0,
+      "nightclub-premaster": 1.0,
+      "sabrina-premaster": 1.0,
+      "golden-master": 1.0,
+      "more-master": 1.0,
+      "innocente-master": 1.0,
+      "digitalghost-master": 1.0
+    }
+  },
+  "diff-strong-tuned": {
+    "pooled_auc": 1.0,
+    "per_track": {
+      "whitelines-premaster": 1.0,
+      "whitelines-master": 1.0,
+      "nightclub-premaster": 1.0,
+      "sabrina-premaster": 1.0,
+      "golden-master": 1.0,
+      "more-master": 1.0,
+      "innocente-master": 1.0,
+      "digitalghost-master": 1.0
+    }
+  },
+  "diff-strong-none": {
+    "pooled_auc": 1.0,
+    "per_track": {
+      "whitelines-premaster": 1.0,
+      "whitelines-master": 1.0,
+      "nightclub-premaster": 1.0,
+      "sabrina-premaster": 1.0,
+      "golden-master": 1.0,
+      "more-master": 1.0,
+      "innocente-master": 1.0,
+      "digitalghost-master": 1.0
+    }
+  }
+}

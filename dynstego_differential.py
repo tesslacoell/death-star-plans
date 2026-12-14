@@ -92,7 +92,12 @@ def capacity(x, sr, win_ms=100, density_den=2):
     cand, _ = candidates(vals)
     return len(cand) // density_den
 
-def encode(x, sr, payload, key, win_ms=100, density_den=2, mode="weak", chaff="markov"):
+def encode(x, sr, payload, key, win_ms=100, density_den=2, mode="weak", chaff="markov",
+           mag_floor=0.3, mag_cap=1.8, guard="exact", touch="all", payload_only=False, mag_mode="sample"):
+    # detection-fix options (2026-12-14): mag_floor/mag_cap bound strong ratio
+    # sampling (mag_floor=0 -> untruncated pool); guard exact|sampled|none;
+    # touch all|flips (only modify pairs whose natural sign != desired);
+    # payload_only: force only payload pairs, not whole selection/chaff.
     y = x.copy()
     if y.ndim == 1: y = y[:, None]
     vals, n, total = window_peaks(y, sr, win_ms)
@@ -127,7 +132,9 @@ def encode(x, sr, payload, key, win_ms=100, density_den=2, mode="weak", chaff="m
             chaff.append(pool_signs[u % len(pool_signs)] if pool_signs else 0)
     desired = {p: (bits[k] if k < len(bits) else chaff[p]) for k, p in enumerate(sel)}
     # strong: distribution-matched ratio magnitudes from candidate |ratio|
-    pool = np.sort(np.abs(ratio[cand])); pool = pool[pool >= 0.3] if len(pool[pool >= 0.3]) else np.array([WEAK_RATIO_DB])
+    pool = np.sort(np.abs(ratio[cand])); pool = pool[pool >= mag_floor] if len(pool[pool >= mag_floor]) else np.array([WEAK_RATIO_DB])
+    guard_pool = np.sort(np.abs(ratio[(np.abs(ratio) > CAND_DB + 0.2) & (np.abs(ratio) < 90)]))
+    target_mag = {}
     gains = np.ones((len(y), y.shape[1]))
     for p in range(pairs):
         a, b = 2 * p, 2 * p + 1
@@ -136,18 +143,35 @@ def encode(x, sr, payload, key, win_ms=100, density_den=2, mode="weak", chaff="m
         if p in cand_set:
             if mode == "strong" and chaff_mode == "none" and p not in desired:
                 continue
+            if payload_only and p not in sel[:len(bits)]:
+                continue
             want = desired.get(p, chaff[p])
+            if touch == "flips" and (1 if ratio[p] >= 0 else 0) == want:
+                continue
             if mode == "strong":
                 r = hmac_stream(key, b"diff-ratio" + struct.pack(">Q", p), 2)
                 u = struct.unpack(">H", r)[0] / 65535.0
                 mag = float(pool[min(len(pool) - 1, int(u * len(pool)))])
-                mag = min(1.8, max(0.3, mag))
+                mag = min(mag_cap, max(mag_floor, mag))
+                if mag_mode == "preserve":
+                    mag = max(mag_floor, abs(ratio[p]))
             else:
                 mag = WEAK_RATIO_DB
+            target_mag[p] = mag
             rr = 10 ** ((mag / 2) / 20)
             ta, tb = (gm * rr, gm / rr) if want else (gm / rr, gm * rr)
         elif abs(ratio[p]) <= GUARD_DB:
-            rr = 10 ** ((GUARD_DB / 2) / 20)
+            if guard == "none":
+                continue
+            if guard == "sampled" and len(guard_pool):
+                r = hmac_stream(key, b"diff-guard" + struct.pack(">Q", p), 2)
+                u = struct.unpack(">H", r)[0] / 65535.0
+                gmag = float(guard_pool[min(len(guard_pool) - 1, int(u * len(guard_pool)))])
+                gmag = min(5.0, max(CAND_DB + 0.2, gmag))
+            else:
+                gmag = GUARD_DB
+            target_mag[p] = gmag
+            rr = 10 ** ((gmag / 2) / 20)
             ta, tb = (gm * rr, gm / rr) if ratio[p] >= 0 else (gm / rr, gm * rr)
         else:
             continue
@@ -180,10 +204,10 @@ def encode(x, sr, payload, key, win_ms=100, density_den=2, mode="weak", chaff="m
                     ta, tb = (gm * rr, gm / rr) if ratio[p] >= 0 else (gm / rr, gm * rr)
                 else:
                     want = desired.get(p, chaff[p])
-                    rr = 10 ** (0.5 / 20)
+                    rr = 10 ** ((max(0.05, target_mag.get(p, 1.0)) / 2) / 20)
                     ta, tb = (gm * rr, gm / rr) if want else (gm / rr, gm * rr)
             else:
-                rr = 10 ** ((GUARD_DB / 2) / 20)
+                rr = 10 ** ((target_mag.get(p, GUARD_DB) / 2) / 20)
                 s = 1 if ratio[p] >= 0 else -1
                 ta, tb = (gm * rr, gm / rr) if s > 0 else (gm / rr, gm * rr)
             out[a*n:(a+1)*n] *= ta / v2[a]
