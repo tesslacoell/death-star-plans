@@ -1,0 +1,108 @@
+{
+ "whitelines-premaster@200": {
+  "thrCap": 376,
+  "diffCap": 320,
+  "thr-weak": [
+   true,
+   -42.7
+  ],
+  "thr-strong": [
+   true,
+   -40.1
+  ],
+  "diff-weak": [
+   true,
+   -45.7
+  ],
+  "mp3": true,
+  "diff-strong": [
+   true,
+   -48.1
+  ],
+  "ride": true,
+  "diff-stealth": [
+   true,
+   -54.6
+  ]
+ },
+ "golden-master@200": {
+  "thrCap": 223,
+  "diffCap": 205,
+  "thr-weak": [
+   true,
+   -33.7
+  ],
+  "thr-strong": [
+   true,
+   -28.3
+  ],
+  "diff-weak": [
+   true,
+   -32.2
+  ],
+  "mp3": true,
+  "diff-strong": [
+   true,
+   -34.1
+  ],
+  "ride": true,
+  "diff-stealth": [
+   true,
+   -47.9
+  ]
+ },
+ "sabrina-premaster@200": {
+  "thrCap": 210,
+  "diffCap": 169,
+  "thr-weak": [
+   true,
+   -34.4
+  ],
+  "thr-strong": [
+   true,
+   -32.4
+  ],
+  "diff-weak": [
+   true,
+   -39.5
+  ],
+  "mp3": true,
+  "diff-strong": [
+   true,
+   -41.9
+  ],
+  "ride": true,
+  "diff-stealth": [
+   true,
+   -47.4
+  ]
+ },
+ "innocente-master@200": {
+  "thrCap": 450,
+  "diffCap": 429,
+  "thr-weak": [
+   true,
+   -33.2
+  ],
+  "thr-strong": [
+   true,
+   -29.0
+  ],
+  "diff-weak": [
+   true,
+   -30.5
+  ],
+  "mp3": true,
+  "diff-strong": [
+   true,
+   -34.5
+  ],
+  "ride": true,
+  "diff-stealth": [
+   true,
+   -57.8
+  ]
+ },
+ "AUC-diff-strong@200": 1.0,
+ "AUC-diff-stealth@200": 0.541
+}

@@ -1,0 +1,214 @@
+{
+ "whitelines-premaster@25": {
+  "thrCap": 2739,
+  "diffCap": 2562,
+  "thr-weak": [
+   true,
+   -41.5
+  ],
+  "thr-strong": [
+   true,
+   -38.9
+  ],
+  "diff-weak": [
+   true,
+   -45.8
+  ],
+  "mp3": true,
+  "diff-strong": [
+   true,
+   -48.2
+  ],
+  "ride": true,
+  "diff-stealth": [
+   true,
+   -64.6
+  ]
+ },
+ "golden-master@25": {
+  "thrCap": 1512,
+  "diffCap": 1756,
+  "thr-weak": [
+   true,
+   -31.2
+  ],
+  "thr-strong": [
+   true,
+   -28.4
+  ],
+  "diff-weak": [
+   true,
+   -31.8
+  ],
+  "mp3": true,
+  "diff-strong": [
+   true,
+   -34.8
+  ],
+  "ride": true,
+  "diff-stealth": [
+   true,
+   -52.1
+  ]
+ },
+ "sabrina-premaster@25": {
+  "thrCap": 1198,
+  "diffCap": 1752,
+  "thr-weak": [
+   true,
+   -37.0
+  ],
+  "thr-strong": [
+   true,
+   -34.7
+  ],
+  "diff-weak": [
+   false,
+   "verify-and-repair did not converge"
+  ],
+  "mp3": false,
+  "diff-strong": [
+   false,
+   "verify-and-repair did not converge"
+  ],
+  "ride": false,
+  "diff-stealth": [
+   true,
+   -66.2
+  ]
+ },
+ "innocente-master@25": {
+  "thrCap": 2964,
+  "diffCap": 3250,
+  "thr-weak": [
+   true,
+   -29.7
+  ],
+  "thr-strong": [
+   true,
+   -26.7
+  ],
+  "diff-weak": [
+   true,
+   -30.3
+  ],
+  "mp3": true,
+  "diff-strong": [
+   true,
+   -33.2
+  ],
+  "ride": true,
+  "diff-stealth": [
+   true,
+   -56.2
+  ]
+ },
+ "AUC-diff-strong@25": 0.86,
+ "AUC-diff-stealth@25": 0.518,
+ "whitelines-premaster@50": {
+  "thrCap": 1409,
+  "diffCap": 1234,
+  "thr-weak": [
+   true,
+   -41.7
+  ],
+  "thr-strong": [
+   true,
+   -39.1
+  ],
+  "diff-weak": [
+   true,
+   -45.9
+  ],
+  "mp3": true,
+  "diff-strong": [
+   true,
+   -48.3
+  ],
+  "ride": true,
+  "diff-stealth": [
+   true,
+   -61.7
+  ]
+ },
+ "golden-master@50": {
+  "thrCap": 787,
+  "diffCap": 862,
+  "thr-weak": [
+   true,
+   -32.0
+  ],
+  "thr-strong": [
+   true,
+   -28.6
+  ],
+  "diff-weak": [
+   true,
+   -31.9
+  ],
+  "mp3": true,
+  "diff-strong": [
+   true,
+   -34.8
+  ],
+  "ride": true,
+  "diff-stealth": [
+   true,
+   -48.7
+  ]
+ },
+ "sabrina-premaster@50": {
+  "thrCap": 637,
+  "diffCap": 769,
+  "thr-weak": [
+   true,
+   -36.3
+  ],
+  "thr-strong": [
+   true,
+   -33.8
+  ],
+  "diff-weak": [
+   false,
+   "verify-and-repair did not converge"
+  ],
+  "mp3": false,
+  "diff-strong": [
+   true,
+   -41.9
+  ],
+  "ride": true,
+  "diff-stealth": [
+   true,
+   -60.2
+  ]
+ },
+ "innocente-master@50": {
+  "thrCap": 1574,
+  "diffCap": 1593,
+  "thr-weak": [
+   true,
+   -30.6
+  ],
+  "thr-strong": [
+   true,
+   -26.9
+  ],
+  "diff-weak": [
+   false,
+   "verify-and-repair did not converge"
+  ],
+  "mp3": false,
+  "diff-strong": [
+   false,
+   "verify-and-repair did not converge"
+  ],
+  "ride": false,
+  "diff-stealth": [
+   true,
+   -50.6
+  ]
+ },
+ "AUC-diff-strong@50": 0.775,
+ "AUC-diff-stealth@50": 0.545
+}

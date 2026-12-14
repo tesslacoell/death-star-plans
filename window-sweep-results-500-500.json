@@ -1,0 +1,108 @@
+{
+ "whitelines-premaster@500": {
+  "thrCap": 156,
+  "diffCap": 142,
+  "thr-weak": [
+   true,
+   -43.4
+  ],
+  "thr-strong": [
+   true,
+   -40.8
+  ],
+  "diff-weak": [
+   true,
+   -45.6
+  ],
+  "mp3": true,
+  "diff-strong": [
+   true,
+   -48.5
+  ],
+  "ride": true,
+  "diff-stealth": [
+   true,
+   -52.4
+  ]
+ },
+ "golden-master@500": {
+  "thrCap": 97,
+  "diffCap": 96,
+  "thr-weak": [
+   false,
+   "payload needs 128 bits, capacity 97"
+  ],
+  "thr-strong": [
+   false,
+   "payload needs 128 bits, capacity 97"
+  ],
+  "diff-weak": [
+   false,
+   "payload needs 128 bits, capacity 96"
+  ],
+  "mp3": false,
+  "diff-strong": [
+   false,
+   "payload needs 128 bits, capacity 96"
+  ],
+  "ride": false,
+  "diff-stealth": [
+   false,
+   "payload needs 128 bits, capacity 96"
+  ]
+ },
+ "sabrina-premaster@500": {
+  "thrCap": 100,
+  "diffCap": 88,
+  "thr-weak": [
+   false,
+   "payload needs 128 bits, capacity 100"
+  ],
+  "thr-strong": [
+   false,
+   "payload needs 128 bits, capacity 100"
+  ],
+  "diff-weak": [
+   false,
+   "payload needs 128 bits, capacity 96"
+  ],
+  "mp3": false,
+  "diff-strong": [
+   false,
+   "payload needs 128 bits, capacity 88"
+  ],
+  "ride": false,
+  "diff-stealth": [
+   false,
+   "payload needs 128 bits, capacity 88"
+  ]
+ },
+ "innocente-master@500": {
+  "thrCap": 186,
+  "diffCap": 186,
+  "thr-weak": [
+   true,
+   -34.1
+  ],
+  "thr-strong": [
+   true,
+   -30.5
+  ],
+  "diff-weak": [
+   true,
+   -30.6
+  ],
+  "mp3": true,
+  "diff-strong": [
+   true,
+   -35.0
+  ],
+  "ride": true,
+  "diff-stealth": [
+   true,
+   -61.1
+  ]
+ },
+ "AUC-diff-strong@500": 0.747,
+ "AUC-diff-stealth@500": 0.552
+}
