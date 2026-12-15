@@ -195,6 +195,18 @@ full list. Highlights:
   isolates pair-sign mean as the only leaking statistic --
   clean music has a positive pair-sign bias that payload-bit
   signs drag down. Magnitude/spike/base features stay at chance.
+  Stronger steganalysis (2026-12-15, steganalysis-strong-2026-12-15.md):
+  random forest / extra trees / gradient boosting over ratio,
+  autocorrelation, spectral, boundary-step, and cross-channel
+  features, 18 tracks LOTO. Darthvader is detectable against a
+  sign-aware adversary in both configurations: 30 s-segment AUC
+  0.71-0.76 per-channel, 0.63-0.69 stereo (all features);
+  whole-track 0.88-0.96 / 0.79-0.82. Per-channel adds a
+  cross-channel sign-agreement leak (0.731 clean -> 0.676) on top
+  of sign balance. Spectral, boundary-step, and envelope features
+  stay at chance; unknown-geometry guesses degrade to 0.61-0.64
+  per-channel but do not protect. "Near chance" holds only against
+  magnitude-distribution adversaries.
   MP3 ≤192k reliably, AAC/Opus, embed-then-master,
   threshold gain rides, strong/stealth under lossy codecs.
 - Steganalysis (leave-one-track-out classifier): threshold weak AUC
