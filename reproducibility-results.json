@@ -1,0 +1,666 @@
+{
+ "summary": {
+  "stormtrooper_clean": "12/12",
+  "stormtrooper_mp3": "12/12",
+  "darthvader_clean": "12/12",
+  "grandmoff_clean": "12/12",
+  "grandmoff_ride_2db_60s": "11/12",
+  "grandmoff_ride_6db_30s": "4/12",
+  "bobafett12_clean": "12/12",
+  "bobafett12_mp3": "10/12",
+  "fft16_clean": "12/12",
+  "fft16_mp3": "0/12"
+ },
+ "tracks": {
+  "caustic-buggy": {
+   "display": "Caustic \u2013 Buggy",
+   "group": "other-artists",
+   "fft16": {
+    "capacity": 2728,
+    "null_db": -21.736080660650153,
+    "converged": false,
+    "decode_ok": true,
+    "bit_errors": 0,
+    "cand_drift": 22,
+    "max_gain_db": 17.723400560440073,
+    "repair_iters": 30,
+    "clean_ok": true,
+    "mp3_ok": false,
+    "mp3_bit_errors": 44,
+    "mp3_lag": 0,
+    "mp3_lag_aligned_ok": false,
+    "mp3_lag_aligned_bit_errors": 44,
+    "wall_s": 915.4
+   },
+   "bobafett12": {
+    "capacity": 1993,
+    "null_db": -28.07622196578013,
+    "clean_ok": true,
+    "mp3_ok": true,
+    "mp3_lag": 0,
+    "wall_s": 816.3
+   },
+   "dynamics": {
+    "sr": 48000,
+    "dur_s": 213.0,
+    "peak_dbfs": -0.9999985473508068,
+    "stormtrooper": {
+     "capacity": 450,
+     "null_db": -20.772075450666478,
+     "clean_ok": true,
+     "mp3_ok": true,
+     "mp3_lag": 0
+    },
+    "darthvader": {
+     "capacity": 422,
+     "null_db": -31.533022223221458,
+     "clean_ok": true
+    },
+    "grandmoff": {
+     "capacity": 422,
+     "null_db": -23.38539205729061,
+     "clean_ok": true,
+     "ride_2db_60s_ok": true,
+     "ride_6db_30s_ok": false
+    },
+    "wall_s": 14.4
+   }
+  },
+  "heatsync-continuum": {
+   "display": "Heatsync \u2013 Continuum",
+   "group": "other-artists",
+   "dynamics": {
+    "sr": 44100,
+    "dur_s": 268.8,
+    "peak_dbfs": -0.9989623003609382,
+    "stormtrooper": {
+     "capacity": 610,
+     "null_db": -21.123179388970094,
+     "clean_ok": true,
+     "mp3_ok": true,
+     "mp3_lag": 0
+    },
+    "darthvader": {
+     "capacity": 591,
+     "null_db": -39.03749160578589,
+     "clean_ok": true
+    },
+    "grandmoff": {
+     "capacity": 591,
+     "null_db": -23.54256019693233,
+     "clean_ok": true,
+     "ride_2db_60s_ok": true,
+     "ride_6db_30s_ok": false
+    },
+    "wall_s": 15.7
+   },
+   "bobafett12": {
+    "capacity": 3282,
+    "null_db": -32.98870916843918,
+    "clean_ok": true,
+    "mp3_ok": true,
+    "mp3_lag": 0,
+    "wall_s": 411.7
+   },
+   "fft16": {
+    "capacity": 4648,
+    "null_db": -29.044061058386443,
+    "converged": false,
+    "decode_ok": true,
+    "bit_errors": 0,
+    "cand_drift": 2,
+    "max_gain_db": 6.461632582570234,
+    "repair_iters": 30,
+    "clean_ok": true,
+    "mp3_ok": false,
+    "mp3_bit_errors": 57,
+    "mp3_lag": 0,
+    "mp3_lag_aligned_ok": false,
+    "mp3_lag_aligned_bit_errors": 57,
+    "wall_s": 1106.0
+   }
+  },
+  "male-tears-talk-to-me": {
+   "display": "MALE TEARS \u2013 Talk to Me",
+   "group": "other-artists",
+   "fft16": {
+    "capacity": 4179,
+    "null_db": -23.288384155659752,
+    "converged": false,
+    "decode_ok": true,
+    "bit_errors": 0,
+    "cand_drift": 2,
+    "max_gain_db": 21.137536952956793,
+    "repair_iters": 30,
+    "clean_ok": true,
+    "mp3_ok": false,
+    "mp3_bit_errors": 83,
+    "mp3_lag": 0,
+    "mp3_lag_aligned_ok": false,
+    "mp3_lag_aligned_bit_errors": 83,
+    "wall_s": 886.5
+   },
+   "dynamics": {
+    "sr": 44100,
+    "dur_s": 255.7,
+    "peak_dbfs": -0.21930959472971992,
+    "stormtrooper": {
+     "capacity": 417,
+     "null_db": -21.242804139142024,
+     "clean_ok": true,
+     "mp3_ok": true,
+     "mp3_lag": 0
+    },
+    "darthvader": {
+     "capacity": 375,
+     "null_db": -32.63533482102283,
+     "clean_ok": true
+    },
+    "grandmoff": {
+     "capacity": 375,
+     "null_db": -23.406440268978642,
+     "clean_ok": true,
+     "ride_2db_60s_ok": true,
+     "ride_6db_30s_ok": true
+    },
+    "wall_s": 14.4
+   },
+   "bobafett12": {
+    "capacity": 2697,
+    "null_db": -34.12924721869303,
+    "clean_ok": true,
+    "mp3_ok": true,
+    "mp3_lag": 0,
+    "wall_s": 338.8
+   }
+  },
+  "neon-funeral-avolition": {
+   "display": "Neon Funeral \u2013 Avolition",
+   "group": "other-artists",
+   "bobafett12": {
+    "capacity": 2156,
+    "null_db": -31.474192662589022,
+    "clean_ok": true,
+    "mp3_ok": true,
+    "mp3_lag": 0,
+    "wall_s": 153.1
+   },
+   "fft16": {
+    "capacity": 3075,
+    "null_db": -25.96568971416991,
+    "converged": false,
+    "decode_ok": true,
+    "bit_errors": 0,
+    "cand_drift": 1,
+    "max_gain_db": 8.278534803115306,
+    "repair_iters": 30,
+    "clean_ok": true,
+    "mp3_ok": false,
+    "mp3_bit_errors": 98,
+    "mp3_lag": 0,
+    "mp3_lag_aligned_ok": false,
+    "mp3_lag_aligned_bit_errors": 98,
+    "wall_s": 552.5
+   },
+   "dynamics": {
+    "sr": 48000,
+    "dur_s": 129.3,
+    "peak_dbfs": -0.11474920486828126,
+    "stormtrooper": {
+     "capacity": 315,
+     "null_db": -21.150736339441636,
+     "clean_ok": true,
+     "mp3_ok": true,
+     "mp3_lag": 0
+    },
+    "darthvader": {
+     "capacity": 311,
+     "null_db": -40.31066300342138,
+     "clean_ok": true
+    },
+    "grandmoff": {
+     "capacity": 311,
+     "null_db": -24.203253511808043,
+     "clean_ok": true,
+     "ride_2db_60s_ok": true,
+     "ride_6db_30s_ok": false
+    },
+    "wall_s": 8.3
+   }
+  },
+  "hyperestis-o-diva": {
+   "display": "Hyperestis \u2013 O Diva",
+   "group": "other-artists",
+   "fft16": {
+    "capacity": 3860,
+    "null_db": -28.578205441287196,
+    "converged": false,
+    "decode_ok": true,
+    "bit_errors": 0,
+    "cand_drift": 1,
+    "max_gain_db": 15.56616882738911,
+    "repair_iters": 30,
+    "clean_ok": true,
+    "mp3_ok": false,
+    "mp3_bit_errors": 96,
+    "mp3_lag": 0,
+    "mp3_lag_aligned_ok": false,
+    "mp3_lag_aligned_bit_errors": 96,
+    "wall_s": 604.1
+   },
+   "bobafett12": {
+    "capacity": 2172,
+    "null_db": -35.328606996673564,
+    "clean_ok": true,
+    "mp3_ok": true,
+    "mp3_lag": 0,
+    "wall_s": 725.3
+   },
+   "dynamics": {
+    "sr": 44100,
+    "dur_s": 211.0,
+    "peak_dbfs": -0.9852935580734201,
+    "stormtrooper": {
+     "capacity": 375,
+     "null_db": -21.104551849486914,
+     "clean_ok": true,
+     "mp3_ok": true,
+     "mp3_lag": 0
+    },
+    "darthvader": {
+     "capacity": 344,
+     "null_db": -30.938569985024813,
+     "clean_ok": true
+    },
+    "grandmoff": {
+     "capacity": 344,
+     "null_db": -23.166211996235372,
+     "clean_ok": true,
+     "ride_2db_60s_ok": true,
+     "ride_6db_30s_ok": false
+    },
+    "wall_s": 12.0
+   }
+  },
+  "matt-hart-decimate": {
+   "display": "MATT HART \u2013 DECIMATE",
+   "group": "other-artists",
+   "bobafett12": {
+    "capacity": 4020,
+    "null_db": -37.02270190801342,
+    "clean_ok": true,
+    "mp3_ok": true,
+    "mp3_lag": 0,
+    "wall_s": 987.3
+   },
+   "fft16": {
+    "capacity": 5442,
+    "null_db": -29.552285906810624,
+    "converged": true,
+    "decode_ok": true,
+    "bit_errors": 0,
+    "cand_drift": 1,
+    "max_gain_db": 11.344221275216034,
+    "repair_iters": 30,
+    "clean_ok": true,
+    "mp3_ok": false,
+    "mp3_bit_errors": 30,
+    "mp3_lag": 0,
+    "mp3_lag_aligned_ok": false,
+    "mp3_lag_aligned_bit_errors": 30,
+    "wall_s": 1084.4
+   },
+   "dynamics": {
+    "sr": 44100,
+    "dur_s": 263.3,
+    "peak_dbfs": -0.49991951698260184,
+    "stormtrooper": {
+     "capacity": 567,
+     "null_db": -20.650920402419587,
+     "clean_ok": true,
+     "mp3_ok": true,
+     "mp3_lag": 0
+    },
+    "darthvader": {
+     "capacity": 543,
+     "null_db": -33.167299436393265,
+     "clean_ok": true
+    },
+    "grandmoff": {
+     "capacity": 543,
+     "null_db": -23.097821562616737,
+     "clean_ok": true,
+     "ride_2db_60s_ok": true,
+     "ride_6db_30s_ok": true
+    },
+    "wall_s": 16.3
+   }
+  },
+  "caustic-hold-that-tiger": {
+   "display": "Caustic \u2013 Hold That Tiger",
+   "group": "unused",
+   "dynamics": {
+    "sr": 48000,
+    "dur_s": 213.0,
+    "peak_dbfs": -0.9999997091320568,
+    "stormtrooper": {
+     "capacity": 432,
+     "null_db": -20.111941892138706,
+     "clean_ok": true,
+     "mp3_ok": true,
+     "mp3_lag": 0
+    },
+    "darthvader": {
+     "capacity": 395,
+     "null_db": -31.776163767245787,
+     "clean_ok": true
+    },
+    "grandmoff": {
+     "capacity": 395,
+     "null_db": -23.03635466864977,
+     "clean_ok": true,
+     "ride_2db_60s_ok": true,
+     "ride_6db_30s_ok": false
+    },
+    "wall_s": 15.6
+   },
+   "fft16": {
+    "capacity": 3199,
+    "null_db": -33.14089457246369,
+    "converged": false,
+    "decode_ok": true,
+    "bit_errors": 0,
+    "cand_drift": 4,
+    "max_gain_db": 6.20508230363658,
+    "repair_iters": 30,
+    "clean_ok": true,
+    "mp3_ok": false,
+    "mp3_bit_errors": 17,
+    "mp3_lag": 0,
+    "mp3_lag_aligned_ok": false,
+    "mp3_lag_aligned_bit_errors": 17,
+    "wall_s": 965.6
+   },
+   "bobafett12": {
+    "capacity": 2913,
+    "null_db": -40.369008123235474,
+    "clean_ok": true,
+    "mp3_ok": false,
+    "mp3_lag": 0,
+    "mp3_lag_aligned_ok": false,
+    "wall_s": 221.2
+   }
+  },
+  "heatsync-far-beyond": {
+   "display": "Heatsync \u2013 Far Beyond",
+   "group": "unused",
+   "fft16": {
+    "capacity": 5623,
+    "null_db": -27.269805430016373,
+    "converged": false,
+    "decode_ok": true,
+    "bit_errors": 0,
+    "cand_drift": 7,
+    "max_gain_db": 8.98345484205216,
+    "repair_iters": 30,
+    "clean_ok": true,
+    "mp3_ok": false,
+    "mp3_bit_errors": 99,
+    "mp3_lag": 0,
+    "mp3_lag_aligned_ok": false,
+    "mp3_lag_aligned_bit_errors": 99,
+    "wall_s": 510.8
+   },
+   "bobafett12": {
+    "capacity": 3660,
+    "null_db": -31.236931207856294,
+    "clean_ok": true,
+    "mp3_ok": true,
+    "mp3_lag": 0,
+    "wall_s": 191.8
+   },
+   "dynamics": {
+    "sr": 44100,
+    "dur_s": 208.5,
+    "peak_dbfs": -0.9989623003609382,
+    "stormtrooper": {
+     "capacity": 476,
+     "null_db": -21.032643821186632,
+     "clean_ok": true,
+     "mp3_ok": true,
+     "mp3_lag": 0
+    },
+    "darthvader": {
+     "capacity": 449,
+     "null_db": -35.49759297094859,
+     "clean_ok": true
+    },
+    "grandmoff": {
+     "capacity": 449,
+     "null_db": -23.924464873248432,
+     "clean_ok": true,
+     "ride_2db_60s_ok": true,
+     "ride_6db_30s_ok": true
+    },
+    "wall_s": 11.3
+   }
+  },
+  "male-tears-leave-it-alone": {
+   "display": "MALE TEARS \u2013 Leave it Alone",
+   "group": "unused",
+   "dynamics": {
+    "sr": 44100,
+    "dur_s": 260.4,
+    "peak_dbfs": -0.22393228009662672,
+    "stormtrooper": {
+     "capacity": 444,
+     "null_db": -21.1004745086372,
+     "clean_ok": true,
+     "mp3_ok": true,
+     "mp3_lag": 0
+    },
+    "darthvader": {
+     "capacity": 394,
+     "null_db": -32.4738986465594,
+     "clean_ok": true
+    },
+    "grandmoff": {
+     "capacity": 394,
+     "null_db": -23.353411571675625,
+     "clean_ok": true,
+     "ride_2db_60s_ok": true,
+     "ride_6db_30s_ok": false
+    },
+    "wall_s": 17.7
+   },
+   "fft16": {
+    "capacity": 4193,
+    "null_db": -28.738266127691155,
+    "converged": true,
+    "decode_ok": true,
+    "bit_errors": 0,
+    "cand_drift": 0,
+    "max_gain_db": 7.127658440386065,
+    "repair_iters": 25,
+    "clean_ok": true,
+    "mp3_ok": false,
+    "mp3_bit_errors": 67,
+    "mp3_lag": 0,
+    "mp3_lag_aligned_ok": false,
+    "mp3_lag_aligned_bit_errors": 67,
+    "wall_s": 1001.1
+   },
+   "bobafett12": {
+    "capacity": 3200,
+    "null_db": -33.30313635732309,
+    "clean_ok": true,
+    "mp3_ok": true,
+    "mp3_lag": 0,
+    "wall_s": 458.0
+   }
+  },
+  "neon-funeral-high-tech-low-life": {
+   "display": "Neon Funeral \u2013 High Tech Low Life",
+   "group": "unused",
+   "fft16": {
+    "capacity": 3876,
+    "null_db": -26.544010191731523,
+    "converged": false,
+    "decode_ok": true,
+    "bit_errors": 0,
+    "cand_drift": 0,
+    "max_gain_db": 6.800100080327427,
+    "repair_iters": 30,
+    "clean_ok": true,
+    "mp3_ok": false,
+    "mp3_bit_errors": 108,
+    "mp3_lag": 0,
+    "mp3_lag_aligned_ok": false,
+    "mp3_lag_aligned_bit_errors": 108,
+    "wall_s": 729.4
+   },
+   "bobafett12": {
+    "capacity": 2664,
+    "null_db": -32.54836674592583,
+    "clean_ok": true,
+    "mp3_ok": false,
+    "mp3_lag": 0,
+    "mp3_lag_aligned_ok": false,
+    "wall_s": 186.1
+   },
+   "dynamics": {
+    "sr": 48000,
+    "dur_s": 170.3,
+    "peak_dbfs": -0.0999962274396616,
+    "stormtrooper": {
+     "capacity": 409,
+     "null_db": -20.97629796225388,
+     "clean_ok": true,
+     "mp3_ok": true,
+     "mp3_lag": 0
+    },
+    "darthvader": {
+     "capacity": 405,
+     "null_db": -37.894271745456464,
+     "clean_ok": true
+    },
+    "grandmoff": {
+     "capacity": 405,
+     "null_db": -24.535263785672704,
+     "clean_ok": true,
+     "ride_2db_60s_ok": false,
+     "ride_6db_30s_ok": false
+    },
+    "wall_s": 9.1
+   }
+  },
+  "hyperestis-safe-house": {
+   "display": "Hyperestis \u2013 Safe House",
+   "group": "unused",
+   "dynamics": {
+    "sr": 44100,
+    "dur_s": 240.3,
+    "peak_dbfs": -1.0007467666513574,
+    "stormtrooper": {
+     "capacity": 514,
+     "null_db": -20.410565902585482,
+     "clean_ok": true,
+     "mp3_ok": true,
+     "mp3_lag": 0
+    },
+    "darthvader": {
+     "capacity": 485,
+     "null_db": -32.23079055375778,
+     "clean_ok": true
+    },
+    "grandmoff": {
+     "capacity": 485,
+     "null_db": -23.088320344915026,
+     "clean_ok": true,
+     "ride_2db_60s_ok": true,
+     "ride_6db_30s_ok": false
+    },
+    "wall_s": 13.3
+   },
+   "fft16": {
+    "capacity": 4741,
+    "null_db": -28.356609839434412,
+    "converged": false,
+    "decode_ok": true,
+    "bit_errors": 0,
+    "cand_drift": 3,
+    "max_gain_db": 10.68231662662782,
+    "repair_iters": 30,
+    "clean_ok": true,
+    "mp3_ok": false,
+    "mp3_bit_errors": 35,
+    "mp3_lag": 0,
+    "mp3_lag_aligned_ok": false,
+    "mp3_lag_aligned_bit_errors": 35,
+    "wall_s": 824.5
+   },
+   "bobafett12": {
+    "capacity": 3108,
+    "null_db": -34.88265624742914,
+    "clean_ok": true,
+    "mp3_ok": true,
+    "mp3_lag": 0,
+    "wall_s": 394.2
+   }
+  },
+  "matt-hart-i-am-overlord": {
+   "display": "MATT HART \u2013 I AM OVERLORD",
+   "group": "unused",
+   "fft16": {
+    "capacity": 4982,
+    "null_db": -26.590755434726283,
+    "converged": false,
+    "decode_ok": true,
+    "bit_errors": 0,
+    "cand_drift": 1,
+    "max_gain_db": 16.652273773178674,
+    "repair_iters": 30,
+    "clean_ok": true,
+    "mp3_ok": false,
+    "mp3_bit_errors": 81,
+    "mp3_lag": 0,
+    "mp3_lag_aligned_ok": false,
+    "mp3_lag_aligned_bit_errors": 81,
+    "wall_s": 1132.4
+   },
+   "bobafett12": {
+    "capacity": 4101,
+    "null_db": -34.764875715764276,
+    "clean_ok": true,
+    "mp3_ok": true,
+    "mp3_lag": 0,
+    "wall_s": 204.9
+   },
+   "dynamics": {
+    "sr": 44100,
+    "dur_s": 250.3,
+    "peak_dbfs": -0.5002277182408779,
+    "stormtrooper": {
+     "capacity": 495,
+     "null_db": -19.853446569544563,
+     "clean_ok": true,
+     "mp3_ok": true,
+     "mp3_lag": 0
+    },
+    "darthvader": {
+     "capacity": 437,
+     "null_db": -29.03666495103365,
+     "clean_ok": true
+    },
+    "grandmoff": {
+     "capacity": 437,
+     "null_db": -22.051545156218303,
+     "clean_ok": true,
+     "ride_2db_60s_ok": true,
+     "ride_6db_30s_ok": true
+    },
+    "wall_s": 17.0
+   }
+  }
+ }
+}

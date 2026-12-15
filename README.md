@@ -155,6 +155,11 @@ full list. Highlights:
 - 8-track own corpus (3 premasters, 5 masters) + 6 other-artist
   lossless carriers: bit-exact decode in every configuration tested;
   the scheme is not fitted to one mastering signature.
+- Reproducibility on 12 unseen carriers (2026-12-15,
+  `reproducibility-2026-12-15.md`): stormtrooper MP3 320k 12/12,
+  darthvader/grandmoff clean 12/12, grandmoff ride ±2 dB/60 s 11/12
+  (±6 dB/30 s only 4/12 — ride claim bounded), bobafett 12-band
+  clean 12/12 / MP3 10/12, FFT 16-band clean 12/12 / MP3 0/12.
 - Survives: FLAC, 16-bit TPDF dither, integer clipping (carrier-
   dependent), sample-rate conversion, static gain (threshold via
   search; differential natively), gain rides (differential guarded,
