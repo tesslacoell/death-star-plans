@@ -145,7 +145,10 @@ full list. Highlights, by group:
 - `--mode {weak,strong,stealth}`
 - `--win-ms` — window size (default 100; swept 25–500, see
   `window-size-report-2026-12-14.md`)
-- `--density 1/2` / `--density-den 2` — selection density
+- `--density 1/2` / `--density-den 2` — selection density.
+  **Density 1 removes keyed winnowing**: every candidate is
+  selected and wrong keys decode (measured 2026-12-15, see
+  options sweep below). Capacity-for-secrecy trade, choose knowingly
 - `--out-format {preserve,float32,float64}` — preserve keeps the input
   dtype and integer output clips at 0 dBFS (warned); float32 is
   recommended for masters whose embedded peaks exceed 0 dBFS
@@ -236,7 +239,9 @@ Non-reproductions, with post-mortems in the report:
 
 **Destroyed by:**
 
-- Mono fold-down *after* embedding — all channels (2026-12-15)
+- Mono fold-down *after* embedding — all default channels
+  (2026-12-15); measured exception: threshold `--channels mid`
+  survives fold-after 45/45 (options sweep below)
 - MP3 ≤192k reliably; AAC/Opus
 - Embed-then-master
 - Threshold gain rides
@@ -267,6 +272,45 @@ L and R as independent mono carriers, separate payload/key each
 - Dynamics stormtrooper/darthvader per channel 6/6 both, at
   1.98x/1.96x capacity; darthvader AUC 0.499 vs magnitude adversary
 - Forced FFT AUC 1.000 either way
+
+### Randomized flippable-options sweep (2026-12-15)
+
+180 randomized option combinations × 18 carriers = 951 jobs,
+pre-registered seed 20261215
+(`options-interaction-sweep-2026-12-15.md`, raw JSONL + summary
+in repo). Options are flippable; this measures what each flip
+affects. No steganalysis in this sweep — no stealth claims from it.
+
+| Arm | Embedded | Clean | Gain | Ride | Mono | MP3 subset | Capacity med | Null med |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| differential | 536/555 | 536/536 | 450/536 | 26/536 | 0/536 | 2/86 | 412 | −34.95 |
+| threshold | 281/288 | 280/281 | 220/281 | 0/281 | 46/281 | 13/37 | 498 | −21.46 |
+| width | 107/108 | 107/107 | 107/107 | 7/16 | 0/107 | 1/16 | 2,130 | −36.37 |
+
+- Clean decodability is near-ceiling under random flips
+  (923/924 embedded exact); failures are capacity refusals at
+  win 200 ms / density_den 4 / matrix embedding, plus 4
+  non-convergences and 1 width self-decode failure.
+- Transform survival is configuration-specific, not scheme-wide:
+  random flips collapse differential MP3 to 2/86 and ride to
+  26/536, width MP3 to 1/16.
+- **Inert options, measured:** with any sign-fix flag on,
+  mode/chaff/guard/touch/payload_only/mag_floor/mag_cap/mag_mode
+  are silently ignored by the signfix encoder (null-median
+  effect ranges ≤1.16 dB sign-on vs up to 8.15 dB sign-off;
+  ride-rate ranges ≤0.048 vs up to 0.726). Sign-on cost overall:
+  ride 10/467 vs sign-off 16/69, null −35.44 vs −30.4.
+- **Density 1 removes the key:** wrong-key decode differential
+  70/143 and width 38/38 at `--density-den 1`, 0 at density ≥ 2
+  (codeword-balance mask partially excepted, 17–22%).
+- **Threshold `--channels mid` survives embed-then-mono-fold
+  45/45** (max 1/188, per 0/48) at capacity median 342.
+  Gain search is threshold's whole static-gain story
+  (220/221 with search, 0/60 without); candidate_band none is
+  loud (null −14.28, peaks to +12.11 dBFS).
+- Width guard acts only in strong mode, as coded; clean/gain
+  at ceiling in every mode×guard cell. Key geometry capacity
+  median 2,717 vs fixed 1,556.
 
 ### Steganalysis
 
@@ -335,7 +379,8 @@ sith is stealthier, not invisible.
 `--geometry key` derives bands/floor/edges/order/window from the key
 (HMAC geometry-v1), so geometry is part of the secret.
 
-Detection ≠ decoding; content stays key-bound in every mode.
+Detection ≠ decoding; content stays key-bound at
+`--density-den` ≥ 2 (density 1 removes winnowing — see below).
 
 ### Audibility
 
@@ -514,13 +559,16 @@ Summary: `SUMMARY-2026-12-14.md`.
 - `sign_fixes.py`, `auc_verify.py`, `steganalysis_strong.py` —
   sign-preservation fixes, AUC verification, stronger-steganalysis
   harnesses, with reports/results JSON
+- `options_interaction_sweep.py`, `options_interaction_analysis.py` —
+  randomized flippable-options sweep (180 combos, 951 jobs) +
+  analysis, with report, raw JSONL, and summary JSON
 - `spec-2026-12-14.md`, `references.md`
 - Reports: robustness matrix, differential, MP3 hardening, chaff
   variants, other-artists corpus, steganalysis classifier, detection
   fixes, window size (all `*-2026-12-14.md`); reproducibility,
   confirmation, mono-native, per-channel FFT, AUC verification,
-  stronger steganalysis, sign fixes, stealth multiband
-  (all `*-2026-12-15.md`), with sweep scripts and raw JSON where
-  applicable.
+  stronger steganalysis, sign fixes, stealth multiband,
+  options-interaction sweep (all `*-2026-12-15.md`), with sweep
+  scripts and raw JSON where applicable.
 
 A paper PDF will follow. Many boffins died to bring us this information.
