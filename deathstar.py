@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""deathstar.py — unified dynamics-steganography tool.
+"""deathstar.py — unified steganography tool, two co-equal channels.
 
 Could We Transmit the Plans to the Death Star Over Bandcamp?
-Tess LaCoell design, 2026-12-14. Single-file consolidation of dynstego.py
-(threshold scheme) and dynstego_differential.py (differential scheme,
-chaff variants, stealth guard-none variant). Original modules are kept
-unchanged in the repository for report-level reproducibility; this file
-exposes every measured option through one CLI.
+Tess LaCoell design, 2026-12-14. Channel 1: music dynamics
+(threshold + differential schemes). Channel 2: Rancor stereo width
+(mid/side width-ratio differential, single- and multiband).
+Single-file consolidation; original modules (dynstego.py,
+dynstego_differential.py, rancor.py, fftband_probe.py) are kept
+unchanged in the repository for report-level reproducibility; this
+file exposes every measured option through one CLI.
 
 Encode AFTER final mastering/dither, as the last step. WAV in/out
 (scipy); use ffmpeg to convert FLAC/MP3/etc. to WAV before extract.
@@ -22,6 +24,11 @@ Presets (explicit options override preset values individually):
   capacity threshold strong, density 1/4, candidate band +/-3 dB,
            gain-search decoder — most bits, stealthiest threshold mode
            (AUC 0.754), audible to a trained ear.
+  jabba    width weak, uniform chaff — detectable, fragile to MP3.
+  bobafett width strong, tuned chaff + guard — survives MP3 320k
+           joint stereo; multiband --bands 8/12/16 --order 12.
+  lukeskywalker width stealth, payload-only touch-flips —
+           classifier AUC ~0.57, codec-fragile, mono kills it.
 
 Default (no preset) is the ctf configuration: differential weak,
 ratio 1.5 dB, 100 ms windows.
@@ -40,6 +47,7 @@ import zlib
 
 import numpy as np
 from scipy.io import wavfile
+from scipy.signal import butter, sosfiltfilt
 
 MAGIC = b"DS1"
 
@@ -544,6 +552,289 @@ def diff_decode(x, sr, key, cfg):
 
 
 # --------------------------------------------------------------------------
+# Width scheme (Rancor): stereo mid/side width-ratio differential.
+# Bit = which adjacent 100 ms window is wider, W = 10log10(E_side/E_mid).
+# Single-band (bands=1) is the original rancor.py channel, framing magic
+# RC1 and key domains preserved so existing rancor files decode.
+# Multiband: complementary zero-phase crossover split of mid and side,
+# bands log-spaced floor_hz..16 kHz, below-floor component untouched,
+# per-band width bit, payload slots concatenated band-major.
+# Presets: jabba (weak, uniform chaff), bobafett (strong, tuned chaff +
+# guard band, MP3-320k joint-stereo survivor), lukeskywalker (stealth,
+# payload-only touch-flips, preserve magnitudes, AUC ~0.57).
+# Mono fold-down destroys this channel by construction.
+# --------------------------------------------------------------------------
+
+RANCOR_MAGIC = b"RC1"
+
+
+def _frame_bits_magic(payload, magic):
+    data = (magic + struct.pack(">H", len(payload)) + payload
+            + struct.pack(">I", zlib.crc32(payload)))
+    return [(b >> j) & 1 for b in data for j in range(7, -1, -1)]
+
+
+def _unframe_magic(bits, magic):
+    by = bytearray()
+    for i in range(0, len(bits) - 7, 8):
+        v = 0
+        for j in range(8):
+            v = (v << 1) | bits[i + j]
+        by.append(v)
+    if bytes(by[:3]) != magic or len(by) < 9:
+        return None
+    ln = struct.unpack(">H", bytes(by[3:5]))[0]
+    payload = bytes(by[5:5 + ln])
+    if len(payload) < ln or len(by) < 5 + ln + 4:
+        return None
+    crc = struct.unpack(">I", bytes(by[5 + ln:9 + ln]))[0]
+    return payload if zlib.crc32(payload) == crc else None
+
+
+def _width_crossovers(nbands, floor_hz):
+    if nbands == 1:
+        return []
+    return list(np.geomspace(floor_hz, 16000.0, nbands + 1)[1:-1])
+
+
+def _width_split(sig, sr, nbands, floor_hz, order):
+    """Complementary cascaded-residual split; components sum exactly.
+    bands=1: [sig]. bands>1: [below-floor, band0, ..., bandN-1]."""
+    if nbands == 1:
+        return [sig.copy()]
+    def lp(c, s):
+        sos = butter(order, c, btype="low", fs=sr, output="sos")
+        return sosfiltfilt(sos, s)
+    comps, rem = [], sig.copy()
+    lo = lp(floor_hz, rem)
+    comps.append(lo)
+    rem = rem - lo
+    for c in _width_crossovers(nbands, floor_hz):
+        lo = lp(c, rem)
+        comps.append(lo)
+        rem = rem - lo
+    comps.append(rem)
+    return comps
+
+
+def _width_measure(x, sr, cfg, mid_energy=None):
+    """Per-component (W, dW, mid_rms, side_rms)."""
+    n = int(round(sr * cfg["win_ms"] / 1000.0))
+    total = len(x) // n
+    mid = (x[:, 0] + x[:, 1]) / 2.0
+    side = (x[:, 0] - x[:, 1]) / 2.0
+    if mid_energy is None:
+        mid_energy = []
+        for comp in _width_split(mid, sr, cfg["bands"], cfg["floor_hz"],
+                                 cfg["order"]):
+            y = comp[:total * n].reshape(total, n)
+            mid_energy.append(np.einsum('ij,ij->i', y, y) / n)
+    out = []
+    for b, comp in enumerate(_width_split(side, sr, cfg["bands"],
+                                          cfg["floor_hz"], cfg["order"])):
+        y = comp[:total * n].reshape(total, n)
+        e_side = np.einsum('ij,ij->i', y, y) / n
+        e_mid = mid_energy[b]
+        W = 10.0 * np.log10((e_side + 1e-18) / (e_mid + 1e-18))
+        pairs = total // 2
+        dw = W[0:2 * pairs:2] - W[1:2 * pairs:2]
+        out.append((W, dw, np.sqrt(e_mid), np.sqrt(e_side)))
+    return out, mid_energy, n, total
+
+
+def _width_valid(mid_rms, side_rms):
+    mdb = 20 * np.log10(mid_rms + 1e-12)
+    sdb = 20 * np.log10(side_rms + 1e-12)
+    finite = mdb[mdb > -200]
+    if len(finite) == 0:
+        return np.zeros(len(mdb), dtype=bool)
+    floor = np.median(finite) - 40.0
+    return (mdb > floor) & (sdb > floor - 10.0)
+
+
+def _width_bands(x, sr, cfg):
+    """Component list with candidate/selection info; component 0 is
+    inactive (untouched lows) when bands > 1."""
+    meas, mid_energy, n, total = _width_measure(x, sr, cfg)
+    bands = []
+    for b, (W, dw, mid_rms, side_rms) in enumerate(meas):
+        inactive = cfg["bands"] > 1 and b == 0
+        valid = _width_valid(mid_rms, side_rms)
+        cand = [] if inactive else [
+            p for p in range(len(dw))
+            if abs(dw[p]) <= cfg["cand_db"]
+            and valid[2 * p] and valid[2 * p + 1]]
+        domain = (b"rancor-select" if cfg["bands"] == 1
+                  else b"rancor-select-%d" % b)
+        sel = [cand[i] for i in select_indices(
+            _WIDTH_KEY[0], len(cand), cfg["density_den"], domain)] \
+            if cand else []
+        bands.append(dict(W=W, dw=dw, valid=valid, cand=cand, sel=sel,
+                          inactive=inactive))
+    return bands, mid_energy, n, total
+
+
+_WIDTH_KEY = [b""]  # set by width_encode/decode before _width_bands
+
+
+def width_capacity(x, sr, cfg, key):
+    _WIDTH_KEY[0] = key
+    bands, *_ = _width_bands(x, sr, cfg)
+    return sum(len(b["sel"]) for b in bands)
+
+
+def _envelope(gains_db, n, total, sr, xfade_ms=10.0):
+    xf = max(2, int(round(sr * xfade_ms / 1000.0)))
+    lin = 10.0 ** (gains_db / 20.0)
+    g = np.repeat(lin, n)[:total * n]
+    t = (np.arange(xf) + 0.5) / xf
+    ramp = 0.5 - 0.5 * np.cos(np.pi * t)
+    starts = np.arange(1, total) * n - xf // 2
+    idx = starts[:, None] + np.arange(xf)[None, :]
+    ok = (starts >= 0) & (starts + xf <= total * n)
+    idx = idx[ok]
+    g[idx] = (lin[:-1][ok, None] * (1 - ramp)[None, :]
+              + lin[1:][ok, None] * ramp[None, :])
+    return g
+
+
+def width_encode(x, sr, payload, key, cfg):
+    if x.shape[1] < 2:
+        raise ValueError("width scheme needs a stereo carrier")
+    _WIDTH_KEY[0] = key
+    bands, mid_energy, n, total = _width_bands(x, sr, cfg)
+    pairs = total // 2
+    capacity = sum(len(b["sel"]) for b in bands)
+    bits = _frame_bits_magic(payload, RANCOR_MAGIC)
+    if len(bits) > capacity:
+        raise ValueError(f"payload needs {len(bits)} bits, "
+                         f"capacity {capacity}")
+    desired = [dict() for _ in bands]
+    k = 0
+    for b in range(len(bands)):
+        for p in bands[b]["sel"]:
+            if k < len(bits):
+                desired[b][p] = bits[k]
+                k += 1
+    target_db = cfg["ratio_db"]
+    targets = []
+    for b in range(len(bands)):
+        if bands[b]["inactive"]:
+            targets.append({})
+            continue
+        dw, cand, valid = bands[b]["dw"], bands[b]["cand"], bands[b]["valid"]
+        target = {}
+        if cfg["mode"] == "stealth":  # lukeskywalker
+            for p, want in desired[b].items():
+                if (1 if dw[p] >= 0 else 0) == want:
+                    continue
+                mag = max(0.1, abs(dw[p]))
+                target[p] = mag if want else -mag
+        else:
+            if cfg["chaff"] == "tuned":
+                signs = [1.0 if dw[p] >= 0 else -1.0 for p in cand]
+                chaff = markov_bits(key, pairs,
+                                    b"rancor-chaff-tuned-%d" % b
+                                    if cfg["bands"] > 1
+                                    else b"rancor-chaff-tuned",
+                                    tuned_p_stay(signs))
+            elif cfg["chaff"] == "none":
+                chaff = [1 if dw[p] >= 0 else 0 for p in range(pairs)]
+            else:  # uniform / markov -> uniform for jabba fidelity
+                chaff = uniform_bits(key, pairs,
+                                     b"rancor-chaff-%d" % b
+                                     if cfg["bands"] > 1
+                                     else b"rancor-chaff")
+            for p in cand:
+                want = desired[b].get(p, chaff[p])
+                target[p] = target_db if want else -target_db
+            if cfg["guard"] == "on" and cfg["mode"] == "strong":
+                for p in range(pairs):
+                    if cfg["cand_db"] < abs(dw[p]) <= cfg["guard_db"] \
+                            and valid[2 * p] and valid[2 * p + 1]:
+                        target[p] = cfg["guard_db"] if dw[p] >= 0 \
+                            else -cfg["guard_db"]
+        targets.append(target)
+
+    mid = (x[:, 0] + x[:, 1]) / 2.0
+    side = (x[:, 0] - x[:, 1]) / 2.0
+    side_comps = [c.astype(np.float32) for c in
+                  _width_split(side, sr, cfg["bands"], cfg["floor_hz"],
+                               cfg["order"])]
+    gains = [np.zeros(total) for _ in bands]
+    cand_sets = [set(b["cand"]) for b in bands]
+    max_iters = 12 if cfg["bands"] == 1 else 60
+    damping = 1.0 if cfg["bands"] == 1 else 0.85
+    tol = 0.02 if cfg["bands"] == 1 else 0.1
+    out = x.copy()
+    converged = False
+    for _ in range(max_iters):
+        side_stego = np.zeros_like(side)
+        for b in range(len(bands)):
+            env = np.ones(len(side))
+            env[:total * n] = _envelope(gains[b], n, total, sr)
+            side_stego += side_comps[b].astype(np.float64) * env
+        out = np.empty_like(x)
+        out[:, 0] = mid + side_stego
+        out[:, 1] = mid - side_stego
+        meas, *_ = _width_measure(out, sr, cfg, mid_energy)
+        any_fix = False
+        for b in range(len(bands)):
+            if bands[b]["inactive"]:
+                continue
+            _, dw2, mid_rms2, side_rms2 = meas[b]
+            valid2 = _width_valid(mid_rms2, side_rms2)
+            cand2 = {p for p in range(pairs)
+                     if abs(dw2[p]) <= cfg["cand_db"]
+                     and valid2[2 * p] and valid2[2 * p + 1]}
+            fix = {p: t for p, t in targets[b].items()
+                   if abs(dw2[p] - t) > tol}
+            for p, want in desired[b].items():
+                if (1 if dw2[p] >= 0 else 0) != want and p not in fix:
+                    mag = max(0.1, abs(bands[b]["dw"][p])) \
+                        if cfg["mode"] == "stealth" else target_db
+                    fix[p] = mag if want else -mag
+                    targets[b][p] = fix[p]
+            for p in cand2 ^ cand_sets[b]:
+                if p not in fix and p not in targets[b]:
+                    fix[p] = bands[b]["dw"][p]
+            if fix:
+                any_fix = True
+                for p, t in fix.items():
+                    adj = damping * (t - dw2[p]) / 2.0
+                    gains[b][2 * p] += adj
+                    gains[b][2 * p + 1] -= adj
+        if not any_fix:
+            converged = True
+            break
+    if not converged:
+        # Decode may still succeed (signs settle before magnitudes);
+        # only fail if self-decode fails.
+        if width_decode(out, sr, key, cfg) != payload:
+            raise RuntimeError("width verify-and-repair did not "
+                               "converge and self-decode failed")
+    elif width_decode(out, sr, key, cfg) != payload:
+        raise RuntimeError("width self-decode failed after repair")
+    return out
+
+
+def width_decode(x, sr, key, cfg):
+    if x.shape[1] < 2:
+        return None
+    _WIDTH_KEY[0] = key
+    bands, *_ = _width_bands(x, sr, cfg)
+    bits = []
+    for b in range(len(bands)):
+        if bands[b]["inactive"]:
+            continue
+        dw = bands[b]["dw"]
+        bits.extend(1 if dw[p] >= 0 else 0 for p in bands[b]["sel"])
+    if not bits:
+        return None
+    return _unframe_magic(bits, RANCOR_MAGIC)
+
+
+# --------------------------------------------------------------------------
 # Configuration: defaults, presets, explicit overrides
 # --------------------------------------------------------------------------
 
@@ -555,6 +846,7 @@ BASE = dict(
     cand_db=2.5, guard_db=3.5, candidate_band_db=3.0, max_nudge_db=None,
     mag_floor=0.3, mag_cap=1.8, min_peak_db=-40.0,
     touch="all", payload_only=False, mag_mode="sample",
+    bands=1, floor_hz=250.0, order=12,
 )
 
 STEALTH = dict(mode="stealth", ratio_db=1.0, cand_db=2.0, guard_db=3.0,
@@ -572,6 +864,16 @@ PRESETS = {
                    candidate_band_db=3.0, margin_db=0.5, max_nudge_db=6.0),
     "capacity": dict(scheme="threshold", mode="strong", density_den=4,
                      chaff="markov", max_nudge_db=6.0),
+    # Rancor width channel (co-equal second channel)
+    "jabba": dict(scheme="width", mode="weak", ratio_db=1.0,
+                  cand_db=2.0, guard_db=3.0, chaff="uniform",
+                  guard="off", bands=1),
+    "bobafett": dict(scheme="width", mode="strong", ratio_db=1.0,
+                     cand_db=2.0, guard_db=3.0, chaff="tuned",
+                     guard="on", bands=1),
+    "lukeskywalker": dict(scheme="width", mode="stealth", ratio_db=1.0,
+                          cand_db=2.0, guard_db=3.0, chaff="none",
+                          guard="off", bands=1),
 }
 
 CONFIG_KEYS = list(BASE.keys())
@@ -585,7 +887,7 @@ def resolve_config(explicit):
     if preset:
         cfg.update(PRESETS[preset])
     # Stealth mode brings its measured parameter set unless overridden.
-    if explicit.get("mode") == "stealth" and preset not in ("empire", "darthvader"):
+    if explicit.get("mode") == "stealth" and preset not in ("empire", "darthvader", "lukeskywalker"):
         for k, v in STEALTH.items():
             if k not in explicit:
                 cfg[k] = v
@@ -626,8 +928,23 @@ def validate(cfg, explicit):
     if cfg["candidate_band_db"] is not None \
             and cfg["candidate_band_db"] <= 0:
         errs.append("--candidate-band-db must be positive or 'none'")
+    if cfg["bands"] < 1:
+        errs.append("--bands must be >= 1")
+    if cfg["floor_hz"] <= 0 or cfg["order"] < 1:
+        errs.append("--floor-hz must be positive, --order >= 1")
+    if cfg["scheme"] != "width":
+        for k in ("bands", "floor_hz", "order"):
+            if k in explicit:
+                errs.append(f"--{k.replace('_', '-')} is width-only")
     # Options that belong to the other scheme: refuse silent mismatch.
-    if cfg["scheme"] == "differential":
+    if cfg["scheme"] == "width":
+        for k in ("statistic", "channels", "margin_db", "thresh_db",
+                  "gain_search_db", "candidate_band_db", "max_nudge_db",
+                  "mag_floor", "mag_cap", "min_peak_db", "mag_mode",
+                  "touch", "payload_only"):
+            if k in explicit:
+                errs.append(f"--{k.replace('_', '-')} is not a width option")
+    elif cfg["scheme"] == "differential":
         for k in ("statistic", "channels"):
             if k in explicit and explicit[k] != BASE[k]:
                 errs.append(f"--{k.replace('_', '-')} is threshold-only; "
@@ -677,14 +994,19 @@ def parse_band(s):
 def add_options(p):
     s = argparse.SUPPRESS  # only options actually passed appear in vars()
     p.add_argument("--preset", choices=["stormtrooper", "moff", "grandmoff", "darthvader",
+                                        "jabba", "bobafett", "lukeskywalker",
                                         "ctf", "empire", "robust", "capacity"], default=s,
                    help="ctf: diff weak ratio1.5 (MP3 320k, detectable); "
                         "empire: diff stealth guard-none (AUC~0.54, "
                         "fragile); robust: diff strong tuned guard-on "
                         "(gain-ride proof); capacity: threshold strong "
                         "density1/4 gain-search. Explicit options "
-                        "override preset values.")
-    p.add_argument("--scheme", choices=["threshold", "differential"],
+                        "override preset values. Width channel: "
+                        "jabba (weak), bobafett (guard, MP3 joint), "
+                        "lukeskywalker (stealth AUC~0.57); add "
+                        "--bands N --floor-hz 250 --order 12 for "
+                        "multiband width.")
+    p.add_argument("--scheme", choices=["threshold", "differential", "width"],
                    default=s)
     p.add_argument("--mode", choices=["weak", "strong", "stealth"],
                    default=s)
@@ -701,7 +1023,7 @@ def add_options(p):
     p.add_argument("--margin-db", type=float, default=s,
                    help="threshold weak margin dB (default 0.5)")
     p.add_argument("--chaff", choices=["markov", "tuned", "carrier",
-                                        "none"], default=s)
+                                        "uniform", "none"], default=s)
     p.add_argument("--guard", choices=["on", "off", "sampled"], default=s,
                    help="differential guard band: on=exact, "
                         "sampled=distribution-matched, off=stealth")
@@ -745,6 +1067,15 @@ def add_options(p):
                    default=s,
                    help="strong magnitude: sample distribution or "
                         "preserve natural |ratio| (stealth)")
+    p.add_argument("--bands", type=int, default=s,
+                   help="width multiband count (default 1 = classic "
+                        "rancor; 8/12/16 measured, order12)")
+    p.add_argument("--floor-hz", type=float, default=s,
+                   help="width multiband floor Hz, below untouched "
+                        "(default 250)")
+    p.add_argument("--order", type=int, default=s,
+                   help="width crossover Butterworth order "
+                        "(default 12; 4 collapses at 12+ bands)")
 
 
 def build_parser():
@@ -817,7 +1148,15 @@ def config_summary(cfg, preset):
              f"scheme={cfg['scheme']}", f"mode={cfg['mode']}",
              f"win_ms={cfg['win_ms']:g}",
              f"density=1/{cfg['density_den']}"]
-    if cfg["scheme"] == "differential":
+    if cfg["scheme"] == "width":
+        parts += [f"bands={cfg['bands']}",
+                  f"floor_hz={cfg['floor_hz']:g}",
+                  f"order={cfg['order']}",
+                  f"target_db={cfg['ratio_db']:g}",
+                  f"cand_db={cfg['cand_db']:g}",
+                  f"guard={cfg['guard']}({cfg['guard_db']:g}dB)",
+                  f"chaff={cfg['chaff']}"]
+    elif cfg["scheme"] == "differential":
         parts += [f"ratio_db={cfg['ratio_db']:g}",
                   f"cand_db={cfg['cand_db']:g}",
                   f"guard={cfg['guard']}({cfg['guard_db']:g}dB)",
@@ -872,6 +1211,11 @@ def main(argv=None):
             thresh_src = "median-derived"
         if cfg["scheme"] == "threshold":
             cap = threshold_capacity(x, sr, cfg, thresh_db)
+        elif cfg["scheme"] == "width":
+            if x.shape[1] < 2:
+                print("error: width scheme needs stereo", file=sys.stderr)
+                return 2
+            cap = width_capacity(x, sr, cfg, key)
         else:
             cap = diff_capacity(x, sr, cfg)
         print(config_summary(cfg, explicit.get("preset")))
@@ -883,6 +1227,8 @@ def main(argv=None):
         try:
             if cfg["scheme"] == "threshold":
                 y = threshold_encode(x, sr, payload, key, cfg, thresh_db)
+            elif cfg["scheme"] == "width":
+                y = width_encode(x, sr, payload, key, cfg)
             else:
                 y = diff_encode(x, sr, payload, key, cfg)
         except (ValueError, RuntimeError) as e:
@@ -927,6 +1273,8 @@ def main(argv=None):
             print(f"thresh_db={thresh_db:.4f} (supplied)",
                   file=sys.stderr)
         payload = threshold_decode(x, sr, key, cfg, thresh_db)
+    elif cfg["scheme"] == "width":
+        payload = width_decode(x, sr, key, cfg)
     else:
         payload = diff_decode(x, sr, key, cfg)
     if payload is None:

@@ -11,7 +11,8 @@ destroy it — except differential weak mode, which rides through MP3
 
 ## What this is
 
-A proof of concept for hiding a message in the *dynamics* of music —
+A proof of concept for hiding a message in the *dynamics and stereo
+image* of music — two co-equal channels in one tool —
 not in LSBs, not in echo or spread spectrum, but in whether short
 windows of the track sit just above or just below an exact amplitude
 threshold, or which of two adjacent windows is louder. Selection of
@@ -21,7 +22,8 @@ Rivest's winnow-and-chaff: an analyst can detect that *something* is
 embedded, but without the key the crossings are just noise. Detection
 is not decoding.
 
-Two encoding schemes, one unified tool (`deathstar.py`):
+Three encoding schemes across two channels, one unified tool
+(`deathstar.py`):
 
 - **Threshold** — each selected window's peak (or RMS) is nudged to a
   margin above or below a threshold set at the carrier's median window
@@ -37,6 +39,16 @@ Two encoding schemes, one unified tool (`deathstar.py`):
   comparison. Quieter than threshold, and the weak mode survives
   MP3 320k.
 
+- **Width (Rancor)** — each bit is which of two adjacent windows is
+  *wider* (mid/side energy ratio). Side-channel gain envelope, mid
+  untouched. Single-band or multiband (log-spaced crossovers, 250 Hz
+  floor, order-12 filters): 12 bands converged at ~2,300–3,000
+  bits/track, 16 decodes, 20 dead. Guard-band mode survives MP3 320k
+  joint stereo (M/S coding stores this channel natively); mono
+  fold-down kills it cleanly. A third measured channel, FFT
+  amplitude bands (`fftband_probe.py`), scales to 20 bands order-12
+  before breaking at 24.
+
 Modes: **weak** (exact fixed margins/ratios, uniform chaff —
 trivially detectable, deliberately, codec-proof), **strong**
 (distribution-matched magnitudes sampled from the carrier's own
@@ -46,7 +58,7 @@ chaff, guard band off, touch-only-flips, payload-only, preserved
 magnitudes — classifier AUC ~0.54, near chance, but fragile).
 
 The original single-scheme modules (`dynstego.py`,
-`dynstego_differential.py`) are kept unchanged for report-level
+`dynstego_differential.py`, `rancor.py`) are kept unchanged for report-level
 reproducibility. `deathstar.py` consolidates them with every measured
 option exposed.
 
@@ -77,6 +89,9 @@ same preset/options used to embed.
 | `darthvader` | differential stealth: chaff none, guard off, touch flips, payload-only, preserve magnitudes, density 1/2 | Stealthiest measured (AUC 0.541), quietest nulls; fragile to gain rides and dither. Lossless only. |
 | `grandmoff` | differential strong, chaff tuned, guard on, density 1/2 | Survives static ±3 dB and gain rides; detectable (AUC 1.000). |
 | `moff` | threshold strong, density 1/4, band ±3 dB, margin 0.5, gain-search ±3 dB | Most bits; stealthiest threshold mode (AUC 0.754); audible to a trained ear. Record the printed `thresh_db` for extract. |
+| `jabba` | width weak, uniform chaff, density 1/2 | Detectable, MP3-fragile; multiband `--bands 8 --order 12` cap ~2,100 bits. |
+| `bobafett` | width strong, tuned chaff, guard on | Survives MP3 320k joint stereo; multiband `--bands 12 --order 12` cap ~3,000 bits. |
+| `lukeskywalker` | width stealth, payload-only touch-flips | AUC 0.570, quiet; codec-fragile, mono kills it. |
 
 ```sh
 # CTF / MP3-surviving
@@ -88,6 +103,14 @@ deathstar.py extract out.wav --preset stormtrooper --key "$KEY"
 deathstar.py embed in.wav --preset darthvader --key "$KEY" \
   --message-file msg.bin --out out.wav
 deathstar.py extract out.wav --preset darthvader --key "$KEY" --out msg.bin
+
+# Width channel (Rancor), single- and multiband
+deathstar.py embed in.wav --preset bobafett --key "$KEY" \
+  --message 'Death Star plans!!' --out out.wav
+deathstar.py embed in.wav --preset bobafett --bands 12 --order 12 \
+  --key "$KEY" --message-file plans.bin --out out.wav
+deathstar.py extract out.wav --preset bobafett --bands 12 --order 12 \
+  --key "$KEY"
 
 # Capacity: note the printed thresh_db, pass it back at extract
 deathstar.py embed in.wav --preset moff --key "$KEY" \
@@ -106,7 +129,10 @@ mismatched options fail CRC and exit non-zero. `--key-file` and
 All measured knobs are exposed; `deathstar.py embed --help` is the
 full list. Highlights:
 
-- `--scheme {threshold,differential}`, `--mode {weak,strong,stealth}`
+- `--scheme {threshold,differential,width}`, `--mode {weak,strong,stealth}`
+- Width: `--bands N` (1 = classic rancor; 8/12/16 measured),
+  `--floor-hz 250` (below untouched), `--order 12` (crossover order;
+  order 4 collapses at 12+ bands)
 - `--win-ms` — window size (default 100; swept 25–500, see
   `window-size-report-2026-12-14.md`)
 - `--density 1/2` / `--density-den 2` — selection density
@@ -199,8 +225,9 @@ other-artist and listenability runs used native rates in place.
 
 ## Files
 
-- `deathstar.py` — unified tool (this README's subject)
-- `dynstego.py`, `dynstego_differential.py` — original modules, unchanged
+- `deathstar.py` — unified tool: dynamics + width channels (this README's subject)
+- `dynstego.py`, `dynstego_differential.py`, `rancor.py` — original modules, unchanged
+- `fftband_probe.py`, `profile_encode.py` — FFT amplitude-band channel + encode-cost profile
 - `spec-2026-12-14.md`, `references.md`
 - Reports: grandmoffness matrix, differential, MP3 hardening, chaff
   variants, other-artists corpus, steganalysis classifier, detection
@@ -250,9 +277,12 @@ Custom parameters (any option overrides the preset individually):
 Notes: encode AFTER final mastering/dither; lossless delivery except
 stormtrooper, which survives MP3 320k. Key travels out of band.
 
-## Second channel: Rancor (stereo width)
+## Channel 2: Rancor (stereo width)
 
-`rancor.py` embeds in mid/side width ratio per 100 ms window,
+Width is a co-equal channel in `deathstar.py` (scheme `width`,
+presets jabba/bobafett/lukeskywalker, `--bands/--floor-hz/--order`);
+`rancor.py` is the original single-band module, framing preserved so
+existing files decode. It embeds in mid/side width ratio per 100 ms window,
 differential sign bit, same keyed selection and winnow-and-chaff.
 Presets: `jabba` (weak), `bobafett` (guard on; survives MP3 320k joint
 stereo 4/4 — M/S coding stores this channel), `lukeskywalker` (stealth,
@@ -277,7 +307,9 @@ care as successes (`rancor-band-count-2026-12-14.md`, code
   Golden 2,288 bits (null −33.3), Sabrina 2,987 bits (null −37.1),
   converged, bit-exact, max gain ≤5.1 dB.** 16 bands order-12 decodes
   bit-exact (Sabrina ~3,841 bits, null −36.6) without formal
-  convergence in 60 repair iterations.
+  convergence in 60 repair iterations. Extension: 20/24/32 bands
+  order-12 fail everywhere (nulls −22 to +2, gains to 48 dB) —
+  rancor frontier is 16 decode / 20 dead.
 - Ear verdict (Sabrina 16-band): "isn't bad at all... a little
   psychoacoustic weirdness, but not enough to cause any listenability
   issues."
@@ -296,6 +328,18 @@ options) against the corpus tracks named in the reports; raw sweep
 JSON retained with the research files. `deathstar.py --help` documents
 every dynamics option and preset; per-report reproduction parameters
 are in the report files in this repo.
+
+## Channel 3: FFT amplitude bands
+
+Per-band amplitude dynamics (`fftband_probe.py`, report
+`fft-band-probe-2026-12-14.md`): differential sign bit per frequency
+band, equal L/R band gains (width preserved, survives mono).
+Order-4 ceiling 6 bands; steep order-12 crossovers restore the
+frontier — 12 converged (Sabrina 2,709 bits, null −29.4), 16 clean
+decode both tracks, 20 decode with candidate drift, 24 dead.
+Nulls louder than width (−26…−29 vs −31…−37); MP3 mostly fails at
+weak forcing. Compute profile and unified-tool verification are in
+the report.
 
 ## Audit
 
