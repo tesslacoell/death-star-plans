@@ -163,8 +163,11 @@ full list. Highlights:
   threshold gain rides, strong/stealth under lossy codecs.
 - Steganalysis (leave-one-track-out classifier): threshold weak AUC
   0.999, threshold strong 0.754, differential weak/strong 1.000,
-  differential stealth (guard-none) 0.541. Detection ≠ decoding;
-  content stays key-bound in every mode.
+  differential stealth (guard-none) 0.541. Multiband order-12
+  (2026-12-15): rancor jabba/bobafett 12-band, jabba 16-band, FFT
+  12/16-band all AUC 1.000 — forced magnitudes in every band are
+  trivially detectable. Detection ≠ decoding; content stays
+  key-bound in every mode.
 - Audibility (mastering engineer's ears): threshold-strong is audible
   though the music survives; differential weak sounds like "an
   inferior (not necessarily bad) master"; stealth variants sound
@@ -305,9 +308,11 @@ care as successes (`rancor-band-count-2026-12-14.md`, code
 - Sharper crossovers fix it monotonically (zero-phase filtering doubles
   effective slope; order 12 ≈ 144 dB/oct): **12 bands order-12 clean —
   Golden 2,288 bits (null −33.3), Sabrina 2,987 bits (null −37.1),
-  converged, bit-exact, max gain ≤5.1 dB.** 16 bands order-12 decodes
-  bit-exact (Sabrina ~3,841 bits, null −36.6) without formal
-  convergence in 60 repair iterations. Extension: 20/24/32 bands
+  converged, bit-exact, max gain ≤5.1 dB** (12-band decoded 6/6
+  corpus tracks, 2026-12-15). 16 bands order-12 decodes bit-exact on
+  Golden/Sabrina (Sabrina ~3,841 bits, null −36.6) without formal
+  convergence in 60 repair iterations, but only 4/6 across the corpus
+  — 16 is carrier-dependent, 12 is the reliable ceiling. Extension: 20/24/32 bands
   order-12 fail everywhere (nulls −22 to +2, gains to 48 dB) —
   rancor frontier is 16 decode / 20 dead.
 - Ear verdict (Sabrina 16-band): "isn't bad at all... a little
@@ -335,8 +340,10 @@ Per-band amplitude dynamics (`fftband_probe.py`, report
 `fft-band-probe-2026-12-14.md`): differential sign bit per frequency
 band, equal L/R band gains (width preserved, survives mono).
 Order-4 ceiling 6 bands; steep order-12 crossovers restore the
-frontier — 12 converged (Sabrina 2,709 bits, null −29.4), 16 clean
-decode both tracks, 20 decode with candidate drift, 24 dead.
+frontier — 12 converged (Sabrina 2,709 bits, null −29.4; 6/6 corpus
+tracks decode), 16 clean decode Golden/Sabrina (5/6 corpus), 20
+decode with candidate drift, 24 dead. Steganalysis AUC at 12/16
+bands order-12: 1.000 both (see Measured results).
 Nulls louder than width (−26…−29 vs −31…−37); MP3 mostly fails at
 weak forcing. Compute profile and unified-tool verification are in
 the report.

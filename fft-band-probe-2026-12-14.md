@@ -213,5 +213,59 @@ stormtrooper/darthvader regression. Message exact in all cases.
 ## Open
 
 Guard-band variant for MP3; coupling-aware repair (same fix as
-rancor 12+); stealth variant (guard-none/touch-only) + classifier
-AUC; density/target-dB tradeoff at 6 bands.
+rancor 12+); multiband stealth variant (guard-none/touch-only) —
+forced multiband AUC now measured 1.000 (above); density/target-dB
+tradeoff at 6 bands.
+
+## Steganalysis AUC, multiband order12 (2026-12-15)
+
+Tess asked whether AUC of the order-12 multiband configs was measured.
+It was not; now it is. Same methodology as the dynamics classifier:
+leave-one-track-out logistic regression (numpy, L2=1.0) on 30 s segment
+features, adversary knows the algorithm. Corpus: the 6 tracks in
+`~/dynstego/corpus` on bailetaraan (42 segments/class where all tracks
+decode). Features: pooled across active bands — |delta| histogram
+(delta = dW width / dA FFT), sign balance/autocorrelation, spike
+fractions at the forced magnitudes (1.0 dB target, 3.0 dB guard),
+guard-zone/candidate fractions, base-series stats (37 features,
+mirroring the original 36). Secondary "full" model adds per-band
+center/spike/candidate fractions. Payload "Death Star plans!!", key
+rebellion-key, floor 250 Hz, order 12. Embeddings decode-verified;
+tracks whose embedding does not decode are dropped from that config's
+LOTO and reported. Code `multiband_classifier.py`, raw results
+`multiband-classifier-results.json`. Execution bailetaraan only.
+
+| config | tracks | segs/class | AUC pooled | AUC full | spike@1.0 single-feature AUC |
+|---|---:|---:|---:|---:|---:|
+| rancor jabba 12-band o12 | 6 | 42 | **1.000** | 1.000 | 0.989 |
+| rancor bobafett 12-band o12 | 6 | 42 | **1.000** | 1.000 | 0.980 |
+| rancor jabba 16-band o12 | 4 | 26 | **1.000** | 1.000 | 0.999 |
+| fftband 12-band o12 | 6 | 42 | **1.000** | 1.000 | 1.000 |
+| fftband 16-band o12 | 5 | 30 | **1.000** | 1.000 | 0.986 |
+
+Per-track AUC 1.000 on every held-out track, every config. Mechanism
+is the same structural leak as single-band forced presets, now in
+every band at once: the center bin |delta| < 0.1 dB collapses from
+~0.022 clean to ~0.000 embedded (candidates are forced to +-1.0,
+non-candidates sit beyond 2 dB by definition), and the spike at
+|delta| = 1.0 dB rises ~2.5-3.3x (e.g. fftband-12: 0.0083 -> 0.0274
+of band-pairs). A single hand-picked feature nearly saturates AUC;
+the trained classifier is a formality. Multiband forcing is trivially
+detectable, exactly like jabba/bobafett single-band (1.000) and
+stormtrooper/grandmoff (1.000). Stealth remains the preserve-magnitude
+guard-none family only (darthvader 0.541, lukeskywalker 0.570,
+single-band); no multiband stealth variant exists yet. Detection does
+not imply decoding — key still required, per the threat model.
+
+### 16-band decode is carrier-dependent (new, same run)
+
+12-band order12 decoded 6/6 corpus tracks in both channels
+(jabba/bobafett width caps 1,392-3,545 bits, nulls -30.7...-39.0;
+fftband caps 1,603-4,370, nulls -27.0...-30.4). 16-band did not:
+jabba-16 decoded 4/6 (Innocente and Digital Ghost verify-and-repair
+did not converge and self-decode failed; More decoded at null -20.9,
+far louder than Golden/Sabrina -30.3/-36.6), fftband-16 decoded 5/6
+(Innocente failed, null -28.7). The earlier "16 decodes" frontier was
+measured on Golden+Sabrina only; across the corpus 16-band order12 is
+a sometimes-frontier, 12-band is the reliable ceiling. Failures
+recorded, per research-not-marketing.

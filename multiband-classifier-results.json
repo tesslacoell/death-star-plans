@@ -1,0 +1,544 @@
+{
+ "rancor-jabba-12band-o12": {
+  "channel": "width",
+  "preset": "jabba",
+  "bands": 12,
+  "order": 12,
+  "floor_hz": 250.0,
+  "tracks_used": [
+   "digitalghost-master",
+   "golden-master",
+   "innocente-master",
+   "more-master",
+   "nightclub-premaster",
+   "sabrina-premaster"
+  ],
+  "tracks_dropped": [],
+  "per_track_info": {
+   "digitalghost-master": {
+    "config": "rancor-jabba-12band-o12",
+    "track": "digitalghost-master",
+    "capacity": 1392,
+    "decode_ok": true,
+    "null_db": -36.82376604659618,
+    "segments": 4,
+    "wall_s": 124.8
+   },
+   "golden-master": {
+    "config": "rancor-jabba-12band-o12",
+    "track": "golden-master",
+    "capacity": 2288,
+    "decode_ok": true,
+    "null_db": -33.30026074671183,
+    "segments": 6,
+    "wall_s": 237.1
+   },
+   "innocente-master": {
+    "config": "rancor-jabba-12band-o12",
+    "track": "innocente-master",
+    "capacity": 3545,
+    "decode_ok": true,
+    "null_db": -39.01575896522826,
+    "segments": 12,
+    "wall_s": 895.5
+   },
+   "more-master": {
+    "config": "rancor-jabba-12band-o12",
+    "track": "more-master",
+    "capacity": 1914,
+    "decode_ok": true,
+    "null_db": -30.954282910499096,
+    "segments": 5,
+    "wall_s": 592.6
+   },
+   "nightclub-premaster": {
+    "config": "rancor-jabba-12band-o12",
+    "track": "nightclub-premaster",
+    "capacity": 2718,
+    "decode_ok": true,
+    "null_db": -37.27829316510185,
+    "segments": 7,
+    "wall_s": 214.8
+   },
+   "sabrina-premaster": {
+    "config": "rancor-jabba-12band-o12",
+    "track": "sabrina-premaster",
+    "capacity": 2987,
+    "decode_ok": true,
+    "null_db": -37.07841557187457,
+    "segments": 8,
+    "wall_s": 495.3
+   }
+  },
+  "auc_pooled": 1.0,
+  "auc_pooled_per_track": {
+   "digitalghost-master": 1.0,
+   "golden-master": 1.0,
+   "innocente-master": 1.0,
+   "more-master": 1.0,
+   "nightclub-premaster": 1.0,
+   "sabrina-premaster": 1.0
+  },
+  "n_features_pooled": 37,
+  "auc_full": 1.0,
+  "auc_full_per_track": {
+   "digitalghost-master": 1.0,
+   "golden-master": 1.0,
+   "innocente-master": 1.0,
+   "more-master": 1.0,
+   "nightclub-premaster": 1.0,
+   "sabrina-premaster": 1.0
+  },
+  "n_features_full": 97,
+  "segments_per_class": 42,
+  "auc_spike1_single_feature": 0.9886621315192744,
+  "spike1_clean_mean": 0.00751814138512352,
+  "spike1_emb_mean": 0.019177395620801823,
+  "center_clean_mean": 0.021585089385464763,
+  "center_emb_mean": 0.0
+ },
+ "rancor-bobafett-12band-o12": {
+  "channel": "width",
+  "preset": "bobafett",
+  "bands": 12,
+  "order": 12,
+  "floor_hz": 250.0,
+  "tracks_used": [
+   "digitalghost-master",
+   "golden-master",
+   "innocente-master",
+   "more-master",
+   "nightclub-premaster",
+   "sabrina-premaster"
+  ],
+  "tracks_dropped": [],
+  "per_track_info": {
+   "digitalghost-master": {
+    "config": "rancor-bobafett-12band-o12",
+    "track": "digitalghost-master",
+    "capacity": 1392,
+    "decode_ok": true,
+    "null_db": -30.721745305979585,
+    "segments": 4,
+    "wall_s": 423.4
+   },
+   "golden-master": {
+    "config": "rancor-bobafett-12band-o12",
+    "track": "golden-master",
+    "capacity": 2288,
+    "decode_ok": true,
+    "null_db": -33.03219317471389,
+    "segments": 6,
+    "wall_s": 184.2
+   },
+   "innocente-master": {
+    "config": "rancor-bobafett-12band-o12",
+    "track": "innocente-master",
+    "capacity": 3545,
+    "decode_ok": true,
+    "null_db": -38.56282580172623,
+    "segments": 12,
+    "wall_s": 1311.1
+   },
+   "more-master": {
+    "config": "rancor-bobafett-12band-o12",
+    "track": "more-master",
+    "capacity": 1914,
+    "decode_ok": true,
+    "null_db": -30.75405653884895,
+    "segments": 5,
+    "wall_s": 314.5
+   },
+   "nightclub-premaster": {
+    "config": "rancor-bobafett-12band-o12",
+    "track": "nightclub-premaster",
+    "capacity": 2718,
+    "decode_ok": true,
+    "null_db": -37.04834919633348,
+    "segments": 7,
+    "wall_s": 194.2
+   },
+   "sabrina-premaster": {
+    "config": "rancor-bobafett-12band-o12",
+    "track": "sabrina-premaster",
+    "capacity": 2987,
+    "decode_ok": true,
+    "null_db": -36.9172768665105,
+    "segments": 8,
+    "wall_s": 467.4
+   }
+  },
+  "auc_pooled": 1.0,
+  "auc_pooled_per_track": {
+   "digitalghost-master": 1.0,
+   "golden-master": 1.0,
+   "innocente-master": 1.0,
+   "more-master": 1.0,
+   "nightclub-premaster": 1.0,
+   "sabrina-premaster": 1.0
+  },
+  "n_features_pooled": 37,
+  "auc_full": 1.0,
+  "auc_full_per_track": {
+   "digitalghost-master": 1.0,
+   "golden-master": 1.0,
+   "innocente-master": 1.0,
+   "more-master": 1.0,
+   "nightclub-premaster": 1.0,
+   "sabrina-premaster": 1.0
+  },
+  "n_features_full": 97,
+  "segments_per_class": 42,
+  "auc_spike1_single_feature": 0.979875283446712,
+  "spike1_clean_mean": 0.00751814138512352,
+  "spike1_emb_mean": 0.019657702151188568,
+  "center_clean_mean": 0.021585089385464763,
+  "center_emb_mean": 0.0
+ },
+ "rancor-jabba-16band-o12": {
+  "channel": "width",
+  "preset": "jabba",
+  "bands": 16,
+  "order": 12,
+  "floor_hz": 250.0,
+  "tracks_used": [
+   "golden-master",
+   "more-master",
+   "nightclub-premaster",
+   "sabrina-premaster"
+  ],
+  "tracks_dropped": [
+   "digitalghost-master",
+   "innocente-master"
+  ],
+  "per_track_info": {
+   "digitalghost-master": {
+    "config": "rancor-jabba-16band-o12",
+    "track": "digitalghost-master",
+    "capacity": 1850,
+    "decode_ok": false,
+    "error": "RuntimeError: width verify-and-repair did not converge and self-decode failed"
+   },
+   "golden-master": {
+    "config": "rancor-jabba-16band-o12",
+    "track": "golden-master",
+    "capacity": 2944,
+    "decode_ok": true,
+    "null_db": -30.311568732773488,
+    "segments": 6,
+    "wall_s": 956.6
+   },
+   "innocente-master": {
+    "config": "rancor-jabba-16band-o12",
+    "track": "innocente-master",
+    "capacity": 4660,
+    "decode_ok": false,
+    "error": "RuntimeError: width verify-and-repair did not converge and self-decode failed"
+   },
+   "more-master": {
+    "config": "rancor-jabba-16band-o12",
+    "track": "more-master",
+    "capacity": 2487,
+    "decode_ok": true,
+    "null_db": -20.949001236524857,
+    "segments": 5,
+    "wall_s": 698.7
+   },
+   "nightclub-premaster": {
+    "config": "rancor-jabba-16band-o12",
+    "track": "nightclub-premaster",
+    "capacity": 3488,
+    "decode_ok": true,
+    "null_db": -36.80285658598793,
+    "segments": 7,
+    "wall_s": 893.6
+   },
+   "sabrina-premaster": {
+    "config": "rancor-jabba-16band-o12",
+    "track": "sabrina-premaster",
+    "capacity": 3841,
+    "decode_ok": true,
+    "null_db": -36.63563101353109,
+    "segments": 8,
+    "wall_s": 1075.8
+   }
+  },
+  "auc_pooled": 1.0,
+  "auc_pooled_per_track": {
+   "golden-master": 1.0,
+   "more-master": 1.0,
+   "nightclub-premaster": 1.0,
+   "sabrina-premaster": 1.0
+  },
+  "n_features_pooled": 37,
+  "auc_full": 1.0,
+  "auc_full_per_track": {
+   "golden-master": 1.0,
+   "more-master": 1.0,
+   "nightclub-premaster": 1.0,
+   "sabrina-premaster": 1.0
+  },
+  "n_features_full": 117,
+  "segments_per_class": 26,
+  "auc_spike1_single_feature": 0.9985207100591716,
+  "spike1_clean_mean": 0.008066501273107079,
+  "spike1_emb_mean": 0.01819966003675185,
+  "center_clean_mean": 0.022142736457221385,
+  "center_emb_mean": 0.0
+ },
+ "fftband-12band-o12": {
+  "channel": "fft",
+  "preset": null,
+  "bands": 12,
+  "order": 12,
+  "floor_hz": 250.0,
+  "tracks_used": [
+   "digitalghost-master",
+   "golden-master",
+   "innocente-master",
+   "more-master",
+   "nightclub-premaster",
+   "sabrina-premaster"
+  ],
+  "tracks_dropped": [],
+  "per_track_info": {
+   "digitalghost-master": {
+    "config": "fftband-12band-o12",
+    "track": "digitalghost-master",
+    "capacity": 1603,
+    "null_db": -29.373725622471085,
+    "converged": false,
+    "decode_ok": true,
+    "bit_errors": 0,
+    "cand_drift": 1,
+    "max_gain_db": 7.306844349172922,
+    "repair_iters": 30,
+    "segments": 4,
+    "wall_s": 341.6
+   },
+   "golden-master": {
+    "config": "fftband-12band-o12",
+    "track": "golden-master",
+    "capacity": 2842,
+    "null_db": -27.036749619592317,
+    "converged": false,
+    "decode_ok": true,
+    "bit_errors": 0,
+    "cand_drift": 0,
+    "max_gain_db": 5.117556193579349,
+    "repair_iters": 30,
+    "segments": 6,
+    "wall_s": 705.5
+   },
+   "innocente-master": {
+    "config": "fftband-12band-o12",
+    "track": "innocente-master",
+    "capacity": 4370,
+    "null_db": -30.25521064561896,
+    "converged": false,
+    "decode_ok": true,
+    "bit_errors": 0,
+    "cand_drift": 12,
+    "max_gain_db": 10.097584806167097,
+    "repair_iters": 30,
+    "segments": 12,
+    "wall_s": 1311.8
+   },
+   "more-master": {
+    "config": "fftband-12band-o12",
+    "track": "more-master",
+    "capacity": 2383,
+    "null_db": -27.190747134781898,
+    "converged": true,
+    "decode_ok": true,
+    "bit_errors": 0,
+    "cand_drift": 0,
+    "max_gain_db": 5.0993863055809605,
+    "repair_iters": 19,
+    "segments": 5,
+    "wall_s": 372.7
+   },
+   "nightclub-premaster": {
+    "config": "fftband-12band-o12",
+    "track": "nightclub-premaster",
+    "capacity": 2414,
+    "null_db": -30.379721171405176,
+    "converged": true,
+    "decode_ok": true,
+    "bit_errors": 0,
+    "cand_drift": 0,
+    "max_gain_db": 3.3726976353993945,
+    "repair_iters": 12,
+    "segments": 7,
+    "wall_s": 344.9
+   },
+   "sabrina-premaster": {
+    "config": "fftband-12band-o12",
+    "track": "sabrina-premaster",
+    "capacity": 2709,
+    "null_db": -29.441672330802934,
+    "converged": true,
+    "decode_ok": true,
+    "bit_errors": 0,
+    "cand_drift": 0,
+    "max_gain_db": 6.257460387800647,
+    "repair_iters": 20,
+    "segments": 8,
+    "wall_s": 571.2
+   }
+  },
+  "auc_pooled": 1.0,
+  "auc_pooled_per_track": {
+   "digitalghost-master": 1.0,
+   "golden-master": 1.0,
+   "innocente-master": 1.0,
+   "more-master": 1.0,
+   "nightclub-premaster": 1.0,
+   "sabrina-premaster": 1.0
+  },
+  "n_features_pooled": 37,
+  "auc_full": 1.0,
+  "auc_full_per_track": {
+   "digitalghost-master": 1.0,
+   "golden-master": 1.0,
+   "innocente-master": 1.0,
+   "more-master": 1.0,
+   "nightclub-premaster": 1.0,
+   "sabrina-premaster": 1.0
+  },
+  "n_features_full": 97,
+  "segments_per_class": 42,
+  "auc_spike1_single_feature": 0.9997165532879818,
+  "spike1_clean_mean": 0.008312381796715538,
+  "spike1_emb_mean": 0.027403372551160977,
+  "center_clean_mean": 0.022793557915340112,
+  "center_emb_mean": 0.0
+ },
+ "fftband-16band-o12": {
+  "channel": "fft",
+  "preset": null,
+  "bands": 16,
+  "order": 12,
+  "floor_hz": 250.0,
+  "tracks_used": [
+   "digitalghost-master",
+   "golden-master",
+   "more-master",
+   "nightclub-premaster",
+   "sabrina-premaster"
+  ],
+  "tracks_dropped": [
+   "innocente-master"
+  ],
+  "per_track_info": {
+   "digitalghost-master": {
+    "config": "fftband-16band-o12",
+    "track": "digitalghost-master",
+    "capacity": 2091,
+    "null_db": -27.489700609283915,
+    "converged": false,
+    "decode_ok": true,
+    "bit_errors": 0,
+    "cand_drift": 0,
+    "max_gain_db": 14.332405122016956,
+    "repair_iters": 30,
+    "segments": 4,
+    "wall_s": 370.0
+   },
+   "golden-master": {
+    "config": "fftband-16band-o12",
+    "track": "golden-master",
+    "capacity": 3593,
+    "null_db": -26.115880701109823,
+    "converged": false,
+    "decode_ok": true,
+    "bit_errors": 0,
+    "cand_drift": 0,
+    "max_gain_db": 14.857713131733242,
+    "repair_iters": 30,
+    "segments": 6,
+    "wall_s": 830.3
+   },
+   "innocente-master": {
+    "config": "fftband-16band-o12",
+    "track": "innocente-master",
+    "capacity": 5567,
+    "null_db": -28.711314023890036,
+    "converged": false,
+    "decode_ok": false,
+    "bit_errors": 101,
+    "cand_drift": 24,
+    "max_gain_db": 16.272739134753614,
+    "repair_iters": 30,
+    "segments": 12,
+    "wall_s": 1709.3
+   },
+   "more-master": {
+    "config": "fftband-16band-o12",
+    "track": "more-master",
+    "capacity": 3083,
+    "null_db": -27.029538370326716,
+    "converged": false,
+    "decode_ok": true,
+    "bit_errors": 0,
+    "cand_drift": 0,
+    "max_gain_db": 7.5617045233041305,
+    "repair_iters": 30,
+    "segments": 5,
+    "wall_s": 601.9
+   },
+   "nightclub-premaster": {
+    "config": "fftband-16band-o12",
+    "track": "nightclub-premaster",
+    "capacity": 3078,
+    "null_db": -30.16502992312063,
+    "converged": false,
+    "decode_ok": true,
+    "bit_errors": 0,
+    "cand_drift": 0,
+    "max_gain_db": 8.637659723927554,
+    "repair_iters": 30,
+    "segments": 7,
+    "wall_s": 871.6
+   },
+   "sabrina-premaster": {
+    "config": "fftband-16band-o12",
+    "track": "sabrina-premaster",
+    "capacity": 3546,
+    "null_db": -28.124626076359146,
+    "converged": false,
+    "decode_ok": true,
+    "bit_errors": 0,
+    "cand_drift": 1,
+    "max_gain_db": 13.832355970942631,
+    "repair_iters": 30,
+    "segments": 8,
+    "wall_s": 1086.1
+   }
+  },
+  "auc_pooled": 1.0,
+  "auc_pooled_per_track": {
+   "digitalghost-master": 1.0,
+   "golden-master": 1.0,
+   "more-master": 1.0,
+   "nightclub-premaster": 1.0,
+   "sabrina-premaster": 1.0
+  },
+  "n_features_pooled": 37,
+  "auc_full": 1.0,
+  "auc_full_per_track": {
+   "digitalghost-master": 1.0,
+   "golden-master": 1.0,
+   "more-master": 1.0,
+   "nightclub-premaster": 1.0,
+   "sabrina-premaster": 1.0
+  },
+  "n_features_full": 117,
+  "segments_per_class": 30,
+  "auc_spike1_single_feature": 0.9855555555555555,
+  "spike1_clean_mean": 0.00807780705904663,
+  "spike1_emb_mean": 0.020786915778613812,
+  "center_clean_mean": 0.02333759643913994,
+  "center_emb_mean": 2.777777777777778e-05
+ }
+}
