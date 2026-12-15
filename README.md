@@ -186,6 +186,15 @@ full list. Highlights:
   the stereo encode (median |dW| 0.085 vs 0.092 dB); dynamics
   stormtrooper/darthvader per channel 6/6 both at 1.98x/1.96x,
   darthvader AUC 0.499. Forced FFT AUC 1.000 either way.
+  AUC verification (2026-12-15, auc-verify-2026-12-15.md):
+  darthvader per-channel pooled AUC replicates exactly (0.4993,
+  original 6) and holds on 12 independent carriers (0.5098;
+  combined 18: 0.5018, decode 18/18) against the |pair-ratio|
+  histogram adversary. A sign-balance-aware adversary measures
+  0.69 (fixed payload) / 0.585 (random payload/key): ablation
+  isolates pair-sign mean as the only leaking statistic --
+  clean music has a positive pair-sign bias that payload-bit
+  signs drag down. Magnitude/spike/base features stay at chance.
   MP3 ≤192k reliably, AAC/Opus, embed-then-master,
   threshold gain rides, strong/stealth under lossy codecs.
 - Steganalysis (leave-one-track-out classifier): threshold weak AUC

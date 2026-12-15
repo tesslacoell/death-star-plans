@@ -1,0 +1,2520 @@
+{
+ "question": "verify darthvader per-channel AUC 0.499",
+ "sign_mean_stats": {
+  "replication": {
+   "clean_mean": 0.04012534825300783,
+   "emb_mean": -0.01494503290247971,
+   "clean_std": 0.08086161243052253,
+   "emb_std": 0.09207292387710737,
+   "segments_x_channels": 90
+  },
+  "independent": {
+   "clean_mean": 0.07859953389586223,
+   "emb_mean": 0.007788179712646469,
+   "clean_std": 0.07825407303624302,
+   "emb_std": 0.10788552417272969,
+   "segments_x_channels": 168
+  },
+  "independent_rand": {
+   "clean_mean": 0.07859953389586223,
+   "emb_mean": 0.0439075767244726,
+   "clean_std": 0.07825407303624302,
+   "emb_std": 0.0972577982586364,
+   "segments_x_channels": 168
+  }
+ },
+ "ablation_mbpooled_groups": {
+  "darthvader_replication6": {
+   "hist": {
+    "auc": 0.4962962962962963,
+    "per_track": {
+     "catch-master": 0.5123456790123457,
+     "hearts-master": 0.48148148148148145,
+     "midnightride-master": 0.46875,
+     "psyop-master": 0.5408163265306123,
+     "whatitsounds-master": 0.5102040816326531,
+     "velvetmind": 0.48
+    }
+   },
+   "sign": {
+    "auc": 0.6807407407407408,
+    "per_track": {
+     "catch-master": 0.7716049382716049,
+     "hearts-master": 0.6296296296296297,
+     "midnightride-master": 0.703125,
+     "psyop-master": 0.7755102040816326,
+     "whatitsounds-master": 0.673469387755102,
+     "velvetmind": 0.76
+    }
+   },
+   "absd_stats": {
+    "auc": 0.5004938271604938,
+    "per_track": {
+     "catch-master": 0.5,
+     "hearts-master": 0.5123456790123457,
+     "midnightride-master": 0.4921875,
+     "psyop-master": 0.5,
+     "whatitsounds-master": 0.47959183673469385,
+     "velvetmind": 0.52
+    }
+   },
+   "spikes_guard_candidate": {
+    "auc": 0.5083950617283951,
+    "per_track": {
+     "catch-master": 0.49382716049382713,
+     "hearts-master": 0.5061728395061729,
+     "midnightride-master": 0.5,
+     "psyop-master": 0.5102040816326531,
+     "whatitsounds-master": 0.5102040816326531,
+     "velvetmind": 0.58
+    }
+   },
+   "base": {
+    "auc": 0.5190123456790123,
+    "per_track": {
+     "catch-master": 0.5555555555555556,
+     "hearts-master": 0.5925925925925926,
+     "midnightride-master": 0.546875,
+     "psyop-master": 0.46938775510204084,
+     "whatitsounds-master": 0.5510204081632653,
+     "velvetmind": 0.52
+    }
+   },
+   "valid_frac": {
+    "auc": 0.5,
+    "per_track": {
+     "catch-master": 0.5,
+     "hearts-master": 0.5,
+     "midnightride-master": 0.5,
+     "psyop-master": 0.5,
+     "whatitsounds-master": 0.5,
+     "velvetmind": 0.5
+    }
+   },
+   "hist+sign": {
+    "auc": 0.6903703703703704,
+    "per_track": {
+     "catch-master": 0.6728395061728395,
+     "hearts-master": 0.6604938271604939,
+     "midnightride-master": 0.71875,
+     "psyop-master": 0.7448979591836735,
+     "whatitsounds-master": 0.6224489795918368,
+     "velvetmind": 0.84
+    }
+   },
+   "hist+base": {
+    "auc": 0.5007407407407407,
+    "per_track": {
+     "catch-master": 0.49382716049382713,
+     "hearts-master": 0.5,
+     "midnightride-master": 0.4765625,
+     "psyop-master": 0.5408163265306123,
+     "whatitsounds-master": 0.5204081632653061,
+     "velvetmind": 0.48
+    }
+   },
+   "all_but_sign": {
+    "auc": 0.5034567901234568,
+    "per_track": {
+     "catch-master": 0.5185185185185185,
+     "hearts-master": 0.47530864197530864,
+     "midnightride-master": 0.4609375,
+     "psyop-master": 0.5,
+     "whatitsounds-master": 0.5510204081632653,
+     "velvetmind": 0.48
+    }
+   },
+   "all_but_base": {
+    "auc": 0.6780246913580247,
+    "per_track": {
+     "catch-master": 0.654320987654321,
+     "hearts-master": 0.6358024691358025,
+     "midnightride-master": 0.7109375,
+     "psyop-master": 0.6122448979591837,
+     "whatitsounds-master": 0.6530612244897959,
+     "velvetmind": 0.8
+    }
+   },
+   "sign_mean_only": {
+    "auc": 0.6846913580246914,
+    "per_track": {
+     "catch-master": 0.808641975308642,
+     "hearts-master": 0.6604938271604939,
+     "midnightride-master": 0.65625,
+     "psyop-master": 0.7244897959183674,
+     "whatitsounds-master": 0.6428571428571429,
+     "velvetmind": 0.78
+    }
+   },
+   "sign_ac_only": {
+    "auc": 0.5528395061728395,
+    "per_track": {
+     "catch-master": 0.5,
+     "hearts-master": 0.5802469135802469,
+     "midnightride-master": 0.59375,
+     "psyop-master": 0.673469387755102,
+     "whatitsounds-master": 0.42857142857142855,
+     "velvetmind": 0.6
+    }
+   }
+  },
+  "darthvader_independent12": {
+   "hist": {
+    "auc": 0.5068027210884354,
+    "per_track": {
+     "caustic-buggy": 0.5204081632653061,
+     "heatsync-continuum": 0.53125,
+     "male-tears-talk-to-me": 0.46875,
+     "neon-funeral-avolition": 0.46875,
+     "hyperestis-o-diva": 0.5408163265306123,
+     "matt-hart-decimate": 0.5,
+     "caustic-hold-that-tiger": 0.5714285714285714,
+     "heatsync-far-beyond": 0.4722222222222222,
+     "male-tears-leave-it-alone": 0.5078125,
+     "neon-funeral-high-tech-low-life": 0.5,
+     "hyperestis-safe-house": 0.5078125,
+     "matt-hart-i-am-overlord": 0.515625
+    }
+   },
+   "sign": {
+    "auc": 0.7112386621315193,
+    "per_track": {
+     "caustic-buggy": 0.7653061224489796,
+     "heatsync-continuum": 0.671875,
+     "male-tears-talk-to-me": 0.796875,
+     "neon-funeral-avolition": 0.96875,
+     "hyperestis-o-diva": 0.7142857142857143,
+     "matt-hart-decimate": 0.625,
+     "caustic-hold-that-tiger": 0.7959183673469388,
+     "heatsync-far-beyond": 0.5555555555555556,
+     "male-tears-leave-it-alone": 0.765625,
+     "neon-funeral-high-tech-low-life": 0.76,
+     "hyperestis-safe-house": 0.671875,
+     "matt-hart-i-am-overlord": 0.6796875
+    }
+   },
+   "absd_stats": {
+    "auc": 0.5026218820861678,
+    "per_track": {
+     "caustic-buggy": 0.4897959183673469,
+     "heatsync-continuum": 0.4921875,
+     "male-tears-talk-to-me": 0.515625,
+     "neon-funeral-avolition": 0.5,
+     "hyperestis-o-diva": 0.46938775510204084,
+     "matt-hart-decimate": 0.53125,
+     "caustic-hold-that-tiger": 0.5204081632653061,
+     "heatsync-far-beyond": 0.4861111111111111,
+     "male-tears-leave-it-alone": 0.515625,
+     "neon-funeral-high-tech-low-life": 0.5,
+     "hyperestis-safe-house": 0.546875,
+     "matt-hart-i-am-overlord": 0.5234375
+    }
+   },
+   "spikes_guard_candidate": {
+    "auc": 0.5056689342403629,
+    "per_track": {
+     "caustic-buggy": 0.5408163265306123,
+     "heatsync-continuum": 0.5,
+     "male-tears-talk-to-me": 0.5,
+     "neon-funeral-avolition": 0.5,
+     "hyperestis-o-diva": 0.5102040816326531,
+     "matt-hart-decimate": 0.5078125,
+     "caustic-hold-that-tiger": 0.4897959183673469,
+     "heatsync-far-beyond": 0.5138888888888888,
+     "male-tears-leave-it-alone": 0.5703125,
+     "neon-funeral-high-tech-low-life": 0.52,
+     "hyperestis-safe-house": 0.5,
+     "matt-hart-i-am-overlord": 0.5
+    }
+   },
+   "base": {
+    "auc": 0.5042517006802721,
+    "per_track": {
+     "caustic-buggy": 0.5714285714285714,
+     "heatsync-continuum": 0.484375,
+     "male-tears-talk-to-me": 0.421875,
+     "neon-funeral-avolition": 0.53125,
+     "hyperestis-o-diva": 0.5102040816326531,
+     "matt-hart-decimate": 0.5390625,
+     "caustic-hold-that-tiger": 0.5714285714285714,
+     "heatsync-far-beyond": 0.5277777777777778,
+     "male-tears-leave-it-alone": 0.421875,
+     "neon-funeral-high-tech-low-life": 0.48,
+     "hyperestis-safe-house": 0.46875,
+     "matt-hart-i-am-overlord": 0.609375
+    }
+   },
+   "valid_frac": {
+    "auc": 0.5,
+    "per_track": {
+     "caustic-buggy": 0.5,
+     "heatsync-continuum": 0.5,
+     "male-tears-talk-to-me": 0.5,
+     "neon-funeral-avolition": 0.5,
+     "hyperestis-o-diva": 0.5,
+     "matt-hart-decimate": 0.5,
+     "caustic-hold-that-tiger": 0.5,
+     "heatsync-far-beyond": 0.5,
+     "male-tears-leave-it-alone": 0.5,
+     "neon-funeral-high-tech-low-life": 0.5,
+     "hyperestis-safe-house": 0.5,
+     "matt-hart-i-am-overlord": 0.5
+    }
+   },
+   "hist+sign": {
+    "auc": 0.6922477324263039,
+    "per_track": {
+     "caustic-buggy": 0.7142857142857143,
+     "heatsync-continuum": 0.671875,
+     "male-tears-talk-to-me": 0.875,
+     "neon-funeral-avolition": 0.71875,
+     "hyperestis-o-diva": 0.8061224489795918,
+     "matt-hart-decimate": 0.640625,
+     "caustic-hold-that-tiger": 0.7959183673469388,
+     "heatsync-far-beyond": 0.5555555555555556,
+     "male-tears-leave-it-alone": 0.734375,
+     "neon-funeral-high-tech-low-life": 0.68,
+     "hyperestis-safe-house": 0.671875,
+     "matt-hart-i-am-overlord": 0.6796875
+    }
+   },
+   "hist+base": {
+    "auc": 0.5021967120181405,
+    "per_track": {
+     "caustic-buggy": 0.5102040816326531,
+     "heatsync-continuum": 0.5546875,
+     "male-tears-talk-to-me": 0.46875,
+     "neon-funeral-avolition": 0.46875,
+     "hyperestis-o-diva": 0.5204081632653061,
+     "matt-hart-decimate": 0.4765625,
+     "caustic-hold-that-tiger": 0.5918367346938775,
+     "heatsync-far-beyond": 0.4861111111111111,
+     "male-tears-leave-it-alone": 0.484375,
+     "neon-funeral-high-tech-low-life": 0.46,
+     "hyperestis-safe-house": 0.53125,
+     "matt-hart-i-am-overlord": 0.5390625
+    }
+   },
+   "all_but_sign": {
+    "auc": 0.5042517006802721,
+    "per_track": {
+     "caustic-buggy": 0.5510204081632653,
+     "heatsync-continuum": 0.515625,
+     "male-tears-talk-to-me": 0.46875,
+     "neon-funeral-avolition": 0.46875,
+     "hyperestis-o-diva": 0.47959183673469385,
+     "matt-hart-decimate": 0.5,
+     "caustic-hold-that-tiger": 0.6326530612244898,
+     "heatsync-far-beyond": 0.5,
+     "male-tears-leave-it-alone": 0.46875,
+     "neon-funeral-high-tech-low-life": 0.4,
+     "hyperestis-safe-house": 0.484375,
+     "matt-hart-i-am-overlord": 0.53125
+    }
+   },
+   "all_but_base": {
+    "auc": 0.6797760770975056,
+    "per_track": {
+     "caustic-buggy": 0.7448979591836735,
+     "heatsync-continuum": 0.6953125,
+     "male-tears-talk-to-me": 0.75,
+     "neon-funeral-avolition": 0.78125,
+     "hyperestis-o-diva": 0.7346938775510204,
+     "matt-hart-decimate": 0.6484375,
+     "caustic-hold-that-tiger": 0.7857142857142857,
+     "heatsync-far-beyond": 0.5833333333333334,
+     "male-tears-leave-it-alone": 0.7421875,
+     "neon-funeral-high-tech-low-life": 0.68,
+     "hyperestis-safe-house": 0.6796875,
+     "matt-hart-i-am-overlord": 0.671875
+    }
+   },
+   "sign_mean_only": {
+    "auc": 0.7191043083900227,
+    "per_track": {
+     "caustic-buggy": 0.7653061224489796,
+     "heatsync-continuum": 0.6875,
+     "male-tears-talk-to-me": 0.78125,
+     "neon-funeral-avolition": 0.84375,
+     "hyperestis-o-diva": 0.7346938775510204,
+     "matt-hart-decimate": 0.703125,
+     "caustic-hold-that-tiger": 0.7755102040816326,
+     "heatsync-far-beyond": 0.5833333333333334,
+     "male-tears-leave-it-alone": 0.7265625,
+     "neon-funeral-high-tech-low-life": 0.72,
+     "hyperestis-safe-house": 0.671875,
+     "matt-hart-i-am-overlord": 0.6796875
+    }
+   },
+   "sign_ac_only": {
+    "auc": 0.520124716553288,
+    "per_track": {
+     "caustic-buggy": 0.4489795918367347,
+     "heatsync-continuum": 0.703125,
+     "male-tears-talk-to-me": 0.46875,
+     "neon-funeral-avolition": 0.53125,
+     "hyperestis-o-diva": 0.23469387755102042,
+     "matt-hart-decimate": 0.40625,
+     "caustic-hold-that-tiger": 0.42857142857142855,
+     "heatsync-far-beyond": 0.4166666666666667,
+     "male-tears-leave-it-alone": 0.484375,
+     "neon-funeral-high-tech-low-life": 0.86,
+     "hyperestis-safe-house": 0.578125,
+     "matt-hart-i-am-overlord": 0.5703125
+    }
+   }
+  },
+  "darthvader_independent12_random_payload_key": {
+   "hist": {
+    "auc": 0.5000708616780045,
+    "per_track": {
+     "caustic-buggy": 0.4897959183673469,
+     "heatsync-continuum": 0.4375,
+     "male-tears-talk-to-me": 0.5,
+     "neon-funeral-avolition": 0.5625,
+     "hyperestis-o-diva": 0.47959183673469385,
+     "matt-hart-decimate": 0.46875,
+     "caustic-hold-that-tiger": 0.45918367346938777,
+     "heatsync-far-beyond": 0.4861111111111111,
+     "male-tears-leave-it-alone": 0.53125,
+     "neon-funeral-high-tech-low-life": 0.5,
+     "hyperestis-safe-house": 0.46875,
+     "matt-hart-i-am-overlord": 0.5546875
+    }
+   },
+   "sign": {
+    "auc": 0.5767431972789115,
+    "per_track": {
+     "caustic-buggy": 0.4897959183673469,
+     "heatsync-continuum": 0.609375,
+     "male-tears-talk-to-me": 0.5546875,
+     "neon-funeral-avolition": 0.65625,
+     "hyperestis-o-diva": 0.5816326530612245,
+     "matt-hart-decimate": 0.5859375,
+     "caustic-hold-that-tiger": 0.4897959183673469,
+     "heatsync-far-beyond": 0.5555555555555556,
+     "male-tears-leave-it-alone": 0.546875,
+     "neon-funeral-high-tech-low-life": 0.6,
+     "hyperestis-safe-house": 0.65625,
+     "matt-hart-i-am-overlord": 0.6171875
+    }
+   },
+   "absd_stats": {
+    "auc": 0.49844104308390025,
+    "per_track": {
+     "caustic-buggy": 0.46938775510204084,
+     "heatsync-continuum": 0.5078125,
+     "male-tears-talk-to-me": 0.4609375,
+     "neon-funeral-avolition": 0.40625,
+     "hyperestis-o-diva": 0.5510204081632653,
+     "matt-hart-decimate": 0.4765625,
+     "caustic-hold-that-tiger": 0.46938775510204084,
+     "heatsync-far-beyond": 0.4305555555555556,
+     "male-tears-leave-it-alone": 0.5,
+     "neon-funeral-high-tech-low-life": 0.48,
+     "hyperestis-safe-house": 0.4921875,
+     "matt-hart-i-am-overlord": 0.4375
+    }
+   },
+   "spikes_guard_candidate": {
+    "auc": 0.5060232426303855,
+    "per_track": {
+     "caustic-buggy": 0.5,
+     "heatsync-continuum": 0.5078125,
+     "male-tears-talk-to-me": 0.5,
+     "neon-funeral-avolition": 0.5,
+     "hyperestis-o-diva": 0.5102040816326531,
+     "matt-hart-decimate": 0.5,
+     "caustic-hold-that-tiger": 0.4897959183673469,
+     "heatsync-far-beyond": 0.5138888888888888,
+     "male-tears-leave-it-alone": 0.5546875,
+     "neon-funeral-high-tech-low-life": 0.5,
+     "hyperestis-safe-house": 0.5,
+     "matt-hart-i-am-overlord": 0.5
+    }
+   },
+   "base": {
+    "auc": 0.5009920634920635,
+    "per_track": {
+     "caustic-buggy": 0.5510204081632653,
+     "heatsync-continuum": 0.5078125,
+     "male-tears-talk-to-me": 0.390625,
+     "neon-funeral-avolition": 0.53125,
+     "hyperestis-o-diva": 0.5306122448979592,
+     "matt-hart-decimate": 0.5078125,
+     "caustic-hold-that-tiger": 0.5816326530612245,
+     "heatsync-far-beyond": 0.5555555555555556,
+     "male-tears-leave-it-alone": 0.453125,
+     "neon-funeral-high-tech-low-life": 0.48,
+     "hyperestis-safe-house": 0.453125,
+     "matt-hart-i-am-overlord": 0.53125
+    }
+   },
+   "valid_frac": {
+    "auc": 0.5,
+    "per_track": {
+     "caustic-buggy": 0.5,
+     "heatsync-continuum": 0.5,
+     "male-tears-talk-to-me": 0.5,
+     "neon-funeral-avolition": 0.5,
+     "hyperestis-o-diva": 0.5,
+     "matt-hart-decimate": 0.5,
+     "caustic-hold-that-tiger": 0.5,
+     "heatsync-far-beyond": 0.5,
+     "male-tears-leave-it-alone": 0.5,
+     "neon-funeral-high-tech-low-life": 0.5,
+     "hyperestis-safe-house": 0.5,
+     "matt-hart-i-am-overlord": 0.5
+    }
+   },
+   "hist+sign": {
+    "auc": 0.5757511337868481,
+    "per_track": {
+     "caustic-buggy": 0.5612244897959183,
+     "heatsync-continuum": 0.609375,
+     "male-tears-talk-to-me": 0.5703125,
+     "neon-funeral-avolition": 0.65625,
+     "hyperestis-o-diva": 0.5408163265306123,
+     "matt-hart-decimate": 0.5390625,
+     "caustic-hold-that-tiger": 0.4387755102040816,
+     "heatsync-far-beyond": 0.5833333333333334,
+     "male-tears-leave-it-alone": 0.578125,
+     "neon-funeral-high-tech-low-life": 0.6,
+     "hyperestis-safe-house": 0.625,
+     "matt-hart-i-am-overlord": 0.6484375
+    }
+   },
+   "hist+base": {
+    "auc": 0.49936224489795916,
+    "per_track": {
+     "caustic-buggy": 0.5408163265306123,
+     "heatsync-continuum": 0.46875,
+     "male-tears-talk-to-me": 0.4765625,
+     "neon-funeral-avolition": 0.46875,
+     "hyperestis-o-diva": 0.5306122448979592,
+     "matt-hart-decimate": 0.4765625,
+     "caustic-hold-that-tiger": 0.5102040816326531,
+     "heatsync-far-beyond": 0.5277777777777778,
+     "male-tears-leave-it-alone": 0.5234375,
+     "neon-funeral-high-tech-low-life": 0.48,
+     "hyperestis-safe-house": 0.4765625,
+     "matt-hart-i-am-overlord": 0.5390625
+    }
+   },
+   "all_but_sign": {
+    "auc": 0.498015873015873,
+    "per_track": {
+     "caustic-buggy": 0.5612244897959183,
+     "heatsync-continuum": 0.4609375,
+     "male-tears-talk-to-me": 0.453125,
+     "neon-funeral-avolition": 0.46875,
+     "hyperestis-o-diva": 0.4897959183673469,
+     "matt-hart-decimate": 0.484375,
+     "caustic-hold-that-tiger": 0.4897959183673469,
+     "heatsync-far-beyond": 0.5277777777777778,
+     "male-tears-leave-it-alone": 0.4921875,
+     "neon-funeral-high-tech-low-life": 0.44,
+     "hyperestis-safe-house": 0.46875,
+     "matt-hart-i-am-overlord": 0.5
+    }
+   },
+   "all_but_base": {
+    "auc": 0.5780895691609977,
+    "per_track": {
+     "caustic-buggy": 0.5204081632653061,
+     "heatsync-continuum": 0.609375,
+     "male-tears-talk-to-me": 0.5546875,
+     "neon-funeral-avolition": 0.71875,
+     "hyperestis-o-diva": 0.5306122448979592,
+     "matt-hart-decimate": 0.578125,
+     "caustic-hold-that-tiger": 0.3877551020408163,
+     "heatsync-far-beyond": 0.5694444444444444,
+     "male-tears-leave-it-alone": 0.6484375,
+     "neon-funeral-high-tech-low-life": 0.6,
+     "hyperestis-safe-house": 0.6015625,
+     "matt-hart-i-am-overlord": 0.65625
+    }
+   },
+   "sign_mean_only": {
+    "auc": 0.6082057823129252,
+    "per_track": {
+     "caustic-buggy": 0.5816326530612245,
+     "heatsync-continuum": 0.578125,
+     "male-tears-talk-to-me": 0.7265625,
+     "neon-funeral-avolition": 0.59375,
+     "hyperestis-o-diva": 0.6224489795918368,
+     "matt-hart-decimate": 0.6015625,
+     "caustic-hold-that-tiger": 0.5408163265306123,
+     "heatsync-far-beyond": 0.5833333333333334,
+     "male-tears-leave-it-alone": 0.6015625,
+     "neon-funeral-high-tech-low-life": 0.58,
+     "hyperestis-safe-house": 0.6875,
+     "matt-hart-i-am-overlord": 0.5703125
+    }
+   },
+   "sign_ac_only": {
+    "auc": 0.5264314058956916,
+    "per_track": {
+     "caustic-buggy": 0.47959183673469385,
+     "heatsync-continuum": 0.734375,
+     "male-tears-talk-to-me": 0.3828125,
+     "neon-funeral-avolition": 0.53125,
+     "hyperestis-o-diva": 0.3979591836734694,
+     "matt-hart-decimate": 0.5859375,
+     "caustic-hold-that-tiger": 0.336734693877551,
+     "heatsync-far-beyond": 0.5555555555555556,
+     "male-tears-leave-it-alone": 0.46875,
+     "neon-funeral-high-tech-low-life": 0.76,
+     "hyperestis-safe-house": 0.59375,
+     "matt-hart-i-am-overlord": 0.6328125
+    }
+   }
+  },
+  "darthvader_combined18": {
+   "hist": {
+    "auc": 0.4991587044047834,
+    "per_track": {
+     "replication:catch-master": 0.47530864197530864,
+     "replication:hearts-master": 0.5246913580246914,
+     "replication:midnightride-master": 0.484375,
+     "replication:psyop-master": 0.5102040816326531,
+     "replication:whatitsounds-master": 0.45918367346938777,
+     "replication:velvetmind": 0.56,
+     "independent:caustic-buggy": 0.5204081632653061,
+     "independent:heatsync-continuum": 0.515625,
+     "independent:male-tears-talk-to-me": 0.484375,
+     "independent:neon-funeral-avolition": 0.40625,
+     "independent:hyperestis-o-diva": 0.5612244897959183,
+     "independent:matt-hart-decimate": 0.5,
+     "independent:caustic-hold-that-tiger": 0.5408163265306123,
+     "independent:heatsync-far-beyond": 0.4444444444444444,
+     "independent:male-tears-leave-it-alone": 0.4921875,
+     "independent:neon-funeral-high-tech-low-life": 0.52,
+     "independent:hyperestis-safe-house": 0.4765625,
+     "independent:matt-hart-i-am-overlord": 0.515625
+    }
+   },
+   "sign": {
+    "auc": 0.7047953848927349,
+    "per_track": {
+     "replication:catch-master": 0.7530864197530864,
+     "replication:hearts-master": 0.6234567901234568,
+     "replication:midnightride-master": 0.703125,
+     "replication:psyop-master": 0.7551020408163265,
+     "replication:whatitsounds-master": 0.6836734693877551,
+     "replication:velvetmind": 0.78,
+     "independent:caustic-buggy": 0.7040816326530612,
+     "independent:heatsync-continuum": 0.671875,
+     "independent:male-tears-talk-to-me": 0.8125,
+     "independent:neon-funeral-avolition": 0.96875,
+     "independent:hyperestis-o-diva": 0.7346938775510204,
+     "independent:matt-hart-decimate": 0.671875,
+     "independent:caustic-hold-that-tiger": 0.7959183673469388,
+     "independent:heatsync-far-beyond": 0.6111111111111112,
+     "independent:male-tears-leave-it-alone": 0.75,
+     "independent:neon-funeral-high-tech-low-life": 0.78,
+     "independent:hyperestis-safe-house": 0.6875,
+     "independent:matt-hart-i-am-overlord": 0.6796875
+    }
+   },
+   "absd_stats": {
+    "auc": 0.5014121747491136,
+    "per_track": {
+     "replication:catch-master": 0.5,
+     "replication:hearts-master": 0.5,
+     "replication:midnightride-master": 0.5,
+     "replication:psyop-master": 0.5204081632653061,
+     "replication:whatitsounds-master": 0.47959183673469385,
+     "replication:velvetmind": 0.52,
+     "independent:caustic-buggy": 0.4897959183673469,
+     "independent:heatsync-continuum": 0.484375,
+     "independent:male-tears-talk-to-me": 0.53125,
+     "independent:neon-funeral-avolition": 0.5,
+     "independent:hyperestis-o-diva": 0.4897959183673469,
+     "independent:matt-hart-decimate": 0.5390625,
+     "independent:caustic-hold-that-tiger": 0.4897959183673469,
+     "independent:heatsync-far-beyond": 0.4861111111111111,
+     "independent:male-tears-leave-it-alone": 0.515625,
+     "independent:neon-funeral-high-tech-low-life": 0.5,
+     "independent:hyperestis-safe-house": 0.546875,
+     "independent:matt-hart-i-am-overlord": 0.5390625
+    }
+   },
+   "spikes_guard_candidate": {
+    "auc": 0.4975362057568656,
+    "per_track": {
+     "replication:catch-master": 0.4876543209876543,
+     "replication:hearts-master": 0.5,
+     "replication:midnightride-master": 0.5,
+     "replication:psyop-master": 0.46938775510204084,
+     "replication:whatitsounds-master": 0.47959183673469385,
+     "replication:velvetmind": 0.38,
+     "independent:caustic-buggy": 0.5204081632653061,
+     "independent:heatsync-continuum": 0.5,
+     "independent:male-tears-talk-to-me": 0.5,
+     "independent:neon-funeral-avolition": 0.5,
+     "independent:hyperestis-o-diva": 0.45918367346938777,
+     "independent:matt-hart-decimate": 0.4921875,
+     "independent:caustic-hold-that-tiger": 0.5102040816326531,
+     "independent:heatsync-far-beyond": 0.5138888888888888,
+     "independent:male-tears-leave-it-alone": 0.4921875,
+     "independent:neon-funeral-high-tech-low-life": 0.52,
+     "independent:hyperestis-safe-house": 0.5,
+     "independent:matt-hart-i-am-overlord": 0.5
+    }
+   },
+   "base": {
+    "auc": 0.5088936962922901,
+    "per_track": {
+     "replication:catch-master": 0.5246913580246914,
+     "replication:hearts-master": 0.5555555555555556,
+     "replication:midnightride-master": 0.53125,
+     "replication:psyop-master": 0.46938775510204084,
+     "replication:whatitsounds-master": 0.5306122448979592,
+     "replication:velvetmind": 0.72,
+     "independent:caustic-buggy": 0.5306122448979592,
+     "independent:heatsync-continuum": 0.5234375,
+     "independent:male-tears-talk-to-me": 0.453125,
+     "independent:neon-funeral-avolition": 0.40625,
+     "independent:hyperestis-o-diva": 0.5204081632653061,
+     "independent:matt-hart-decimate": 0.5546875,
+     "independent:caustic-hold-that-tiger": 0.5918367346938775,
+     "independent:heatsync-far-beyond": 0.5277777777777778,
+     "independent:male-tears-leave-it-alone": 0.375,
+     "independent:neon-funeral-high-tech-low-life": 0.54,
+     "independent:hyperestis-safe-house": 0.484375,
+     "independent:matt-hart-i-am-overlord": 0.6171875
+    }
+   },
+   "valid_frac": {
+    "auc": 0.5,
+    "per_track": {
+     "replication:catch-master": 0.5,
+     "replication:hearts-master": 0.5,
+     "replication:midnightride-master": 0.5,
+     "replication:psyop-master": 0.5,
+     "replication:whatitsounds-master": 0.5,
+     "replication:velvetmind": 0.5,
+     "independent:caustic-buggy": 0.5,
+     "independent:heatsync-continuum": 0.5,
+     "independent:male-tears-talk-to-me": 0.5,
+     "independent:neon-funeral-avolition": 0.5,
+     "independent:hyperestis-o-diva": 0.5,
+     "independent:matt-hart-decimate": 0.5,
+     "independent:caustic-hold-that-tiger": 0.5,
+     "independent:heatsync-far-beyond": 0.5,
+     "independent:male-tears-leave-it-alone": 0.5,
+     "independent:neon-funeral-high-tech-low-life": 0.5,
+     "independent:hyperestis-safe-house": 0.5,
+     "independent:matt-hart-i-am-overlord": 0.5
+    }
+   },
+   "hist+sign": {
+    "auc": 0.6905534523165675,
+    "per_track": {
+     "replication:catch-master": 0.6728395061728395,
+     "replication:hearts-master": 0.6481481481481481,
+     "replication:midnightride-master": 0.703125,
+     "replication:psyop-master": 0.7653061224489796,
+     "replication:whatitsounds-master": 0.6632653061224489,
+     "replication:velvetmind": 0.74,
+     "independent:caustic-buggy": 0.7142857142857143,
+     "independent:heatsync-continuum": 0.6875,
+     "independent:male-tears-talk-to-me": 0.859375,
+     "independent:neon-funeral-avolition": 0.84375,
+     "independent:hyperestis-o-diva": 0.8061224489795918,
+     "independent:matt-hart-decimate": 0.640625,
+     "independent:caustic-hold-that-tiger": 0.826530612244898,
+     "independent:heatsync-far-beyond": 0.7222222222222222,
+     "independent:male-tears-leave-it-alone": 0.75,
+     "independent:neon-funeral-high-tech-low-life": 0.68,
+     "independent:hyperestis-safe-house": 0.671875,
+     "independent:matt-hart-i-am-overlord": 0.6796875
+    }
+   },
+   "hist+base": {
+    "auc": 0.5035755062796707,
+    "per_track": {
+     "replication:catch-master": 0.5370370370370371,
+     "replication:hearts-master": 0.5308641975308642,
+     "replication:midnightride-master": 0.515625,
+     "replication:psyop-master": 0.5102040816326531,
+     "replication:whatitsounds-master": 0.4897959183673469,
+     "replication:velvetmind": 0.64,
+     "independent:caustic-buggy": 0.5612244897959183,
+     "independent:heatsync-continuum": 0.515625,
+     "independent:male-tears-talk-to-me": 0.4375,
+     "independent:neon-funeral-avolition": 0.40625,
+     "independent:hyperestis-o-diva": 0.5204081632653061,
+     "independent:matt-hart-decimate": 0.515625,
+     "independent:caustic-hold-that-tiger": 0.5408163265306123,
+     "independent:heatsync-far-beyond": 0.5,
+     "independent:male-tears-leave-it-alone": 0.4921875,
+     "independent:neon-funeral-high-tech-low-life": 0.5,
+     "independent:hyperestis-safe-house": 0.4921875,
+     "independent:matt-hart-i-am-overlord": 0.53125
+    }
+   },
+   "all_but_sign": {
+    "auc": 0.5004206477976083,
+    "per_track": {
+     "replication:catch-master": 0.5308641975308642,
+     "replication:hearts-master": 0.5123456790123457,
+     "replication:midnightride-master": 0.515625,
+     "replication:psyop-master": 0.4897959183673469,
+     "replication:whatitsounds-master": 0.46938775510204084,
+     "replication:velvetmind": 0.52,
+     "independent:caustic-buggy": 0.5612244897959183,
+     "independent:heatsync-continuum": 0.546875,
+     "independent:male-tears-talk-to-me": 0.4453125,
+     "independent:neon-funeral-avolition": 0.40625,
+     "independent:hyperestis-o-diva": 0.47959183673469385,
+     "independent:matt-hart-decimate": 0.5078125,
+     "independent:caustic-hold-that-tiger": 0.6020408163265306,
+     "independent:heatsync-far-beyond": 0.4861111111111111,
+     "independent:male-tears-leave-it-alone": 0.4921875,
+     "independent:neon-funeral-high-tech-low-life": 0.54,
+     "independent:hyperestis-safe-house": 0.4453125,
+     "independent:matt-hart-i-am-overlord": 0.546875
+    }
+   },
+   "all_but_base": {
+    "auc": 0.6838531338260921,
+    "per_track": {
+     "replication:catch-master": 0.6604938271604939,
+     "replication:hearts-master": 0.6604938271604939,
+     "replication:midnightride-master": 0.71875,
+     "replication:psyop-master": 0.6122448979591837,
+     "replication:whatitsounds-master": 0.6428571428571429,
+     "replication:velvetmind": 0.68,
+     "independent:caustic-buggy": 0.7040816326530612,
+     "independent:heatsync-continuum": 0.6484375,
+     "independent:male-tears-talk-to-me": 0.78125,
+     "independent:neon-funeral-avolition": 0.90625,
+     "independent:hyperestis-o-diva": 0.8163265306122449,
+     "independent:matt-hart-decimate": 0.6640625,
+     "independent:caustic-hold-that-tiger": 0.7653061224489796,
+     "independent:heatsync-far-beyond": 0.5972222222222222,
+     "independent:male-tears-leave-it-alone": 0.734375,
+     "independent:neon-funeral-high-tech-low-life": 0.74,
+     "independent:hyperestis-safe-house": 0.65625,
+     "independent:matt-hart-i-am-overlord": 0.71875
+    }
+   },
+   "sign_mean_only": {
+    "auc": 0.7107445466017667,
+    "per_track": {
+     "replication:catch-master": 0.7962962962962963,
+     "replication:hearts-master": 0.6604938271604939,
+     "replication:midnightride-master": 0.65625,
+     "replication:psyop-master": 0.6836734693877551,
+     "replication:whatitsounds-master": 0.6428571428571429,
+     "replication:velvetmind": 0.78,
+     "independent:caustic-buggy": 0.7653061224489796,
+     "independent:heatsync-continuum": 0.6875,
+     "independent:male-tears-talk-to-me": 0.78125,
+     "independent:neon-funeral-avolition": 0.84375,
+     "independent:hyperestis-o-diva": 0.7346938775510204,
+     "independent:matt-hart-decimate": 0.703125,
+     "independent:caustic-hold-that-tiger": 0.7755102040816326,
+     "independent:heatsync-far-beyond": 0.5833333333333334,
+     "independent:male-tears-leave-it-alone": 0.7265625,
+     "independent:neon-funeral-high-tech-low-life": 0.72,
+     "independent:hyperestis-safe-house": 0.6875,
+     "independent:matt-hart-i-am-overlord": 0.6796875
+    }
+   },
+   "sign_ac_only": {
+    "auc": 0.517006189531879,
+    "per_track": {
+     "replication:catch-master": 0.4876543209876543,
+     "replication:hearts-master": 0.4876543209876543,
+     "replication:midnightride-master": 0.5,
+     "replication:psyop-master": 0.46938775510204084,
+     "replication:whatitsounds-master": 0.5918367346938775,
+     "replication:velvetmind": 0.66,
+     "independent:caustic-buggy": 0.3979591836734694,
+     "independent:heatsync-continuum": 0.71875,
+     "independent:male-tears-talk-to-me": 0.46875,
+     "independent:neon-funeral-avolition": 0.46875,
+     "independent:hyperestis-o-diva": 0.23469387755102042,
+     "independent:matt-hart-decimate": 0.5,
+     "independent:caustic-hold-that-tiger": 0.4387755102040816,
+     "independent:heatsync-far-beyond": 0.4166666666666667,
+     "independent:male-tears-leave-it-alone": 0.4375,
+     "independent:neon-funeral-high-tech-low-life": 0.86,
+     "independent:hyperestis-safe-house": 0.5625,
+     "independent:matt-hart-i-am-overlord": 0.6953125
+    }
+   }
+  }
+ },
+ "original_auc_pooled_replication6": 0.49925925925925924,
+ "tracks": {
+  "independent:caustic-buggy:darthvader": {
+   "set": "independent",
+   "slug": "caustic-buggy",
+   "preset": "darthvader",
+   "sr": 48000,
+   "duration_s": 213.0,
+   "channels": [
+    {
+     "capacity": 410,
+     "null_db": -30.898554625789462,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    },
+    {
+     "capacity": 409,
+     "null_db": -30.73646769598645,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    }
+   ],
+   "capacity_total": 819,
+   "null_db": -30.817393221824013,
+   "peak_dbfs": -0.974998547350807,
+   "segments": 7
+  },
+  "independent:caustic-buggy:stormtrooper": {
+   "set": "independent",
+   "slug": "caustic-buggy",
+   "preset": "stormtrooper",
+   "sr": 48000,
+   "duration_s": 213.0,
+   "channels": [
+    {
+     "capacity": 437,
+     "null_db": -20.64246771944069,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    },
+    {
+     "capacity": 436,
+     "null_db": -20.65976296906775,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    }
+   ],
+   "capacity_total": 873,
+   "null_db": -20.651038635217134,
+   "peak_dbfs": -0.24999854735080765,
+   "segments": 7
+  },
+  "independent:caustic-hold-that-tiger:darthvader": {
+   "set": "independent",
+   "slug": "caustic-hold-that-tiger",
+   "preset": "darthvader",
+   "sr": 48000,
+   "duration_s": 213.0,
+   "channels": [
+    {
+     "capacity": 370,
+     "null_db": -28.419646077432212,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    },
+    {
+     "capacity": 377,
+     "null_db": -29.676107731703247,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    }
+   ],
+   "capacity_total": 747,
+   "null_db": -29.024511690959827,
+   "peak_dbfs": -0.9749997091320578,
+   "segments": 7
+  },
+  "independent:caustic-hold-that-tiger:stormtrooper": {
+   "set": "independent",
+   "slug": "caustic-hold-that-tiger",
+   "preset": "stormtrooper",
+   "sr": 48000,
+   "duration_s": 213.0,
+   "channels": [
+    {
+     "capacity": 404,
+     "null_db": -20.248912828950168,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    },
+    {
+     "capacity": 422,
+     "null_db": -20.27725118028673,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    }
+   ],
+   "capacity_total": 826,
+   "null_db": -20.263555395542316,
+   "peak_dbfs": -0.2499997091320573,
+   "segments": 7
+  },
+  "independent:heatsync-continuum:darthvader": {
+   "set": "independent",
+   "slug": "heatsync-continuum",
+   "preset": "darthvader",
+   "sr": 44100,
+   "duration_s": 268.8,
+   "channels": [
+    {
+     "capacity": 574,
+     "null_db": -37.8477547820535,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    },
+    {
+     "capacity": 568,
+     "null_db": -40.09348043998585,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    }
+   ],
+   "capacity_total": 1142,
+   "null_db": -38.80991263695782,
+   "peak_dbfs": -0.9739623003609414,
+   "segments": 8
+  },
+  "independent:heatsync-continuum:stormtrooper": {
+   "set": "independent",
+   "slug": "heatsync-continuum",
+   "preset": "stormtrooper",
+   "sr": 44100,
+   "duration_s": 268.8,
+   "channels": [
+    {
+     "capacity": 595,
+     "null_db": -21.054448445280673,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    },
+    {
+     "capacity": 590,
+     "null_db": -21.13810049042528,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    }
+   ],
+   "capacity_total": 1185,
+   "null_db": -21.095419353791776,
+   "peak_dbfs": -0.2489623003609384,
+   "segments": 8
+  },
+  "independent:heatsync-far-beyond:darthvader": {
+   "set": "independent",
+   "slug": "heatsync-far-beyond",
+   "preset": "darthvader",
+   "sr": 44100,
+   "duration_s": 208.5,
+   "channels": [
+    {
+     "capacity": 427,
+     "null_db": -33.67599565328605,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    },
+    {
+     "capacity": 441,
+     "null_db": -34.23944144175265,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    }
+   ],
+   "capacity_total": 868,
+   "null_db": -33.952670216053036,
+   "peak_dbfs": -0.9739623003609414,
+   "segments": 6
+  },
+  "independent:heatsync-far-beyond:stormtrooper": {
+   "set": "independent",
+   "slug": "heatsync-far-beyond",
+   "preset": "stormtrooper",
+   "error": "RuntimeError: verify-and-repair did not converge",
+   "channels": [
+    {
+     "decode_exact": false
+    },
+    {
+     "decode_exact": false
+    }
+   ],
+   "capacity_total": null,
+   "null_db": null,
+   "segments": 0
+  },
+  "independent:hyperestis-o-diva:darthvader": {
+   "set": "independent",
+   "slug": "hyperestis-o-diva",
+   "preset": "darthvader",
+   "sr": 44100,
+   "duration_s": 211.0,
+   "channels": [
+    {
+     "capacity": 336,
+     "null_db": -30.919286080693563,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    },
+    {
+     "capacity": 303,
+     "null_db": -30.311705779727514,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    }
+   ],
+   "capacity_total": 639,
+   "null_db": -30.61138223687435,
+   "peak_dbfs": -0.9852935580734223,
+   "segments": 7
+  },
+  "independent:hyperestis-o-diva:stormtrooper": {
+   "set": "independent",
+   "slug": "hyperestis-o-diva",
+   "preset": "stormtrooper",
+   "sr": 44100,
+   "duration_s": 211.0,
+   "channels": [
+    {
+     "capacity": 367,
+     "null_db": -21.018813890205415,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    },
+    {
+     "capacity": 344,
+     "null_db": -21.371298733208288,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    }
+   ],
+   "capacity_total": 711,
+   "null_db": -21.1877090623816,
+   "peak_dbfs": -0.24763295601859264,
+   "segments": 7
+  },
+  "independent:hyperestis-safe-house:darthvader": {
+   "set": "independent",
+   "slug": "hyperestis-safe-house",
+   "preset": "darthvader",
+   "sr": 44100,
+   "duration_s": 240.3,
+   "channels": [
+    {
+     "capacity": 464,
+     "null_db": -30.607647630091698,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    },
+    {
+     "capacity": 464,
+     "null_db": -30.37002623921278,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    }
+   ],
+   "capacity_total": 928,
+   "null_db": -30.48416669770984,
+   "peak_dbfs": -0.9882483062756214,
+   "segments": 8
+  },
+  "independent:hyperestis-safe-house:stormtrooper": {
+   "set": "independent",
+   "slug": "hyperestis-safe-house",
+   "preset": "stormtrooper",
+   "sr": 44100,
+   "duration_s": 240.3,
+   "channels": [
+    {
+     "capacity": 498,
+     "null_db": -20.31278615521856,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    },
+    {
+     "capacity": 506,
+     "null_db": -20.39831816390238,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    }
+   ],
+   "capacity_total": 1004,
+   "null_db": -20.356438510443105,
+   "peak_dbfs": -0.2593768794049852,
+   "segments": 8
+  },
+  "independent:male-tears-leave-it-alone:darthvader": {
+   "set": "independent",
+   "slug": "male-tears-leave-it-alone",
+   "preset": "darthvader",
+   "sr": 44100,
+   "duration_s": 260.4,
+   "channels": [
+    {
+     "capacity": 368,
+     "null_db": -30.633104114917252,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    },
+    {
+     "capacity": 355,
+     "null_db": -32.83875301529656,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    }
+   ],
+   "capacity_total": 723,
+   "null_db": -31.575826370279778,
+   "peak_dbfs": 0.13638392851141815,
+   "segments": 8
+  },
+  "independent:male-tears-leave-it-alone:stormtrooper": {
+   "set": "independent",
+   "slug": "male-tears-leave-it-alone",
+   "preset": "stormtrooper",
+   "sr": 44100,
+   "duration_s": 260.4,
+   "channels": [
+    {
+     "capacity": 414,
+     "null_db": -21.23577357672994,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    },
+    {
+     "capacity": 401,
+     "null_db": -21.240456349741784,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    }
+   ],
+   "capacity_total": 815,
+   "null_db": -21.23806746507318,
+   "peak_dbfs": 0.5057566680192659,
+   "segments": 8
+  },
+  "independent:male-tears-talk-to-me:darthvader": {
+   "set": "independent",
+   "slug": "male-tears-talk-to-me",
+   "preset": "darthvader",
+   "sr": 44100,
+   "duration_s": 255.7,
+   "channels": [
+    {
+     "capacity": 364,
+     "null_db": -30.61634912126875,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    },
+    {
+     "capacity": 337,
+     "null_db": -32.06856664938797,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    }
+   ],
+   "capacity_total": 701,
+   "null_db": -31.280783858328878,
+   "peak_dbfs": -0.2193095947297219,
+   "segments": 8
+  },
+  "independent:male-tears-talk-to-me:stormtrooper": {
+   "set": "independent",
+   "slug": "male-tears-talk-to-me",
+   "preset": "stormtrooper",
+   "sr": 44100,
+   "duration_s": 255.7,
+   "channels": [
+    {
+     "capacity": 407,
+     "null_db": -21.32586409762282,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    },
+    {
+     "capacity": 377,
+     "null_db": -21.633445501091973,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    }
+   ],
+   "capacity_total": 784,
+   "null_db": -21.47666424641192,
+   "peak_dbfs": 0.49917763949362315,
+   "segments": 8
+  },
+  "independent:matt-hart-decimate:darthvader": {
+   "set": "independent",
+   "slug": "matt-hart-decimate",
+   "preset": "darthvader",
+   "sr": 44100,
+   "duration_s": 263.3,
+   "channels": [
+    {
+     "capacity": 513,
+     "null_db": -30.76634020071743,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    },
+    {
+     "capacity": 528,
+     "null_db": -30.765978960701208,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    }
+   ],
+   "capacity_total": 1041,
+   "null_db": -30.766155418645234,
+   "peak_dbfs": -0.0003960856858074947,
+   "segments": 8
+  },
+  "independent:matt-hart-decimate:stormtrooper": {
+   "set": "independent",
+   "slug": "matt-hart-decimate",
+   "preset": "stormtrooper",
+   "error": "RuntimeError: verify-and-repair did not converge",
+   "channels": [
+    {
+     "decode_exact": false
+    },
+    {
+     "decode_exact": false
+    }
+   ],
+   "capacity_total": null,
+   "null_db": null,
+   "segments": 0
+  },
+  "independent:matt-hart-i-am-overlord:darthvader": {
+   "set": "independent",
+   "slug": "matt-hart-i-am-overlord",
+   "preset": "darthvader",
+   "sr": 44100,
+   "duration_s": 250.3,
+   "channels": [
+    {
+     "capacity": 406,
+     "null_db": -28.694882142492126,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    },
+    {
+     "capacity": 422,
+     "null_db": -28.204298835045876,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    }
+   ],
+   "capacity_total": 828,
+   "null_db": -28.44733316804332,
+   "peak_dbfs": -0.4757574989835508,
+   "segments": 8
+  },
+  "independent:matt-hart-i-am-overlord:stormtrooper": {
+   "set": "independent",
+   "slug": "matt-hart-i-am-overlord",
+   "preset": "stormtrooper",
+   "sr": 44100,
+   "duration_s": 250.3,
+   "channels": [
+    {
+     "capacity": 472,
+     "null_db": -20.024387236599527,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    },
+    {
+     "capacity": 477,
+     "null_db": -19.811276280518324,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    }
+   ],
+   "capacity_total": 949,
+   "null_db": -19.918552802931103,
+   "peak_dbfs": 0.24924250101645218,
+   "segments": 8
+  },
+  "independent:neon-funeral-avolition:darthvader": {
+   "set": "independent",
+   "slug": "neon-funeral-avolition",
+   "preset": "darthvader",
+   "sr": 48000,
+   "duration_s": 129.3,
+   "channels": [
+    {
+     "capacity": 310,
+     "null_db": -38.57874835737476,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    },
+    {
+     "capacity": 309,
+     "null_db": -45.18637294777285,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    }
+   ],
+   "capacity_total": 619,
+   "null_db": -40.733887962865566,
+   "peak_dbfs": -0.11474920486828126,
+   "segments": 4
+  },
+  "independent:neon-funeral-avolition:stormtrooper": {
+   "set": "independent",
+   "slug": "neon-funeral-avolition",
+   "preset": "stormtrooper",
+   "sr": 48000,
+   "duration_s": 129.3,
+   "channels": [
+    {
+     "capacity": 313,
+     "null_db": -21.11837039089806,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    },
+    {
+     "capacity": 313,
+     "null_db": -21.202774923041346,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    }
+   ],
+   "capacity_total": 626,
+   "null_db": -21.160408670736032,
+   "peak_dbfs": 0.6239865846092854,
+   "segments": 4
+  },
+  "independent:neon-funeral-high-tech-low-life:darthvader": {
+   "set": "independent",
+   "slug": "neon-funeral-high-tech-low-life",
+   "preset": "darthvader",
+   "sr": 48000,
+   "duration_s": 170.3,
+   "channels": [
+    {
+     "capacity": 396,
+     "null_db": -35.97708072926824,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    },
+    {
+     "capacity": 403,
+     "null_db": -36.36953977635183,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    }
+   ],
+   "capacity_total": 799,
+   "null_db": -36.170789082457276,
+   "peak_dbfs": -0.0999962274396616,
+   "segments": 5
+  },
+  "independent:neon-funeral-high-tech-low-life:stormtrooper": {
+   "set": "independent",
+   "slug": "neon-funeral-high-tech-low-life",
+   "preset": "stormtrooper",
+   "sr": 48000,
+   "duration_s": 170.3,
+   "channels": [
+    {
+     "capacity": 405,
+     "null_db": -20.87090092828246,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    },
+    {
+     "capacity": 410,
+     "null_db": -21.074444562476685,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    }
+   ],
+   "capacity_total": 815,
+   "null_db": -20.972471641937574,
+   "peak_dbfs": 0.6277012250957109,
+   "segments": 5
+  },
+  "independent_rand:caustic-buggy:darthvader": {
+   "set": "independent_rand",
+   "slug": "caustic-buggy",
+   "preset": "darthvader",
+   "sr": 48000,
+   "duration_s": 213.0,
+   "channels": [
+    {
+     "capacity": 410,
+     "null_db": -31.073302698242635,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    },
+    {
+     "capacity": 409,
+     "null_db": -31.840598437880775,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    }
+   ],
+   "capacity_total": 819,
+   "null_db": -31.437014831283378,
+   "peak_dbfs": -0.974998547350807,
+   "segments": 7
+  },
+  "independent_rand:caustic-hold-that-tiger:darthvader": {
+   "set": "independent_rand",
+   "slug": "caustic-hold-that-tiger",
+   "preset": "darthvader",
+   "sr": 48000,
+   "duration_s": 213.0,
+   "channels": [
+    {
+     "capacity": 370,
+     "null_db": -28.176059784654598,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    },
+    {
+     "capacity": 377,
+     "null_db": -31.265669550868694,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    }
+   ],
+   "capacity_total": 747,
+   "null_db": -29.503992358977754,
+   "peak_dbfs": -0.9749997091320578,
+   "segments": 7
+  },
+  "independent_rand:heatsync-continuum:darthvader": {
+   "set": "independent_rand",
+   "slug": "heatsync-continuum",
+   "preset": "darthvader",
+   "sr": 44100,
+   "duration_s": 268.8,
+   "channels": [
+    {
+     "capacity": 574,
+     "null_db": -35.95647421167656,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    },
+    {
+     "capacity": 568,
+     "null_db": -38.555873923166764,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    }
+   ],
+   "capacity_total": 1142,
+   "null_db": -37.04484565064517,
+   "peak_dbfs": -0.49327775077746305,
+   "segments": 8
+  },
+  "independent_rand:heatsync-far-beyond:darthvader": {
+   "set": "independent_rand",
+   "slug": "heatsync-far-beyond",
+   "preset": "darthvader",
+   "sr": 44100,
+   "duration_s": 208.5,
+   "channels": [
+    {
+     "capacity": 427,
+     "null_db": -34.40208233718552,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    },
+    {
+     "capacity": 441,
+     "null_db": -34.4734424293565,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    }
+   ],
+   "capacity_total": 868,
+   "null_db": -34.438133405853485,
+   "peak_dbfs": -0.9739623003609414,
+   "segments": 6
+  },
+  "independent_rand:hyperestis-o-diva:darthvader": {
+   "set": "independent_rand",
+   "slug": "hyperestis-o-diva",
+   "preset": "darthvader",
+   "sr": 44100,
+   "duration_s": 211.0,
+   "channels": [
+    {
+     "capacity": 336,
+     "null_db": -30.98433466536565,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    },
+    {
+     "capacity": 303,
+     "null_db": -29.842337910947975,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    }
+   ],
+   "capacity_total": 639,
+   "null_db": -30.388087577524622,
+   "peak_dbfs": -0.9852935580734223,
+   "segments": 7
+  },
+  "independent_rand:hyperestis-safe-house:darthvader": {
+   "set": "independent_rand",
+   "slug": "hyperestis-safe-house",
+   "preset": "darthvader",
+   "sr": 44100,
+   "duration_s": 240.3,
+   "channels": [
+    {
+     "capacity": 464,
+     "null_db": -30.15553910013113,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    },
+    {
+     "capacity": 464,
+     "null_db": -31.270282711841332,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    }
+   ],
+   "capacity_total": 928,
+   "null_db": -30.6914823359695,
+   "peak_dbfs": -1.0007467666513596,
+   "segments": 8
+  },
+  "independent_rand:male-tears-leave-it-alone:darthvader": {
+   "set": "independent_rand",
+   "slug": "male-tears-leave-it-alone",
+   "preset": "darthvader",
+   "sr": 44100,
+   "duration_s": 260.4,
+   "channels": [
+    {
+     "capacity": 368,
+     "null_db": -32.26512295454853,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    },
+    {
+     "capacity": 355,
+     "null_db": -33.28576646156488,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    }
+   ],
+   "capacity_total": 723,
+   "null_db": -32.73537412768576,
+   "peak_dbfs": -0.2239322800966287,
+   "segments": 8
+  },
+  "independent_rand:male-tears-talk-to-me:darthvader": {
+   "set": "independent_rand",
+   "slug": "male-tears-talk-to-me",
+   "preset": "darthvader",
+   "sr": 44100,
+   "duration_s": 255.7,
+   "channels": [
+    {
+     "capacity": 364,
+     "null_db": -32.577431021445186,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    },
+    {
+     "capacity": 337,
+     "null_db": -32.10941254839166,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    }
+   ],
+   "capacity_total": 701,
+   "null_db": -32.33752811937757,
+   "peak_dbfs": -0.2193095947297219,
+   "segments": 8
+  },
+  "independent_rand:matt-hart-decimate:darthvader": {
+   "set": "independent_rand",
+   "slug": "matt-hart-decimate",
+   "preset": "darthvader",
+   "sr": 44100,
+   "duration_s": 263.3,
+   "channels": [
+    {
+     "capacity": 513,
+     "null_db": -32.22265631977375,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    },
+    {
+     "capacity": 528,
+     "null_db": -30.929248664424115,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    }
+   ],
+   "capacity_total": 1041,
+   "null_db": -31.513224845523446,
+   "peak_dbfs": -0.4757564020956295,
+   "segments": 8
+  },
+  "independent_rand:matt-hart-i-am-overlord:darthvader": {
+   "set": "independent_rand",
+   "slug": "matt-hart-i-am-overlord",
+   "preset": "darthvader",
+   "sr": 44100,
+   "duration_s": 250.3,
+   "channels": [
+    {
+     "capacity": 406,
+     "null_db": -28.13832672606678,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    },
+    {
+     "capacity": 422,
+     "null_db": -28.887395656360084,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    }
+   ],
+   "capacity_total": 828,
+   "null_db": -28.48962634552132,
+   "peak_dbfs": -0.5002277182408799,
+   "segments": 8
+  },
+  "independent_rand:neon-funeral-avolition:darthvader": {
+   "set": "independent_rand",
+   "slug": "neon-funeral-avolition",
+   "preset": "darthvader",
+   "sr": 48000,
+   "duration_s": 129.3,
+   "channels": [
+    {
+     "capacity": 310,
+     "null_db": -36.76090137379478,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    },
+    {
+     "capacity": 309,
+     "null_db": -40.63421595164665,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    }
+   ],
+   "capacity_total": 619,
+   "null_db": -38.28111439961091,
+   "peak_dbfs": -0.11474920486828126,
+   "segments": 4
+  },
+  "independent_rand:neon-funeral-high-tech-low-life:darthvader": {
+   "set": "independent_rand",
+   "slug": "neon-funeral-high-tech-low-life",
+   "preset": "darthvader",
+   "sr": 48000,
+   "duration_s": 170.3,
+   "channels": [
+    {
+     "capacity": 396,
+     "null_db": -34.756835476131236,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    },
+    {
+     "capacity": 403,
+     "null_db": -36.81943643646521,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    }
+   ],
+   "capacity_total": 799,
+   "null_db": -35.676692436626354,
+   "peak_dbfs": -0.0999962274396616,
+   "segments": 5
+  },
+  "replication:catch-master:darthvader": {
+   "set": "replication",
+   "slug": "catch-master",
+   "preset": "darthvader",
+   "sr": 44100,
+   "duration_s": 296.9,
+   "channels": [
+    {
+     "capacity": 625,
+     "null_db": -34.53147015804131,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    },
+    {
+     "capacity": 633,
+     "null_db": -34.58078159120909,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    }
+   ],
+   "capacity_total": 1258,
+   "null_db": -34.55604664900828,
+   "peak_dbfs": -0.06224945253564387,
+   "segments": 9
+  },
+  "replication:hearts-master:darthvader": {
+   "set": "replication",
+   "slug": "hearts-master",
+   "preset": "darthvader",
+   "sr": 44100,
+   "duration_s": 278.2,
+   "channels": [
+    {
+     "capacity": 542,
+     "null_db": -39.24340503918803,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    },
+    {
+     "capacity": 539,
+     "null_db": -40.7285508337717,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    }
+   ],
+   "capacity_total": 1081,
+   "null_db": -39.92456309528361,
+   "peak_dbfs": -0.9739623003609414,
+   "segments": 9
+  },
+  "replication:midnightride-master:darthvader": {
+   "set": "replication",
+   "slug": "midnightride-master",
+   "preset": "darthvader",
+   "sr": 44100,
+   "duration_s": 248.4,
+   "channels": [
+    {
+     "capacity": 565,
+     "null_db": -36.333771661835584,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    },
+    {
+     "capacity": 566,
+     "null_db": -39.45925166148086,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    }
+   ],
+   "capacity_total": 1131,
+   "null_db": -37.62494572901868,
+   "peak_dbfs": -0.936735826597923,
+   "segments": 8
+  },
+  "replication:psyop-master:darthvader": {
+   "set": "replication",
+   "slug": "psyop-master",
+   "preset": "darthvader",
+   "sr": 44100,
+   "duration_s": 236.2,
+   "channels": [
+    {
+     "capacity": 500,
+     "null_db": -33.022401964989456,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    },
+    {
+     "capacity": 497,
+     "null_db": -35.60040737909965,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    }
+   ],
+   "capacity_total": 997,
+   "null_db": -34.11937075682306,
+   "peak_dbfs": -0.9796540443815965,
+   "segments": 7
+  },
+  "replication:velvetmind:darthvader": {
+   "set": "replication",
+   "slug": "velvetmind",
+   "preset": "darthvader",
+   "sr": 44100,
+   "duration_s": 172.2,
+   "channels": [
+    {
+     "capacity": 344,
+     "null_db": -27.799584235763074,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    },
+    {
+     "capacity": 351,
+     "null_db": -28.254059993546342,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    }
+   ],
+   "capacity_total": 695,
+   "null_db": -28.08280793251732,
+   "peak_dbfs": -1.0458143454255295,
+   "segments": 5
+  },
+  "replication:whatitsounds-master:darthvader": {
+   "set": "replication",
+   "slug": "whatitsounds-master",
+   "preset": "darthvader",
+   "sr": 44100,
+   "duration_s": 222.7,
+   "channels": [
+    {
+     "capacity": 498,
+     "null_db": -32.38391994621393,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    },
+    {
+     "capacity": 494,
+     "null_db": -32.92701766095766,
+     "decode_exact": true,
+     "wrong_key_ok": false,
+     "cross_key_ok": false
+    }
+   ],
+   "capacity_total": 992,
+   "null_db": -32.64567277312305,
+   "peak_dbfs": -0.9942055151171557,
+   "segments": 7
+  }
+ },
+ "auc": {
+  "darthvader_replication6": {
+   "tracks_decode_ok": [
+    "catch-master",
+    "hearts-master",
+    "midnightride-master",
+    "psyop-master",
+    "whatitsounds-master",
+    "velvetmind"
+   ],
+   "tracks_dropped": [],
+   "segments_per_track": {
+    "catch-master": 9,
+    "hearts-master": 9,
+    "midnightride-master": 8,
+    "psyop-master": 7,
+    "whatitsounds-master": 7,
+    "velvetmind": 5
+   },
+   "auc_pooled": 0.49925925925925924,
+   "auc_pooled_per_track": {
+    "catch-master": 0.49382716049382713,
+    "hearts-master": 0.5,
+    "midnightride-master": 0.46875,
+    "psyop-master": 0.5204081632653061,
+    "whatitsounds-master": 0.4897959183673469,
+    "velvetmind": 0.6
+   },
+   "auc_pooled_ci95_cluster_bootstrap": [
+    0.4907197827071073,
+    0.518005540166205
+   ],
+   "feature_dim_pooled": 20,
+   "auc_mbpooled": 0.6350617283950617,
+   "auc_mbpooled_per_track": {
+    "catch-master": 0.6234567901234568,
+    "hearts-master": 0.6172839506172839,
+    "midnightride-master": 0.6328125,
+    "psyop-master": 0.6530612244897959,
+    "whatitsounds-master": 0.5918367346938775,
+    "velvetmind": 0.72
+   },
+   "auc_mbpooled_ci95_cluster_bootstrap": [
+    0.6149584487534626,
+    0.6510416666666666
+   ],
+   "feature_dim_mbpooled": 74,
+   "auc_full": 0.6298765432098765,
+   "auc_full_per_track": {
+    "catch-master": 0.654320987654321,
+    "hearts-master": 0.6049382716049383,
+    "midnightride-master": 0.640625,
+    "psyop-master": 0.5714285714285714,
+    "whatitsounds-master": 0.5918367346938775,
+    "velvetmind": 0.74
+   },
+   "auc_full_ci95_cluster_bootstrap": [
+    0.6100535395597858,
+    0.6488
+   ],
+   "feature_dim_full": 84
+  },
+  "darthvader_independent12": {
+   "tracks_decode_ok": [
+    "caustic-buggy",
+    "heatsync-continuum",
+    "male-tears-talk-to-me",
+    "neon-funeral-avolition",
+    "hyperestis-o-diva",
+    "matt-hart-decimate",
+    "caustic-hold-that-tiger",
+    "heatsync-far-beyond",
+    "male-tears-leave-it-alone",
+    "neon-funeral-high-tech-low-life",
+    "hyperestis-safe-house",
+    "matt-hart-i-am-overlord"
+   ],
+   "tracks_dropped": [],
+   "segments_per_track": {
+    "caustic-buggy": 7,
+    "heatsync-continuum": 8,
+    "male-tears-talk-to-me": 8,
+    "neon-funeral-avolition": 4,
+    "hyperestis-o-diva": 7,
+    "matt-hart-decimate": 8,
+    "caustic-hold-that-tiger": 7,
+    "heatsync-far-beyond": 6,
+    "male-tears-leave-it-alone": 8,
+    "neon-funeral-high-tech-low-life": 5,
+    "hyperestis-safe-house": 8,
+    "matt-hart-i-am-overlord": 8
+   },
+   "auc_pooled": 0.5098497732426304,
+   "auc_pooled_per_track": {
+    "caustic-buggy": 0.47959183673469385,
+    "heatsync-continuum": 0.5625,
+    "male-tears-talk-to-me": 0.5,
+    "neon-funeral-avolition": 0.46875,
+    "hyperestis-o-diva": 0.5102040816326531,
+    "matt-hart-decimate": 0.4921875,
+    "caustic-hold-that-tiger": 0.5306122448979592,
+    "heatsync-far-beyond": 0.4722222222222222,
+    "male-tears-leave-it-alone": 0.6015625,
+    "neon-funeral-high-tech-low-life": 0.5,
+    "hyperestis-safe-house": 0.5078125,
+    "matt-hart-i-am-overlord": 0.5078125
+   },
+   "auc_pooled_ci95_cluster_bootstrap": [
+    0.49745161818957895,
+    0.5270814168653406
+   ],
+   "feature_dim_pooled": 20,
+   "auc_mbpooled": 0.6913973922902494,
+   "auc_mbpooled_per_track": {
+    "caustic-buggy": 0.7959183673469388,
+    "heatsync-continuum": 0.703125,
+    "male-tears-talk-to-me": 0.78125,
+    "neon-funeral-avolition": 0.90625,
+    "hyperestis-o-diva": 0.7448979591836735,
+    "matt-hart-decimate": 0.6484375,
+    "caustic-hold-that-tiger": 0.7142857142857143,
+    "heatsync-far-beyond": 0.5694444444444444,
+    "male-tears-leave-it-alone": 0.703125,
+    "neon-funeral-high-tech-low-life": 0.66,
+    "hyperestis-safe-house": 0.6484375,
+    "matt-hart-i-am-overlord": 0.6796875
+   },
+   "auc_mbpooled_ci95_cluster_bootstrap": [
+    0.6638684910541411,
+    0.7233279665476531
+   ],
+   "feature_dim_mbpooled": 74,
+   "auc_full": 0.6875,
+   "auc_full_per_track": {
+    "caustic-buggy": 0.8061224489795918,
+    "heatsync-continuum": 0.6796875,
+    "male-tears-talk-to-me": 0.78125,
+    "neon-funeral-avolition": 0.90625,
+    "hyperestis-o-diva": 0.6938775510204082,
+    "matt-hart-decimate": 0.640625,
+    "caustic-hold-that-tiger": 0.7244897959183674,
+    "heatsync-far-beyond": 0.5833333333333334,
+    "male-tears-leave-it-alone": 0.6875,
+    "neon-funeral-high-tech-low-life": 0.68,
+    "hyperestis-safe-house": 0.65625,
+    "matt-hart-i-am-overlord": 0.65625
+   },
+   "auc_full_ci95_cluster_bootstrap": [
+    0.6590897832924582,
+    0.7199593991671625
+   ],
+   "feature_dim_full": 84
+  },
+  "darthvader_independent_other6": {
+   "tracks_decode_ok": [
+    "caustic-buggy",
+    "heatsync-continuum",
+    "male-tears-talk-to-me",
+    "neon-funeral-avolition",
+    "hyperestis-o-diva",
+    "matt-hart-decimate"
+   ],
+   "tracks_dropped": [],
+   "segments_per_track": {
+    "caustic-buggy": 7,
+    "heatsync-continuum": 8,
+    "male-tears-talk-to-me": 8,
+    "neon-funeral-avolition": 4,
+    "hyperestis-o-diva": 7,
+    "matt-hart-decimate": 8
+   },
+   "auc_pooled": 0.49206349206349204,
+   "auc_pooled_per_track": {
+    "caustic-buggy": 0.5,
+    "heatsync-continuum": 0.484375,
+    "male-tears-talk-to-me": 0.484375,
+    "neon-funeral-avolition": 0.46875,
+    "hyperestis-o-diva": 0.5204081632653061,
+    "matt-hart-decimate": 0.4765625
+   },
+   "auc_pooled_ci95_cluster_bootstrap": [
+    0.4825682898014154,
+    0.5040625
+   ],
+   "feature_dim_pooled": 20,
+   "auc_mbpooled": 0.6119614512471655,
+   "auc_mbpooled_per_track": {
+    "caustic-buggy": 0.7244897959183674,
+    "heatsync-continuum": 0.65625,
+    "male-tears-talk-to-me": 0.5078125,
+    "neon-funeral-avolition": 0.78125,
+    "hyperestis-o-diva": 0.7040816326530612,
+    "matt-hart-decimate": 0.6328125
+   },
+   "auc_mbpooled_ci95_cluster_bootstrap": [
+    0.5607277882797732,
+    0.6778178047839507
+   ],
+   "feature_dim_mbpooled": 74,
+   "auc_full": 0.6091269841269841,
+   "auc_full_per_track": {
+    "caustic-buggy": 0.7244897959183674,
+    "heatsync-continuum": 0.6484375,
+    "male-tears-talk-to-me": 0.5546875,
+    "neon-funeral-avolition": 0.78125,
+    "hyperestis-o-diva": 0.6530612244897959,
+    "matt-hart-decimate": 0.6796875
+   },
+   "auc_full_ci95_cluster_bootstrap": [
+    0.5656405613399729,
+    0.6762017716058359
+   ],
+   "feature_dim_full": 84
+  },
+  "darthvader_independent_unused6": {
+   "tracks_decode_ok": [
+    "caustic-hold-that-tiger",
+    "heatsync-far-beyond",
+    "male-tears-leave-it-alone",
+    "neon-funeral-high-tech-low-life",
+    "hyperestis-safe-house",
+    "matt-hart-i-am-overlord"
+   ],
+   "tracks_dropped": [],
+   "segments_per_track": {
+    "caustic-hold-that-tiger": 7,
+    "heatsync-far-beyond": 6,
+    "male-tears-leave-it-alone": 8,
+    "neon-funeral-high-tech-low-life": 5,
+    "hyperestis-safe-house": 8,
+    "matt-hart-i-am-overlord": 8
+   },
+   "auc_pooled": 0.51218820861678,
+   "auc_pooled_per_track": {
+    "caustic-hold-that-tiger": 0.5612244897959183,
+    "heatsync-far-beyond": 0.5,
+    "male-tears-leave-it-alone": 0.5546875,
+    "neon-funeral-high-tech-low-life": 0.54,
+    "hyperestis-safe-house": 0.5078125,
+    "matt-hart-i-am-overlord": 0.5078125
+   },
+   "auc_pooled_ci95_cluster_bootstrap": [
+    0.5030718336483931,
+    0.5328202806699864
+   ],
+   "feature_dim_pooled": 20,
+   "auc_mbpooled": 0.6439909297052154,
+   "auc_mbpooled_per_track": {
+    "caustic-hold-that-tiger": 0.6938775510204082,
+    "heatsync-far-beyond": 0.5416666666666666,
+    "male-tears-leave-it-alone": 0.75,
+    "neon-funeral-high-tech-low-life": 0.76,
+    "hyperestis-safe-house": 0.6875,
+    "matt-hart-i-am-overlord": 0.6640625
+   },
+   "auc_mbpooled_ci95_cluster_bootstrap": [
+    0.6109458655562165,
+    0.6897857001218096
+   ],
+   "feature_dim_mbpooled": 74,
+   "auc_full": 0.6476757369614512,
+   "auc_full_per_track": {
+    "caustic-hold-that-tiger": 0.673469387755102,
+    "heatsync-far-beyond": 0.5555555555555556,
+    "male-tears-leave-it-alone": 0.7890625,
+    "neon-funeral-high-tech-low-life": 0.76,
+    "hyperestis-safe-house": 0.6875,
+    "matt-hart-i-am-overlord": 0.640625
+   },
+   "auc_full_ci95_cluster_bootstrap": [
+    0.6156462585034014,
+    0.6981292517006803
+   ],
+   "feature_dim_full": 84
+  },
+  "darthvader_independent12_random_payload_key": {
+   "tracks_decode_ok": [
+    "caustic-buggy",
+    "heatsync-continuum",
+    "male-tears-talk-to-me",
+    "neon-funeral-avolition",
+    "hyperestis-o-diva",
+    "matt-hart-decimate",
+    "caustic-hold-that-tiger",
+    "heatsync-far-beyond",
+    "male-tears-leave-it-alone",
+    "neon-funeral-high-tech-low-life",
+    "hyperestis-safe-house",
+    "matt-hart-i-am-overlord"
+   ],
+   "tracks_dropped": [],
+   "segments_per_track": {
+    "caustic-buggy": 7,
+    "heatsync-continuum": 8,
+    "male-tears-talk-to-me": 8,
+    "neon-funeral-avolition": 4,
+    "hyperestis-o-diva": 7,
+    "matt-hart-decimate": 8,
+    "caustic-hold-that-tiger": 7,
+    "heatsync-far-beyond": 6,
+    "male-tears-leave-it-alone": 8,
+    "neon-funeral-high-tech-low-life": 5,
+    "hyperestis-safe-house": 8,
+    "matt-hart-i-am-overlord": 8
+   },
+   "auc_pooled": 0.5026218820861678,
+   "auc_pooled_per_track": {
+    "caustic-buggy": 0.5204081632653061,
+    "heatsync-continuum": 0.46875,
+    "male-tears-talk-to-me": 0.515625,
+    "neon-funeral-avolition": 0.5625,
+    "hyperestis-o-diva": 0.5102040816326531,
+    "matt-hart-decimate": 0.515625,
+    "caustic-hold-that-tiger": 0.46938775510204084,
+    "heatsync-far-beyond": 0.5138888888888888,
+    "male-tears-leave-it-alone": 0.515625,
+    "neon-funeral-high-tech-low-life": 0.48,
+    "hyperestis-safe-house": 0.484375,
+    "matt-hart-i-am-overlord": 0.5546875
+   },
+   "auc_pooled_ci95_cluster_bootstrap": [
+    0.49350875943483286,
+    0.5129556003283898
+   ],
+   "feature_dim_pooled": 20,
+   "auc_mbpooled": 0.5843962585034014,
+   "auc_mbpooled_per_track": {
+    "caustic-buggy": 0.5306122448979592,
+    "heatsync-continuum": 0.6328125,
+    "male-tears-talk-to-me": 0.5625,
+    "neon-funeral-avolition": 0.65625,
+    "hyperestis-o-diva": 0.5714285714285714,
+    "matt-hart-decimate": 0.640625,
+    "caustic-hold-that-tiger": 0.41836734693877553,
+    "heatsync-far-beyond": 0.625,
+    "male-tears-leave-it-alone": 0.5546875,
+    "neon-funeral-high-tech-low-life": 0.68,
+    "hyperestis-safe-house": 0.59375,
+    "matt-hart-i-am-overlord": 0.640625
+   },
+   "auc_mbpooled_ci95_cluster_bootstrap": [
+    0.554983080057497,
+    0.6126644396707517
+   ],
+   "feature_dim_mbpooled": 74,
+   "auc_full": 0.5845379818594104,
+   "auc_full_per_track": {
+    "caustic-buggy": 0.5306122448979592,
+    "heatsync-continuum": 0.609375,
+    "male-tears-talk-to-me": 0.578125,
+    "neon-funeral-avolition": 0.65625,
+    "hyperestis-o-diva": 0.5714285714285714,
+    "matt-hart-decimate": 0.640625,
+    "caustic-hold-that-tiger": 0.42857142857142855,
+    "heatsync-far-beyond": 0.5972222222222222,
+    "male-tears-leave-it-alone": 0.5546875,
+    "neon-funeral-high-tech-low-life": 0.72,
+    "hyperestis-safe-house": 0.578125,
+    "matt-hart-i-am-overlord": 0.65625
+   },
+   "auc_full_ci95_cluster_bootstrap": [
+    0.5544525940195568,
+    0.6152674659546636
+   ],
+   "feature_dim_full": 84
+  },
+  "stormtrooper_independent12_control": {
+   "tracks_decode_ok": [
+    "caustic-buggy",
+    "heatsync-continuum",
+    "male-tears-talk-to-me",
+    "neon-funeral-avolition",
+    "hyperestis-o-diva",
+    "caustic-hold-that-tiger",
+    "male-tears-leave-it-alone",
+    "neon-funeral-high-tech-low-life",
+    "hyperestis-safe-house",
+    "matt-hart-i-am-overlord"
+   ],
+   "tracks_dropped": [
+    "matt-hart-decimate",
+    "heatsync-far-beyond"
+   ],
+   "segments_per_track": {
+    "caustic-buggy": 7,
+    "heatsync-continuum": 8,
+    "male-tears-talk-to-me": 8,
+    "neon-funeral-avolition": 4,
+    "hyperestis-o-diva": 7,
+    "matt-hart-decimate": 0,
+    "caustic-hold-that-tiger": 7,
+    "heatsync-far-beyond": 0,
+    "male-tears-leave-it-alone": 8,
+    "neon-funeral-high-tech-low-life": 5,
+    "hyperestis-safe-house": 8,
+    "matt-hart-i-am-overlord": 8
+   },
+   "auc_pooled": 1.0,
+   "auc_pooled_per_track": {
+    "caustic-buggy": 1.0,
+    "heatsync-continuum": 1.0,
+    "male-tears-talk-to-me": 1.0,
+    "neon-funeral-avolition": 1.0,
+    "hyperestis-o-diva": 1.0,
+    "caustic-hold-that-tiger": 1.0,
+    "male-tears-leave-it-alone": 1.0,
+    "neon-funeral-high-tech-low-life": 1.0,
+    "hyperestis-safe-house": 1.0,
+    "matt-hart-i-am-overlord": 1.0
+   },
+   "auc_pooled_ci95_cluster_bootstrap": [
+    1.0,
+    1.0
+   ],
+   "feature_dim_pooled": 20,
+   "auc_mbpooled": 1.0,
+   "auc_mbpooled_per_track": {
+    "caustic-buggy": 1.0,
+    "heatsync-continuum": 1.0,
+    "male-tears-talk-to-me": 1.0,
+    "neon-funeral-avolition": 1.0,
+    "hyperestis-o-diva": 1.0,
+    "caustic-hold-that-tiger": 1.0,
+    "male-tears-leave-it-alone": 1.0,
+    "neon-funeral-high-tech-low-life": 1.0,
+    "hyperestis-safe-house": 1.0,
+    "matt-hart-i-am-overlord": 1.0
+   },
+   "auc_mbpooled_ci95_cluster_bootstrap": [
+    1.0,
+    1.0
+   ],
+   "feature_dim_mbpooled": 74,
+   "auc_full": 1.0,
+   "auc_full_per_track": {
+    "caustic-buggy": 1.0,
+    "heatsync-continuum": 1.0,
+    "male-tears-talk-to-me": 1.0,
+    "neon-funeral-avolition": 1.0,
+    "hyperestis-o-diva": 1.0,
+    "caustic-hold-that-tiger": 1.0,
+    "male-tears-leave-it-alone": 1.0,
+    "neon-funeral-high-tech-low-life": 1.0,
+    "hyperestis-safe-house": 1.0,
+    "matt-hart-i-am-overlord": 1.0
+   },
+   "auc_full_ci95_cluster_bootstrap": [
+    1.0,
+    1.0
+   ],
+   "feature_dim_full": 84
+  },
+  "darthvader_combined18": {
+   "tracks_decode_ok": [
+    "replication:catch-master",
+    "replication:hearts-master",
+    "replication:midnightride-master",
+    "replication:psyop-master",
+    "replication:whatitsounds-master",
+    "replication:velvetmind",
+    "independent:caustic-buggy",
+    "independent:heatsync-continuum",
+    "independent:male-tears-talk-to-me",
+    "independent:neon-funeral-avolition",
+    "independent:hyperestis-o-diva",
+    "independent:matt-hart-decimate",
+    "independent:caustic-hold-that-tiger",
+    "independent:heatsync-far-beyond",
+    "independent:male-tears-leave-it-alone",
+    "independent:neon-funeral-high-tech-low-life",
+    "independent:hyperestis-safe-house",
+    "independent:matt-hart-i-am-overlord"
+   ],
+   "auc_pooled": 0.5018027762754642,
+   "auc_pooled_per_track": {
+    "replication:catch-master": 0.5061728395061729,
+    "replication:hearts-master": 0.5246913580246914,
+    "replication:midnightride-master": 0.484375,
+    "replication:psyop-master": 0.5102040816326531,
+    "replication:whatitsounds-master": 0.46938775510204084,
+    "replication:velvetmind": 0.56,
+    "independent:caustic-buggy": 0.5102040816326531,
+    "independent:heatsync-continuum": 0.546875,
+    "independent:male-tears-talk-to-me": 0.515625,
+    "independent:neon-funeral-avolition": 0.46875,
+    "independent:hyperestis-o-diva": 0.4897959183673469,
+    "independent:matt-hart-decimate": 0.4921875,
+    "independent:caustic-hold-that-tiger": 0.5204081632653061,
+    "independent:heatsync-far-beyond": 0.4722222222222222,
+    "independent:male-tears-leave-it-alone": 0.5234375,
+    "independent:neon-funeral-high-tech-low-life": 0.48,
+    "independent:hyperestis-safe-house": 0.5078125,
+    "independent:matt-hart-i-am-overlord": 0.5078125
+   },
+   "auc_pooled_ci95_cluster_bootstrap": [
+    0.49775142383147625,
+    0.5067605436550802
+   ],
+   "auc_mbpooled": 0.6898623880776396,
+   "auc_mbpooled_per_track": {
+    "replication:catch-master": 0.6358024691358025,
+    "replication:hearts-master": 0.6666666666666666,
+    "replication:midnightride-master": 0.6640625,
+    "replication:psyop-master": 0.6938775510204082,
+    "replication:whatitsounds-master": 0.5918367346938775,
+    "replication:velvetmind": 0.78,
+    "independent:caustic-buggy": 0.7857142857142857,
+    "independent:heatsync-continuum": 0.671875,
+    "independent:male-tears-talk-to-me": 0.828125,
+    "independent:neon-funeral-avolition": 0.90625,
+    "independent:hyperestis-o-diva": 0.8163265306122449,
+    "independent:matt-hart-decimate": 0.71875,
+    "independent:caustic-hold-that-tiger": 0.8367346938775511,
+    "independent:heatsync-far-beyond": 0.5277777777777778,
+    "independent:male-tears-leave-it-alone": 0.703125,
+    "independent:neon-funeral-high-tech-low-life": 0.7,
+    "independent:hyperestis-safe-house": 0.6484375,
+    "independent:matt-hart-i-am-overlord": 0.7109375
+   },
+   "auc_mbpooled_ci95_cluster_bootstrap": [
+    0.6657386932148425,
+    0.7200704868412473
+   ],
+   "auc_full": 0.6895018328225467,
+   "auc_full_per_track": {
+    "replication:catch-master": 0.6358024691358025,
+    "replication:hearts-master": 0.654320987654321,
+    "replication:midnightride-master": 0.671875,
+    "replication:psyop-master": 0.7142857142857143,
+    "replication:whatitsounds-master": 0.5612244897959183,
+    "replication:velvetmind": 0.8,
+    "independent:caustic-buggy": 0.7448979591836735,
+    "independent:heatsync-continuum": 0.65625,
+    "independent:male-tears-talk-to-me": 0.828125,
+    "independent:neon-funeral-avolition": 0.90625,
+    "independent:hyperestis-o-diva": 0.7959183673469388,
+    "independent:matt-hart-decimate": 0.71875,
+    "independent:caustic-hold-that-tiger": 0.8367346938775511,
+    "independent:heatsync-far-beyond": 0.5277777777777778,
+    "independent:male-tears-leave-it-alone": 0.6953125,
+    "independent:neon-funeral-high-tech-low-life": 0.68,
+    "independent:hyperestis-safe-house": 0.6484375,
+    "independent:matt-hart-i-am-overlord": 0.703125
+   },
+   "auc_full_ci95_cluster_bootstrap": [
+    0.6645535528990084,
+    0.7197549760644999
+   ]
+  }
+ },
+ "wall_s": 186.5
+}
