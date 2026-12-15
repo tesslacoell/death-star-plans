@@ -249,3 +249,22 @@ Custom parameters (any option overrides the preset individually):
 
 Notes: encode AFTER final mastering/dither; lossless delivery except
 stormtrooper, which survives MP3 320k. Key travels out of band.
+
+## Second channel: Rancor (stereo width)
+
+`rancor.py` embeds in mid/side width ratio per 100 ms window,
+differential sign bit, same keyed selection and winnow-and-chaff.
+Presets: `jabba` (weak), `bobafett` (guard on; survives MP3 320k joint
+stereo 4/4 — M/S coding stores this channel), `lukeskywalker` (stealth,
+classifier AUC 0.570). Capacity 259–480 bits/track single-band,
+877–1,115 multiband. Mono fold-down kills it cleanly. Combined with the
+dynamics channel: potentially 4 channels in one file, independent keys.
+Album-scale payload measured: roughly 1.5–6 KB (10–15 tracks) — a URL,
+a key, coordinates; not blueprints. See `rancor-probe-2026-12-14.md`.
+
+## Audit
+
+Independent code/spec audit 2026-12-14: spec faithfully implemented,
+conclusions valid within measured bounds, no bugs invalidating results,
+one overstated capacity claim corrected above. See
+`audit-opencode-2026-12-14.md`. Summary: `SUMMARY-2026-12-14.md`.
