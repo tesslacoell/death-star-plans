@@ -91,7 +91,7 @@ same preset/options used to embed.
 | `moff` | threshold strong, density 1/4, band ±3 dB, margin 0.5, gain-search ±3 dB | Most bits; stealthiest threshold mode (AUC 0.754); audible to a trained ear. Record the printed `thresh_db` for extract. |
 | `jabba` | width weak, uniform chaff, density 1/2 | Detectable, MP3-fragile; multiband `--bands 8 --order 12` cap ~2,100 bits. |
 | `bobafett` | width strong, tuned chaff, guard on | Survives MP3 320k joint stereo; multiband `--bands 12 --order 12` cap ~3,000 bits. |
-| `lukeskywalker` | width stealth, payload-only touch-flips | AUC 0.570, quiet; codec-fragile, mono kills it. |
+| `lukeskywalker` | width stealth, payload-only touch-flips | AUC 0.570 single-band, 0.514 pooled at 12-band order12; quiet; codec-fragile, mono kills it. Add `--geometry key` for key-derived band geometry. |
 
 ```sh
 # CTF / MP3-surviving
@@ -131,6 +131,8 @@ full list. Highlights:
 
 - `--scheme {threshold,differential,width}`, `--mode {weak,strong,stealth}`
 - Width: `--bands N` (1 = classic rancor; 8/12/16 measured),
+  `--geometry key` (key-derived bands 8/10/12, floor 200-400 Hz,
+  jittered edges, order 8/12, window 80/100/125 ms),
   `--floor-hz 250` (below untouched), `--order 12` (crossover order;
   order 4 collapses at 12+ bands)
 - `--win-ms` — window size (default 100; swept 25–500, see
@@ -171,8 +173,14 @@ full list. Highlights:
   differential stealth (guard-none) 0.541. Multiband order-12
   (2026-12-15): rancor jabba/bobafett 12-band, jabba 16-band, FFT
   12/16-band all AUC 1.000 — forced magnitudes in every band are
-  trivially detectable. Detection ≠ decoding; content stays
-  key-bound in every mode.
+  trivially detectable. Stealth multiband (2026-12-15): width
+  lukeskywalker 4/8/12-band AUC pooled 0.529/0.548/0.514, FFT
+  amplitude stealth 0.537/0.542/0.528 — stealth survives multiband.
+  Unknown-geometry adversary: stealth near chance at every wrong
+  geometry; jabba degrades to 0.611 (1-band guess) but close guesses
+  stay ≥0.967. `--geometry key` derives bands/floor/edges/order/
+  window from the key (HMAC geometry-v1) so geometry is part of the
+  secret. Detection ≠ decoding; content stays key-bound in every mode.
 - Audibility (mastering engineer's ears): threshold-strong is audible
   though the music survives; differential weak sounds like "an
   inferior (not necessarily bad) master"; stealth variants sound

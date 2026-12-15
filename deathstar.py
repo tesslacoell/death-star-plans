@@ -28,7 +28,16 @@ Presets (explicit options override preset values individually):
   bobafett width strong, tuned chaff + guard — survives MP3 320k
            joint stereo; multiband --bands 8/12/16 --order 12.
   lukeskywalker width stealth, payload-only touch-flips —
-           classifier AUC ~0.57, codec-fragile, mono kills it.
+           classifier AUC ~0.57 single-band, 0.514 pooled at 12 bands
+           order12 (2026-12-15), codec-fragile, mono kills it.
+
+Width multiband geometry can be key-derived (--geometry key):
+HMAC(key, "geometry-v1") seeds bands {8,10,12}, floor 200-400 Hz
+log-uniform (below floor untouched; never below 200 Hz above 4 bands),
+log-spaced edges jittered +/-15% with min edge ratio 1.25, crossover
+order {8,12}, window {80,100,125} ms. Same key re-derives the same
+geometry at extract; geometry is part of the secret. Explicit
+--bands/--floor-hz/--order/--win-ms override individual derived values.
 
 Default (no preset) is the ctf configuration: differential weak,
 ratio 1.5 dB, 100 ms windows.
@@ -63,6 +72,75 @@ def hmac_stream(key: bytes, domain: bytes, n: int) -> bytes:
                         hashlib.sha256).digest()
         ctr += 1
     return out[:n]
+
+
+def derive_geometry(key: bytes) -> dict:
+    """Key-derived width multiband geometry (geometry-v1).
+
+    HMAC-SHA256(key, b"geometry-v1") seeds a deterministic PRNG stream.
+    bands in {8,10,12}; floor log-uniform 200-400 Hz (below-floor
+    component untouched, so nothing below 200 Hz is ever modulated
+    above 4 bands); interior log edges jittered +/-15% (multiplicative)
+    subject to min successive-edge ratio 1.25 (floor and 16 kHz top
+    included); crossover order in {8,12}; window in {80,100,125} ms.
+    Pure function of the key: embed and extract derive identically.
+    """
+    seed = hmac.new(key, b"geometry-v1", hashlib.sha256).digest()
+    stream = hmac_stream(seed, b"geometry-v1-prng", 8 * 40)
+    u = [struct.unpack(">Q", stream[i * 8:i * 8 + 8])[0] / 2**64
+         for i in range(40)]
+    bands = (8, 10, 12)[min(2, int(u[0] * 3))]
+    floor = float(np.exp(np.log(200.0) + u[1] * np.log(400.0 / 200.0)))
+    order = (8, 12)[min(1, int(u[2] * 2))]
+    win_ms = (80.0, 100.0, 125.0)[min(2, int(u[3] * 3))]
+    base = np.geomspace(floor, 16000.0, bands + 1)
+    edges = base.copy()
+    for i in range(1, bands):
+        jitter = np.exp(np.log(0.85) + u[3 + i] * np.log(1.15 / 0.85))
+        edges[i] = base[i] * jitter
+    # Project onto min-ratio constraints in log domain (deterministic
+    # forward/backward passes; feasible since 1.25**12 < 16000/400).
+    log_e = np.log(edges)
+    step = np.log(1.25)
+    for _ in range(200):
+        for i in range(1, bands + 1):
+            log_e[i] = max(log_e[i], log_e[i - 1] + step)
+        log_e[bands] = np.log(16000.0)
+        for i in range(bands - 1, -1, -1):
+            log_e[i] = min(log_e[i], log_e[i + 1] - step)
+        log_e[0] = np.log(floor)
+        if np.all(np.diff(log_e) >= step - 1e-12):
+            break
+    edges = np.exp(log_e)
+    edges[0], edges[-1] = floor, 16000.0
+    return dict(bands=bands, floor_hz=floor, order=order,
+                win_ms=win_ms, edges=[float(e) for e in edges])
+
+
+def apply_key_geometry(cfg, key, explicit=()):
+    """Fill cfg geometry fields from derive_geometry(key); fields named
+    in explicit keep their explicitly-passed values. Idempotent."""
+    if cfg.get("_geometry_applied"):
+        return cfg
+    geo = derive_geometry(key)
+    for k in ("bands", "floor_hz", "order", "win_ms"):
+        if k not in explicit:
+            cfg[k] = geo[k]
+    if "edges" not in explicit:
+        # Jittered edges only match the derived band count/floor; if the
+        # user overrode either, fall back to plain log-spaced edges.
+        if cfg["bands"] == geo["bands"] and cfg["floor_hz"] == geo["floor_hz"]:
+            cfg["edges"] = geo["edges"]
+        else:
+            cfg["edges"] = None
+    cfg["_geometry_applied"] = True
+    return cfg
+
+
+def _ensure_geometry(cfg, key):
+    if cfg.get("geometry") == "key" and not cfg.get("_geometry_applied"):
+        apply_key_geometry(cfg, key)
+    return cfg
 
 
 def select_indices(key, total, density_den, domain):
@@ -591,13 +669,15 @@ def _unframe_magic(bits, magic):
     return payload if zlib.crc32(payload) == crc else None
 
 
-def _width_crossovers(nbands, floor_hz):
+def _width_crossovers(nbands, floor_hz, edges=None):
     if nbands == 1:
         return []
+    if edges is not None:
+        return list(edges[1:-1])
     return list(np.geomspace(floor_hz, 16000.0, nbands + 1)[1:-1])
 
 
-def _width_split(sig, sr, nbands, floor_hz, order):
+def _width_split(sig, sr, nbands, floor_hz, order, edges=None):
     """Complementary cascaded-residual split; components sum exactly.
     bands=1: [sig]. bands>1: [below-floor, band0, ..., bandN-1]."""
     if nbands == 1:
@@ -609,7 +689,7 @@ def _width_split(sig, sr, nbands, floor_hz, order):
     lo = lp(floor_hz, rem)
     comps.append(lo)
     rem = rem - lo
-    for c in _width_crossovers(nbands, floor_hz):
+    for c in _width_crossovers(nbands, floor_hz, edges):
         lo = lp(c, rem)
         comps.append(lo)
         rem = rem - lo
@@ -626,12 +706,13 @@ def _width_measure(x, sr, cfg, mid_energy=None):
     if mid_energy is None:
         mid_energy = []
         for comp in _width_split(mid, sr, cfg["bands"], cfg["floor_hz"],
-                                 cfg["order"]):
+                                 cfg["order"], cfg.get("edges")):
             y = comp[:total * n].reshape(total, n)
             mid_energy.append(np.einsum('ij,ij->i', y, y) / n)
     out = []
     for b, comp in enumerate(_width_split(side, sr, cfg["bands"],
-                                          cfg["floor_hz"], cfg["order"])):
+                                          cfg["floor_hz"], cfg["order"],
+                                          cfg.get("edges"))):
         y = comp[:total * n].reshape(total, n)
         e_side = np.einsum('ij,ij->i', y, y) / n
         e_mid = mid_energy[b]
@@ -678,6 +759,7 @@ _WIDTH_KEY = [b""]  # set by width_encode/decode before _width_bands
 
 
 def width_capacity(x, sr, cfg, key):
+    _ensure_geometry(cfg, key)
     _WIDTH_KEY[0] = key
     bands, *_ = _width_bands(x, sr, cfg)
     return sum(len(b["sel"]) for b in bands)
@@ -701,6 +783,7 @@ def _envelope(gains_db, n, total, sr, xfade_ms=10.0):
 def width_encode(x, sr, payload, key, cfg):
     if x.shape[1] < 2:
         raise ValueError("width scheme needs a stereo carrier")
+    _ensure_geometry(cfg, key)
     _WIDTH_KEY[0] = key
     bands, mid_energy, n, total = _width_bands(x, sr, cfg)
     pairs = total // 2
@@ -760,7 +843,7 @@ def width_encode(x, sr, payload, key, cfg):
     side = (x[:, 0] - x[:, 1]) / 2.0
     side_comps = [c.astype(np.float32) for c in
                   _width_split(side, sr, cfg["bands"], cfg["floor_hz"],
-                               cfg["order"])]
+                               cfg["order"], cfg.get("edges"))]
     gains = [np.zeros(total) for _ in bands]
     cand_sets = [set(b["cand"]) for b in bands]
     max_iters = 12 if cfg["bands"] == 1 else 60
@@ -821,6 +904,7 @@ def width_encode(x, sr, payload, key, cfg):
 def width_decode(x, sr, key, cfg):
     if x.shape[1] < 2:
         return None
+    _ensure_geometry(cfg, key)
     _WIDTH_KEY[0] = key
     bands, *_ = _width_bands(x, sr, cfg)
     bits = []
@@ -846,7 +930,7 @@ BASE = dict(
     cand_db=2.5, guard_db=3.5, candidate_band_db=3.0, max_nudge_db=None,
     mag_floor=0.3, mag_cap=1.8, min_peak_db=-40.0,
     touch="all", payload_only=False, mag_mode="sample",
-    bands=1, floor_hz=250.0, order=12,
+    bands=1, floor_hz=250.0, order=12, geometry="fixed", edges=None,
 )
 
 STEALTH = dict(mode="stealth", ratio_db=1.0, cand_db=2.0, guard_db=3.0,
@@ -932,8 +1016,12 @@ def validate(cfg, explicit):
         errs.append("--bands must be >= 1")
     if cfg["floor_hz"] <= 0 or cfg["order"] < 1:
         errs.append("--floor-hz must be positive, --order >= 1")
+    if cfg["bands"] > 4 and cfg["floor_hz"] < 200.0 \
+            and cfg.get("geometry") != "key":
+        errs.append("never touch below 200 Hz above 4 bands "
+                    "(--floor-hz >= 200 when --bands > 4)")
     if cfg["scheme"] != "width":
-        for k in ("bands", "floor_hz", "order"):
+        for k in ("bands", "floor_hz", "order", "geometry"):
             if k in explicit:
                 errs.append(f"--{k.replace('_', '-')} is width-only")
     # Options that belong to the other scheme: refuse silent mismatch.
@@ -1076,6 +1164,14 @@ def add_options(p):
     p.add_argument("--order", type=int, default=s,
                    help="width crossover Butterworth order "
                         "(default 12; 4 collapses at 12+ bands)")
+    p.add_argument("--geometry", choices=["fixed", "key"], default=s,
+                   help="width multiband geometry: fixed (default, "
+                        "--bands/--floor-hz/--order/--win-ms as given) "
+                        "or key (derived from --key via "
+                        "HMAC geometry-v1: bands 8/10/12, floor "
+                        "200-400 Hz, jittered edges, order 8/12, "
+                        "window 80/100/125 ms; explicit options "
+                        "override individual derived values)")
 
 
 def build_parser():
@@ -1149,8 +1245,9 @@ def config_summary(cfg, preset):
              f"win_ms={cfg['win_ms']:g}",
              f"density=1/{cfg['density_den']}"]
     if cfg["scheme"] == "width":
-        parts += [f"bands={cfg['bands']}",
-                  f"floor_hz={cfg['floor_hz']:g}",
+        parts += [f"geometry={cfg.get('geometry', 'fixed')}",
+                  f"bands={cfg['bands']}",
+                  f"floor_hz={cfg['floor_hz']:.1f}",
                   f"order={cfg['order']}",
                   f"target_db={cfg['ratio_db']:g}",
                   f"cand_db={cfg['cand_db']:g}",
@@ -1188,6 +1285,8 @@ def main(argv=None):
             print(f"error: {e}", file=sys.stderr)
         return 2
     key = read_key(a)
+    if cfg["scheme"] == "width" and cfg.get("geometry") == "key":
+        apply_key_geometry(cfg, key, explicit)
     sr, data = wavfile.read(a.inp)
     x, dtype, scale = to_float(data)
     mono = x.ndim == 1
