@@ -28,7 +28,8 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, BASE)
-CORPUS = os.path.expanduser("~/dynstego/corpus")
+CORPUS = os.environ.get("DYNS_CORPUS",
+                        os.path.expanduser("~/dynstego/corpus"))
 CACHE = os.path.expanduser("~/dynstego/multiband-auc-cache")
 KEY = b"rebellion-key"
 MSG = b"Death Star plans!!"

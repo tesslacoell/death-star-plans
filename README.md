@@ -162,11 +162,19 @@ full list. Highlights:
   darthvader/grandmoff clean 12/12, grandmoff ride ±2 dB/60 s 11/12
   (±6 dB/30 s only 4/12 — ride claim bounded), bobafett 12-band
   clean 12/12 / MP3 10/12, FFT 16-band clean 12/12 / MP3 0/12.
+- Full confirmation on 6 new never-embedded masters (2026-12-15,
+  `confirmation-2026-12-15.md`, post-mortems included): stormtrooper
+  MP3 6/6, bobafett single+12-band MP3 6/6+6/6, stealth width12 AUC
+  0.521, darthvader AUC 0.494, key-geometry 12/12, wrong-key 0/18.
+  Non-reproductions: mono kills dynamics and FFT too (0/6, candidate
+  drift — mono is a universal adversary); FFT12/16 clean 5/6 on loud
+  masters; jabba12 repair fails 1/6 (bobafett/lukeskywalker12 6/6).
 - Survives: FLAC, 16-bit TPDF dither, integer clipping (carrier-
   dependent), sample-rate conversion, static gain (threshold via
   search; differential natively), gain rides (differential guarded,
-  ±6 dB/30 s), MP3 320k (differential weak ratio 1.0/1.5 only).
-- Destroyed by: MP3 ≤192k reliably, AAC/Opus, embed-then-master,
+  ±2 dB/60 s class; ±6 dB/30 s carrier-dependent), MP3 320k (differential weak ratio 1.0/1.5 only).
+- Destroyed by: mono fold-down (all channels, 2026-12-15),
+  MP3 ≤192k reliably, AAC/Opus, embed-then-master,
   threshold gain rides, strong/stealth under lossy codecs.
 - Steganalysis (leave-one-track-out classifier): threshold weak AUC
   0.999, threshold strong 0.754, differential weak/strong 1.000,
@@ -337,7 +345,9 @@ care as successes (`rancor-band-count-2026-12-14.md`, code
 
 Combined with the dynamics channel: potentially many independent
 channels in one file (dynamics + width bands), independent keys, each
-surviving a different adversary (mono, codec, gain rides, classifier).
+surviving a different adversary (codec, gain rides, classifier;
+mono fold-down kills every channel as measured 2026-12-15 — see
+confirmation post-mortem PM-1).
 No single scheme wins everywhere; the system is the portfolio, chosen
 by measured failure boundaries.
 
@@ -351,7 +361,8 @@ are in the report files in this repo.
 
 Per-band amplitude dynamics (`fftband_probe.py`, report
 `fft-band-probe-2026-12-14.md`): differential sign bit per frequency
-band, equal L/R band gains (width preserved, survives mono).
+band, equal L/R band gains (width preserved; mono survival was
+claimed by design and disproven 2026-12-15, FFT12 mono 0/6).
 Order-4 ceiling 6 bands; steep order-12 crossovers restore the
 frontier — 12 converged (Sabrina 2,709 bits, null −29.4; 6/6 corpus
 tracks decode), 16 clean decode Golden/Sabrina (5/6 corpus), 20
@@ -368,3 +379,18 @@ conclusions valid within measured bounds, no bugs invalidating results,
 one overstated capacity claim corrected (and since re-measured upward
 by the band-count sweep above). See `audit-opencode-2026-12-14.md`.
 Summary: `SUMMARY-2026-12-14.md`.
+
+## Test suite
+
+`deathstar.py selftest FILE.wav [FILE.wav ...] [--quick] [--jobs 8]`
+runs all 12 preset/channel configs (dynamics stormtrooper/moff/
+grandmoff/darthvader, width jabba/bobafett/lukeskywalker single +
+12-band order12, lukeskywalker/bobafett key-derived geometry) on each
+carrier with transforms (MP3 320k via ffmpeg if present, mono
+fold-down, wrong key, static gain, gain rides) and prints a per-file
+matrix plus aggregate pass counts with capacities/nulls. Published
+negative results are marked `FAIL*` — a FAIL there confirms the
+bound. `--quick` skips the slow 12-band/geometry configs. The FFT
+amplitude-band channel lives in `fftband_probe.py` and is not
+covered by selftest. `confirmation.py` is the harness behind
+`confirmation-2026-12-15.md`.

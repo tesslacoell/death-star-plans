@@ -46,12 +46,22 @@ Extract must use the same scheme / window / density / ratio (hence
 candidate band) / threshold as embed. Mode, chaff and guard are
 embed-side choices, but passing the same --preset to extract is the
 easy way to match everything.
+
+Test suite: `deathstar.py selftest FILE.wav [...] [--quick] [--jobs 8]`
+runs every preset/channel config on each carrier with transforms
+(MP3 320k, mono, wrong key, gain, rides) and prints a summary matrix;
+published negative results are marked (exp FAIL). FFT amplitude-band
+channel is in fftband_probe.py, not covered by selftest.
 """
 import argparse
 import hashlib
 import hmac
+import os
+import shutil
 import struct
+import subprocess
 import sys
+import tempfile
 import zlib
 
 import numpy as np
@@ -1174,6 +1184,196 @@ def add_options(p):
                         "override individual derived values)")
 
 
+# --------------------------------------------------------------------------
+# selftest: run the full preset/channel/transform matrix on given files
+# --------------------------------------------------------------------------
+# Each config: (label, explicit options, transforms). Transform results
+# are reported as measured; cells marked exp-fail in SELFTEST_EXPECT_FAIL
+# are published negative results (codec/mono fragility by design), so a
+# FAIL there confirms the bound rather than indicating a bug.
+SELFTEST_CONFIGS = [
+    ("stormtrooper", {"preset": "stormtrooper"},
+     ("mp3", "mono", "wrongkey")),
+    ("moff", {"preset": "moff"}, ("gain", "mp3")),
+    ("grandmoff", {"preset": "grandmoff"}, ("ride2", "ride6")),
+    ("darthvader", {"preset": "darthvader"}, ("mp3",)),
+    ("jabba1", {"preset": "jabba"}, ("mp3", "mono")),
+    ("bobafett1", {"preset": "bobafett"}, ("mp3", "mono")),
+    ("lukeskywalker1", {"preset": "lukeskywalker"}, ("mono",)),
+    ("jabba12", {"preset": "jabba", "bands": 12, "order": 12,
+                 "floor_hz": 250.0}, ("mono",)),
+    ("bobafett12", {"preset": "bobafett", "bands": 12, "order": 12,
+                    "floor_hz": 250.0}, ("mp3",)),
+    ("lukeskywalker12", {"preset": "lukeskywalker", "bands": 12,
+                         "order": 12, "floor_hz": 250.0}, ()),
+    ("lukeskywalker-geomkey", {"preset": "lukeskywalker",
+                               "geometry": "key"}, ("wrongkey",)),
+    ("bobafett-geomkey", {"preset": "bobafett", "geometry": "key"},
+     ("wrongkey",)),
+]
+SELFTEST_QUICK = [c for c in SELFTEST_CONFIGS
+                  if not any(s in c[0] for s in ("12", "geomkey"))]
+# (label, transform) cells published as failing; FAIL = bound confirmed
+SELFTEST_EXPECT_FAIL = {
+    ("stormtrooper", "mono"), ("stormtrooper", "wrongkey"),
+    ("moff", "mp3"), ("darthvader", "mp3"),
+    ("jabba1", "mp3"), ("jabba1", "mono"), ("bobafett1", "mono"),
+    ("lukeskywalker1", "mono"), ("jabba12", "mono"),
+    ("lukeskywalker-geomkey", "wrongkey"),
+    ("bobafett-geomkey", "wrongkey"),
+}
+
+
+def _selftest_mp3(y, sr):
+    """MP3 320k round-trip via ffmpeg; None if ffmpeg unavailable."""
+    ffmpeg = shutil.which("ffmpeg") or os.path.expanduser(
+        "~/dynstego/bin/ffmpeg")
+    if not os.path.exists(ffmpeg) and shutil.which("ffmpeg") is None:
+        return None
+    with tempfile.TemporaryDirectory() as td:
+        src, mp3, dec = [os.path.join(td, f)
+                         for f in ("in.wav", "in.mp3", "out.wav")]
+        wavfile.write(src, sr, y.astype(np.float32))
+        subprocess.run([ffmpeg, "-y", "-v", "error", "-i", src,
+                        "-codec:a", "libmp3lame", "-b:a", "320k", mp3],
+                       check=True)
+        subprocess.run([ffmpeg, "-y", "-v", "error", "-i", mp3,
+                        "-codec:a", "pcm_f32le", dec], check=True)
+        sr2, data = wavfile.read(dec)
+    z, _, _ = to_float(data)
+    if z.ndim == 1:
+        z = z[:, None]
+    if z.shape[1] == 1 and y.shape[1] == 2:
+        z = np.repeat(z, 2, axis=1)
+    out = np.zeros_like(y)
+    m = min(len(y), len(z))
+    out[:m] = z[:m]
+    return out
+
+
+def _selftest_job(args):
+    path, label, explicit, transforms, key, msg = args
+    sr, data = wavfile.read(path)
+    x, _, _ = to_float(data)
+    if x.ndim == 1:
+        x = x[:, None]
+    cfg = resolve_config(explicit)
+    if cfg["scheme"] == "width" and cfg.get("geometry") == "key":
+        apply_key_geometry(cfg, key, explicit)
+    res = {"file": os.path.basename(path), "config": label}
+    try:
+        thresh = None
+        if cfg["scheme"] == "threshold":
+            thresh = median_thresh(x, sr, cfg)
+            res["capacity"] = int(threshold_capacity(x, sr, cfg, thresh))
+            y = threshold_encode(x, sr, msg, key, cfg, thresh)
+            decode = lambda s, k=key: threshold_decode(s, sr, k, cfg, thresh)
+        elif cfg["scheme"] == "width":
+            res["capacity"] = int(width_capacity(x, sr, cfg, key))
+            y = width_encode(x, sr, msg, key, cfg)
+            decode = lambda s, k=key: width_decode(s, sr, k, cfg)
+        else:
+            res["capacity"] = int(diff_capacity(x, sr, cfg))
+            y = diff_encode(x, sr, msg, key, cfg)
+            decode = lambda s, k=key: diff_decode(s, sr, k, cfg)
+        res["null_db"] = float(20 * np.log10(
+            np.sqrt(np.mean((y - x) ** 2)) /
+            (np.sqrt(np.mean(x ** 2)) + 1e-18)))
+        res["clean"] = bool(decode(y) == msg)
+        for t in transforms:
+            if t == "mp3":
+                z = _selftest_mp3(y, sr)
+                res[t] = None if z is None else bool(decode(z) == msg)
+            elif t == "mono":
+                m = np.repeat(y.mean(axis=1, keepdims=True), 2, axis=1)
+                res[t] = bool(decode(m) == msg)
+            elif t == "wrongkey":
+                res[t] = bool(decode(y, b"wrong-key") == msg)
+            elif t == "gain":
+                res[t] = bool(decode(y * 10 ** (2.5 / 20)) == msg)
+            elif t in ("ride2", "ride6"):
+                amp, per = (2, 60) if t == "ride2" else (6, 30)
+                tt = np.arange(len(y)) / sr
+                g = 10 ** ((amp * np.sin(2 * np.pi * tt / per)) / 20)
+                res[t] = bool(decode(y * g[:, None]) == msg)
+    except Exception as exc:
+        res["clean"] = False
+        res["error"] = f"{type(exc).__name__}: {exc}"
+    return res
+
+
+def run_selftest(a):
+    """deathstar.py selftest FILE.wav [FILE.wav ...] [--quick] [--jobs N]
+
+    Runs every preset/channel config against each carrier: embed the
+    test message, decode clean, then apply transforms (MP3 320k via
+    ffmpeg if present, mono fold-down, wrong key, static gain, gain
+    rides) and decode again. Prints a per-file matrix plus aggregate
+    pass counts. Cells published as negative results are marked
+    (exp FAIL); a FAIL there confirms the bound. FFT amplitude-band
+    channel lives in fftband_probe.py and is not covered here.
+    Multiband configs are slow (minutes per file); --quick skips
+    12-band and key-geometry configs.
+    """
+    key = a.key.encode() if a.key else b"rebellion-key"
+    msg = a.message.encode()
+    configs = SELFTEST_QUICK if a.quick else SELFTEST_CONFIGS
+    jobs = [(path, label, explicit, transforms, key, msg)
+            for path in a.files
+            for label, explicit, transforms in configs]
+    results = []
+    if a.jobs > 1:
+        from concurrent.futures import ProcessPoolExecutor, as_completed
+        with ProcessPoolExecutor(max_workers=a.jobs) as pool:
+            futs = [pool.submit(_selftest_job, j) for j in jobs]
+            for f in as_completed(futs):
+                r = f.result()
+                results.append(r)
+                print(f"done {r['file']} {r['config']}", file=sys.stderr)
+    else:
+        results = [_selftest_job(j) for j in jobs]
+    order = {c[0]: i for i, c in enumerate(configs)}
+    results.sort(key=lambda r: (r["file"], order[r["config"]]))
+    transforms_all = ["mp3", "mono", "wrongkey", "gain", "ride2", "ride6"]
+
+    def cell(r, t):
+        if t not in r:
+            return "-"
+        if r[t] is None:
+            return "SKIP"
+        mark = "PASS" if r[t] else "FAIL"
+        if (r["config"], t) in SELFTEST_EXPECT_FAIL:
+            mark += "*"
+        return mark
+
+    hdr = (f"{'file':28} {'config':24} {'cap':>6} {'null':>6} "
+           f"{'clean':>6} " + " ".join(f"{t:>9}" for t in transforms_all))
+    print(hdr)
+    print("-" * len(hdr))
+    for r in results:
+        print(f"{r['file'][:28]:28} {r['config']:24} "
+              f"{r.get('capacity', 0):>6} {r.get('null_db', 0):>6.1f} "
+              f"{'PASS' if r.get('clean') else 'FAIL':>6} "
+              + " ".join(f"{cell(r, t):>9}" for t in transforms_all)
+              + (f"  {r['error']}" if "error" in r else ""))
+    print("\nAggregate (PASS/total, * = published negative result, "
+          "FAIL confirms bound):")
+    for label, _, transforms in configs:
+        rows = [r for r in results if r["config"] == label]
+        parts = [f"clean {sum(r.get('clean', False) for r in rows)}"
+                 f"/{len(rows)}"]
+        for t in transforms:
+            vals = [r[t] for r in rows if r.get(t) is not None]
+            star = "*" if (label, t) in SELFTEST_EXPECT_FAIL else ""
+            parts.append(f"{t}{star} {sum(vals)}/{len(vals)}")
+        caps = [r["capacity"] for r in rows if "capacity" in r]
+        nulls = [r["null_db"] for r in rows if "null_db" in r]
+        extra = (f" cap {min(caps)}-{max(caps)} null "
+                 f"{min(nulls):.1f}..{max(nulls):.1f}") if caps else ""
+        print(f"  {label:24} " + "  ".join(parts) + extra)
+    return 0
+
+
 def build_parser():
     ap = argparse.ArgumentParser(
         prog="deathstar.py",
@@ -1215,6 +1415,18 @@ def build_parser():
     px.add_argument("--key")
     px.add_argument("--key-file")
     add_options(px)
+    ps = sub.add_parser(
+        "selftest",
+        help="run all presets/channels/transforms on WAV files, "
+             "print summary matrix")
+    ps.add_argument("files", nargs="+", help="carrier WAV files")
+    ps.add_argument("--key", default="rebellion-key")
+    ps.add_argument("--message", default="Death Star plans!!")
+    ps.add_argument("--quick", action="store_true",
+                    help="skip slow 12-band and key-geometry configs")
+    ps.add_argument("--jobs", type=int, default=1,
+                    help="parallel workers (multiband configs are "
+                         "minutes per file; 8 recommended)")
     return ap
 
 
@@ -1276,6 +1488,8 @@ def config_summary(cfg, preset):
 def main(argv=None):
     ap = build_parser()
     a = ap.parse_args(argv)
+    if a.cmd == "selftest":
+        return run_selftest(a)
     explicit = {k: v for k, v in vars(a).items() if k in CONFIG_KEYS
                 or k == "preset"}
     cfg = resolve_config(explicit)

@@ -1,0 +1,932 @@
+{
+ "tracks": {
+  "catch-master": {
+   "width-bobafett1": {
+    "capacity": 454,
+    "null_db": -32.429928937112365,
+    "clean_ok": true,
+    "mono_decode": null,
+    "mono_ok": false,
+    "mp3_ok": true,
+    "mp3_lag": 0,
+    "wall_s": 18.5
+   },
+   "dynamics": {
+    "sr": 44100,
+    "dur_s": 296.9,
+    "peak_dbfs": -0.062249452535645816,
+    "stormtrooper": {
+     "capacity": 664,
+     "null_db": -20.920125745328633,
+     "clean_ok": true,
+     "mono_ok": false,
+     "wrong_key_ok": false,
+     "mp3_ok": true,
+     "mp3_lag": 0
+    },
+    "grandmoff": {
+     "capacity": 646,
+     "null_db": -23.37289699471838,
+     "clean_ok": true,
+     "mono_ok": false,
+     "wrong_key_ok": false,
+     "ride_2db_60s_ok": true,
+     "ride_6db_30s_ok": true
+    },
+    "darthvader": {
+     "capacity": 646,
+     "null_db": -33.7266584286502,
+     "clean_ok": true,
+     "mono_ok": false,
+     "wrong_key_ok": false
+    },
+    "moff": {
+     "thresh_db": -0.10560806478406728,
+     "capacity": 684,
+     "null_db": -17.790186197629826,
+     "clean_ok": true,
+     "gain_+2.5db_ok": true,
+     "gain_-2.9db_ok": true,
+     "mp3_ok": false,
+     "mp3_lag": 0
+    },
+    "wall_s": 44.0
+   },
+   "fft12": {
+    "capacity": 4961,
+    "null_db": -26.58050190100208,
+    "converged": false,
+    "decode_ok": false,
+    "bit_errors": 30,
+    "cand_drift": 2,
+    "max_gain_db": 17.000615216541977,
+    "repair_iters": 30,
+    "clean_ok": false,
+    "mono_ok": false,
+    "mono_bit_errors": 111,
+    "wall_s": 1071.8
+   },
+   "width-jabba12": {
+    "capacity": 3910,
+    "null_db": -33.65520550972523,
+    "clean_ok": true,
+    "mono_decode": null,
+    "mono_ok": false,
+    "wall_s": 1237.0
+   },
+   "width-jabba1": {
+    "capacity": 454,
+    "null_db": -32.239098934303385,
+    "clean_ok": true,
+    "mono_decode": null,
+    "mono_ok": false,
+    "mp3_ok": false,
+    "mp3_lag": 0,
+    "mp3_lag_aligned_ok": false,
+    "wall_s": 19.6
+   },
+   "width-bobafett-geomkey": {
+    "capacity": 3340,
+    "null_db": -33.71343164487967,
+    "clean_ok": true,
+    "wrong_key_ok": false,
+    "wall_s": 499.7
+   },
+   "width-lukeskywalker12": {
+    "capacity": 3910,
+    "null_db": -48.69372692941366,
+    "clean_ok": true,
+    "wall_s": 337.9
+   },
+   "width-bobafett12": {
+    "capacity": 3910,
+    "null_db": -33.53531617548057,
+    "clean_ok": true,
+    "mp3_ok": true,
+    "mp3_lag": 0,
+    "wall_s": 1217.8
+   },
+   "width-lukeskywalker1": {
+    "capacity": 454,
+    "null_db": -39.10697078387053,
+    "clean_ok": true,
+    "mono_decode": null,
+    "mono_ok": false,
+    "wall_s": 3.7
+   },
+   "width-lukeskywalker-geomkey": {
+    "capacity": 3340,
+    "null_db": -47.31177745467317,
+    "clean_ok": true,
+    "wrong_key_ok": false,
+    "wall_s": 247.0
+   },
+   "fft16": {
+    "capacity": 6457,
+    "null_db": -24.757002133835147,
+    "converged": false,
+    "decode_ok": true,
+    "bit_errors": 0,
+    "cand_drift": 7,
+    "max_gain_db": 13.860779692785982,
+    "repair_iters": 30,
+    "clean_ok": true,
+    "mp3_ok": false,
+    "mp3_bit_errors": 95,
+    "mp3_lag": 0,
+    "wall_s": 1125.0
+   }
+  },
+  "hearts-master": {
+   "width-jabba1": {
+    "capacity": 306,
+    "null_db": -34.10362383358528,
+    "clean_ok": true,
+    "mono_decode": null,
+    "mono_ok": false,
+    "mp3_ok": false,
+    "mp3_lag": 0,
+    "mp3_lag_aligned_ok": false,
+    "wall_s": 20.5
+   },
+   "width-bobafett-geomkey": {
+    "capacity": 2437,
+    "null_db": -31.41201340837972,
+    "clean_ok": true,
+    "wrong_key_ok": false,
+    "wall_s": 889.1
+   },
+   "width-jabba12": {
+    "capacity": 2821,
+    "null_db": -34.81353957173517,
+    "clean_ok": true,
+    "mono_decode": null,
+    "mono_ok": false,
+    "wall_s": 524.7
+   },
+   "width-lukeskywalker12": {
+    "capacity": 2821,
+    "null_db": -47.05719129262689,
+    "clean_ok": true,
+    "wall_s": 225.8
+   },
+   "width-lukeskywalker1": {
+    "capacity": 306,
+    "null_db": -38.235290091647904,
+    "clean_ok": true,
+    "mono_decode": null,
+    "mono_ok": false,
+    "wall_s": 5.4
+   },
+   "dynamics": {
+    "sr": 44100,
+    "dur_s": 278.2,
+    "peak_dbfs": -0.9989623003609382,
+    "stormtrooper": {
+     "capacity": 568,
+     "null_db": -21.3235456339606,
+     "clean_ok": true,
+     "mono_ok": false,
+     "wrong_key_ok": false,
+     "mp3_ok": true,
+     "mp3_lag": 0
+    },
+    "grandmoff": {
+     "capacity": 549,
+     "null_db": -23.534782620727466,
+     "clean_ok": true,
+     "mono_ok": false,
+     "wrong_key_ok": false,
+     "ride_2db_60s_ok": true,
+     "ride_6db_30s_ok": false
+    },
+    "darthvader": {
+     "capacity": 549,
+     "null_db": -40.64414581097007,
+     "clean_ok": true,
+     "mono_ok": false,
+     "wrong_key_ok": false
+    },
+    "moff": {
+     "thresh_db": -1.0004493301428767,
+     "capacity": 601,
+     "null_db": -18.344641321841344,
+     "clean_ok": true,
+     "gain_+2.5db_ok": true,
+     "gain_-2.9db_ok": true,
+     "mp3_ok": false,
+     "mp3_lag": 0
+    },
+    "wall_s": 42.2
+   },
+   "width-lukeskywalker-geomkey": {
+    "capacity": 2437,
+    "null_db": -45.41398680734214,
+    "clean_ok": true,
+    "wrong_key_ok": false,
+    "wall_s": 341.1
+   },
+   "width-bobafett1": {
+    "capacity": 306,
+    "null_db": -33.9718155620027,
+    "clean_ok": true,
+    "mono_decode": null,
+    "mono_ok": false,
+    "mp3_ok": true,
+    "mp3_lag": 0,
+    "wall_s": 19.1
+   },
+   "width-bobafett12": {
+    "capacity": 2821,
+    "null_db": -34.795571685801626,
+    "clean_ok": true,
+    "mp3_ok": true,
+    "mp3_lag": 0,
+    "wall_s": 413.7
+   },
+   "fft12": {
+    "capacity": 3789,
+    "null_db": -30.057127094291577,
+    "converged": true,
+    "decode_ok": true,
+    "bit_errors": 0,
+    "cand_drift": 0,
+    "max_gain_db": 5.74678401584214,
+    "repair_iters": 20,
+    "clean_ok": true,
+    "mono_ok": false,
+    "mono_bit_errors": 110,
+    "wall_s": 767.8
+   },
+   "fft16": {
+    "capacity": 4956,
+    "null_db": -29.52924720650107,
+    "converged": false,
+    "decode_ok": true,
+    "bit_errors": 0,
+    "cand_drift": 2,
+    "max_gain_db": 10.441689135841735,
+    "repair_iters": 30,
+    "clean_ok": true,
+    "mp3_ok": false,
+    "mp3_bit_errors": 62,
+    "mp3_lag": 0,
+    "wall_s": 1042.4
+   }
+  },
+  "midnightride-master": {
+   "width-bobafett1": {
+    "capacity": 325,
+    "null_db": -33.131435950279986,
+    "clean_ok": true,
+    "mono_decode": null,
+    "mono_ok": false,
+    "mp3_ok": true,
+    "mp3_lag": 0,
+    "wall_s": 13.0
+   },
+   "fft12": {
+    "capacity": 4093,
+    "null_db": -27.709811916676248,
+    "converged": true,
+    "decode_ok": true,
+    "bit_errors": 0,
+    "cand_drift": 14,
+    "max_gain_db": 4.392800960860402,
+    "repair_iters": 29,
+    "clean_ok": true,
+    "mono_ok": false,
+    "mono_bit_errors": 98,
+    "wall_s": 910.3
+   },
+   "width-jabba12": {
+    "capacity": 3229,
+    "null_db": -34.40065596341909,
+    "clean_ok": true,
+    "mono_decode": null,
+    "mono_ok": false,
+    "wall_s": 347.7
+   },
+   "width-lukeskywalker12": {
+    "capacity": 3229,
+    "null_db": -52.260786564541,
+    "clean_ok": true,
+    "wall_s": 291.5
+   },
+   "width-jabba1": {
+    "capacity": 325,
+    "null_db": -32.95363536342646,
+    "clean_ok": true,
+    "mono_decode": null,
+    "mono_ok": false,
+    "mp3_ok": false,
+    "mp3_lag": 0,
+    "mp3_lag_aligned_ok": false,
+    "wall_s": 17.0
+   },
+   "dynamics": {
+    "sr": 44100,
+    "dur_s": 248.4,
+    "peak_dbfs": -0.9367358265979208,
+    "stormtrooper": {
+     "capacity": 576,
+     "null_db": -21.094658868571887,
+     "clean_ok": true,
+     "mono_ok": false,
+     "wrong_key_ok": false,
+     "mp3_ok": true,
+     "mp3_lag": 0
+    },
+    "grandmoff": {
+     "capacity": 571,
+     "null_db": -23.764756789733678,
+     "clean_ok": true,
+     "mono_ok": false,
+     "wrong_key_ok": false,
+     "ride_2db_60s_ok": true,
+     "ride_6db_30s_ok": true
+    },
+    "darthvader": {
+     "capacity": 571,
+     "null_db": -39.39035637049671,
+     "clean_ok": true,
+     "mono_ok": false,
+     "wrong_key_ok": false
+    },
+    "moff": {
+     "thresh_db": -1.015035710261361,
+     "capacity": 581,
+     "null_db": -18.846612416081655,
+     "clean_ok": true,
+     "gain_+2.5db_ok": true,
+     "gain_-2.9db_ok": true,
+     "mp3_ok": false,
+     "mp3_lag": 0
+    },
+    "wall_s": 30.8
+   },
+   "width-bobafett-geomkey": {
+    "capacity": 2825,
+    "null_db": -33.936377967929594,
+    "clean_ok": true,
+    "wrong_key_ok": false,
+    "wall_s": 365.9
+   },
+   "width-lukeskywalker1": {
+    "capacity": 325,
+    "null_db": -36.45030010958659,
+    "clean_ok": true,
+    "mono_decode": null,
+    "mono_ok": false,
+    "wall_s": 6.6
+   },
+   "width-lukeskywalker-geomkey": {
+    "capacity": 2825,
+    "null_db": -47.25045624186414,
+    "clean_ok": true,
+    "wrong_key_ok": false,
+    "wall_s": 162.7
+   },
+   "width-bobafett12": {
+    "capacity": 3229,
+    "null_db": -34.181705703477675,
+    "clean_ok": true,
+    "mp3_ok": true,
+    "mp3_lag": 0,
+    "wall_s": 312.7
+   },
+   "fft16": {
+    "capacity": 5227,
+    "null_db": -27.365063522385093,
+    "converged": false,
+    "decode_ok": true,
+    "bit_errors": 0,
+    "cand_drift": 8,
+    "max_gain_db": 11.45549472729493,
+    "repair_iters": 30,
+    "clean_ok": true,
+    "mp3_ok": false,
+    "mp3_bit_errors": 106,
+    "mp3_lag": 0,
+    "wall_s": 881.0
+   }
+  },
+  "psyop-master": {
+   "fft12": {
+    "capacity": 2848,
+    "null_db": -28.876642464798046,
+    "converged": false,
+    "decode_ok": true,
+    "bit_errors": 0,
+    "cand_drift": 1,
+    "max_gain_db": 8.211207210288569,
+    "repair_iters": 30,
+    "clean_ok": true,
+    "mono_ok": false,
+    "mono_bit_errors": 112,
+    "wall_s": 849.6
+   },
+   "width-jabba12": {
+    "capacity": 2291,
+    "null_db": -37.99900051806511,
+    "clean_ok": true,
+    "mono_decode": null,
+    "mono_ok": false,
+    "wall_s": 288.7
+   },
+   "width-lukeskywalker12": {
+    "capacity": 2291,
+    "null_db": -51.11587122558562,
+    "clean_ok": true,
+    "wall_s": 178.7
+   },
+   "dynamics": {
+    "sr": 44100,
+    "dur_s": 236.2,
+    "peak_dbfs": -0.9796540443815944,
+    "stormtrooper": {
+     "capacity": 530,
+     "null_db": -20.763679884336995,
+     "clean_ok": true,
+     "mono_ok": false,
+     "wrong_key_ok": false,
+     "mp3_ok": true,
+     "mp3_lag": 0
+    },
+    "grandmoff": {
+     "capacity": 513,
+     "null_db": -23.818945508167847,
+     "clean_ok": true,
+     "mono_ok": false,
+     "wrong_key_ok": false,
+     "ride_2db_60s_ok": true,
+     "ride_6db_30s_ok": false
+    },
+    "darthvader": {
+     "capacity": 513,
+     "null_db": -33.57928408344401,
+     "clean_ok": true,
+     "mono_ok": false,
+     "wrong_key_ok": false
+    },
+    "moff": {
+     "thresh_db": -1.0218908349776727,
+     "capacity": 537,
+     "null_db": -18.927830156971197,
+     "clean_ok": true,
+     "gain_+2.5db_ok": true,
+     "gain_-2.9db_ok": true,
+     "mp3_ok": false,
+     "mp3_lag": 0
+    },
+    "wall_s": 30.4
+   },
+   "width-bobafett-geomkey": {
+    "capacity": 1982,
+    "null_db": -37.61884372619128,
+    "clean_ok": true,
+    "wrong_key_ok": false,
+    "wall_s": 286.4
+   },
+   "width-lukeskywalker-geomkey": {
+    "capacity": 1982,
+    "null_db": -49.783522192708176,
+    "clean_ok": true,
+    "wrong_key_ok": false,
+    "wall_s": 250.6
+   },
+   "width-lukeskywalker1": {
+    "capacity": 309,
+    "null_db": -41.136195525927725,
+    "clean_ok": true,
+    "mono_decode": null,
+    "mono_ok": false,
+    "wall_s": 7.3
+   },
+   "width-bobafett12": {
+    "capacity": 2291,
+    "null_db": -37.993462402041786,
+    "clean_ok": true,
+    "mp3_ok": true,
+    "mp3_lag": 0,
+    "wall_s": 293.5
+   },
+   "width-bobafett1": {
+    "capacity": 309,
+    "null_db": -36.088332541133724,
+    "clean_ok": true,
+    "mono_decode": null,
+    "mono_ok": false,
+    "mp3_ok": true,
+    "mp3_lag": 0,
+    "wall_s": 15.8
+   },
+   "width-jabba1": {
+    "capacity": 309,
+    "null_db": -36.29505746165864,
+    "clean_ok": true,
+    "mono_decode": null,
+    "mono_ok": false,
+    "mp3_ok": false,
+    "mp3_lag": 0,
+    "mp3_lag_aligned_ok": false,
+    "wall_s": 16.6
+   },
+   "fft16": {
+    "capacity": 3641,
+    "null_db": -28.85721549636473,
+    "converged": false,
+    "decode_ok": true,
+    "bit_errors": 0,
+    "cand_drift": 1,
+    "max_gain_db": 5.539097449937776,
+    "repair_iters": 30,
+    "clean_ok": true,
+    "mp3_ok": false,
+    "mp3_bit_errors": 95,
+    "mp3_lag": 0,
+    "wall_s": 864.8
+   }
+  },
+  "whatitsounds-master": {
+   "fft12": {
+    "capacity": 3158,
+    "null_db": -26.574915855189833,
+    "converged": true,
+    "decode_ok": true,
+    "bit_errors": 0,
+    "cand_drift": 0,
+    "max_gain_db": 6.931481269169662,
+    "repair_iters": 30,
+    "clean_ok": true,
+    "mono_ok": false,
+    "mono_bit_errors": 104,
+    "wall_s": 839.4
+   },
+   "width-jabba12": {
+    "capacity": 2560,
+    "null_db": -32.22760136120285,
+    "clean_ok": true,
+    "mono_decode": null,
+    "mono_ok": false,
+    "wall_s": 269.9
+   },
+   "dynamics": {
+    "sr": 44100,
+    "dur_s": 222.7,
+    "peak_dbfs": -0.9942055151171536,
+    "stormtrooper": {
+     "capacity": 510,
+     "null_db": -20.992661806839756,
+     "clean_ok": true,
+     "mono_ok": false,
+     "wrong_key_ok": false,
+     "mp3_ok": true,
+     "mp3_lag": 0
+    },
+    "grandmoff": {
+     "capacity": 502,
+     "null_db": -24.32634160806172,
+     "clean_ok": true,
+     "mono_ok": false,
+     "wrong_key_ok": false,
+     "ride_2db_60s_ok": true,
+     "ride_6db_30s_ok": true
+    },
+    "darthvader": {
+     "capacity": 502,
+     "null_db": -32.96323457164294,
+     "clean_ok": true,
+     "mono_ok": false,
+     "wrong_key_ok": false
+    },
+    "moff": {
+     "thresh_db": -1.0233817956621214,
+     "capacity": 505,
+     "null_db": -19.28515233374252,
+     "clean_ok": true,
+     "gain_+2.5db_ok": true,
+     "gain_-2.9db_ok": true,
+     "mp3_ok": false,
+     "mp3_lag": 0
+    },
+    "wall_s": 33.2
+   },
+   "width-bobafett-geomkey": {
+    "capacity": 2232,
+    "null_db": -31.31649176613926,
+    "clean_ok": true,
+    "wrong_key_ok": false,
+    "wall_s": 265.3
+   },
+   "width-lukeskywalker-geomkey": {
+    "capacity": 2232,
+    "null_db": -42.87608067668339,
+    "clean_ok": true,
+    "wrong_key_ok": false,
+    "wall_s": 162.0
+   },
+   "width-lukeskywalker1": {
+    "capacity": 344,
+    "null_db": -37.18206316498992,
+    "clean_ok": true,
+    "mono_decode": null,
+    "mono_ok": false,
+    "wall_s": 6.5
+   },
+   "width-bobafett12": {
+    "capacity": 2560,
+    "null_db": -31.704512501063213,
+    "clean_ok": true,
+    "mp3_ok": true,
+    "mp3_lag": 0,
+    "wall_s": 383.7
+   },
+   "width-jabba1": {
+    "capacity": 344,
+    "null_db": -30.520039206307402,
+    "clean_ok": true,
+    "mono_decode": null,
+    "mono_ok": false,
+    "mp3_ok": true,
+    "mp3_lag": 0,
+    "wall_s": 16.7
+   },
+   "width-bobafett1": {
+    "capacity": 344,
+    "null_db": -30.490969617933253,
+    "clean_ok": true,
+    "mono_decode": null,
+    "mono_ok": false,
+    "mp3_ok": true,
+    "mp3_lag": 0,
+    "wall_s": 13.2
+   },
+   "width-lukeskywalker12": {
+    "capacity": 2560,
+    "null_db": -47.864925345813475,
+    "clean_ok": true,
+    "wall_s": 200.1
+   },
+   "fft16": {
+    "capacity": 4077,
+    "null_db": -24.533651794502,
+    "converged": false,
+    "decode_ok": false,
+    "bit_errors": 35,
+    "cand_drift": 2,
+    "max_gain_db": 18.71085994385396,
+    "repair_iters": 30,
+    "clean_ok": false,
+    "mp3_ok": false,
+    "mp3_bit_errors": 49,
+    "mp3_lag": 0,
+    "wall_s": 689.3
+   }
+  },
+  "velvetmind": {
+   "dynamics": {
+    "sr": 44100,
+    "dur_s": 172.2,
+    "peak_dbfs": -1.0458143454255273,
+    "stormtrooper": {
+     "capacity": 382,
+     "null_db": -19.856051574637632,
+     "clean_ok": true,
+     "mono_ok": false,
+     "wrong_key_ok": false,
+     "mp3_ok": true,
+     "mp3_lag": 0
+    },
+    "grandmoff": {
+     "capacity": 356,
+     "null_db": -22.233704495761167,
+     "clean_ok": true,
+     "mono_ok": false,
+     "wrong_key_ok": false,
+     "ride_2db_60s_ok": true,
+     "ride_6db_30s_ok": false
+    },
+    "darthvader": {
+     "capacity": 356,
+     "null_db": -28.39095944047214,
+     "clean_ok": true,
+     "mono_ok": false,
+     "wrong_key_ok": false
+    },
+    "moff": {
+     "thresh_db": -5.153124629053517,
+     "capacity": 343,
+     "null_db": -12.762724430836114,
+     "clean_ok": true,
+     "gain_+2.5db_ok": true,
+     "gain_-2.9db_ok": true,
+     "mp3_ok": false,
+     "mp3_lag": 0
+    },
+    "wall_s": 24.5
+   },
+   "fft12": {
+    "capacity": 2960,
+    "null_db": -24.58553175986313,
+    "converged": false,
+    "decode_ok": true,
+    "bit_errors": 0,
+    "cand_drift": 6,
+    "max_gain_db": 8.417487512258884,
+    "repair_iters": 30,
+    "clean_ok": true,
+    "mono_ok": false,
+    "mono_bit_errors": 81,
+    "wall_s": 670.4
+   },
+   "width-jabba12": {
+    "capacity": 2995,
+    "clean_ok": false,
+    "error": "RuntimeError: width verify-and-repair did not converge and self-decode failed",
+    "wall_s": 648.9
+   },
+   "width-bobafett1": {
+    "capacity": 372,
+    "null_db": -31.528621221700934,
+    "clean_ok": true,
+    "mono_decode": null,
+    "mono_ok": false,
+    "mp3_ok": true,
+    "mp3_lag": 0,
+    "wall_s": 11.9
+   },
+   "width-lukeskywalker12": {
+    "capacity": 2995,
+    "null_db": -41.843118663494856,
+    "clean_ok": true,
+    "wall_s": 121.4
+   },
+   "width-lukeskywalker1": {
+    "capacity": 372,
+    "null_db": -36.43342844937572,
+    "clean_ok": true,
+    "mono_decode": null,
+    "mono_ok": false,
+    "wall_s": 2.2
+   },
+   "width-jabba1": {
+    "capacity": 372,
+    "null_db": -31.618766626378708,
+    "clean_ok": true,
+    "mono_decode": null,
+    "mono_ok": false,
+    "mp3_ok": false,
+    "mp3_lag": 0,
+    "mp3_lag_aligned_ok": false,
+    "wall_s": 13.5
+   },
+   "width-bobafett-geomkey": {
+    "capacity": 2549,
+    "null_db": -31.380110031003447,
+    "clean_ok": true,
+    "wrong_key_ok": false,
+    "wall_s": 579.3
+   },
+   "width-lukeskywalker-geomkey": {
+    "capacity": 2549,
+    "null_db": -43.22803562192811,
+    "clean_ok": true,
+    "wrong_key_ok": false,
+    "wall_s": 114.9
+   },
+   "width-bobafett12": {
+    "capacity": 2995,
+    "null_db": -32.35676017819976,
+    "clean_ok": true,
+    "mp3_ok": true,
+    "mp3_lag": 0,
+    "wall_s": 741.1
+   },
+   "fft16": {
+    "capacity": 3858,
+    "null_db": -24.524174004222452,
+    "converged": false,
+    "decode_ok": true,
+    "bit_errors": 0,
+    "cand_drift": 12,
+    "max_gain_db": 7.253748405348253,
+    "repair_iters": 30,
+    "clean_ok": true,
+    "mp3_ok": false,
+    "mp3_bit_errors": 103,
+    "mp3_lag": 0,
+    "wall_s": 706.1
+   }
+  }
+ },
+ "auc": {
+  "width-stealth-12band-o12": {
+   "tracks_decode_ok": [
+    "catch-master",
+    "hearts-master",
+    "midnightride-master",
+    "psyop-master",
+    "whatitsounds-master",
+    "velvetmind"
+   ],
+   "auc_pooled": 0.5209876543209877,
+   "auc_pooled_per_track": {
+    "catch-master": 0.5185185185185185,
+    "hearts-master": 0.5308641975308642,
+    "midnightride-master": 0.5625,
+    "psyop-master": 0.5918367346938775,
+    "whatitsounds-master": 0.5102040816326531,
+    "velvetmind": 0.56
+   },
+   "n_features_pooled": 37,
+   "auc_full": 0.5160493827160494,
+   "auc_full_per_track": {
+    "catch-master": 0.4444444444444444,
+    "hearts-master": 0.5185185185185185,
+    "midnightride-master": 0.578125,
+    "psyop-master": 0.5306122448979592,
+    "whatitsounds-master": 0.46938775510204084,
+    "velvetmind": 0.6
+   },
+   "n_features_full": 97,
+   "auc_spike1_single_feature": 0.48962962962962964,
+   "spike1_clean_mean": 0.008256498062906816,
+   "spike1_emb_mean": 0.008185873979085642,
+   "center_clean_mean": 0.02440503644968959,
+   "center_emb_mean": 0.024642873579399035,
+   "segments_per_class": 45
+  },
+  "width-jabba-12band-o12-ctl": {
+   "tracks_decode_ok": [
+    "catch-master",
+    "hearts-master",
+    "midnightride-master",
+    "psyop-master",
+    "whatitsounds-master"
+   ],
+   "auc_pooled": 1.0,
+   "auc_pooled_per_track": {
+    "catch-master": 1.0,
+    "hearts-master": 1.0,
+    "midnightride-master": 1.0,
+    "psyop-master": 1.0,
+    "whatitsounds-master": 1.0
+   },
+   "n_features_pooled": 37,
+   "auc_full": 1.0,
+   "auc_full_per_track": {
+    "catch-master": 1.0,
+    "hearts-master": 1.0,
+    "midnightride-master": 1.0,
+    "psyop-master": 1.0,
+    "whatitsounds-master": 1.0
+   },
+   "n_features_full": 97,
+   "auc_spike1_single_feature": 0.994375,
+   "spike1_clean_mean": 0.007903519862905554,
+   "spike1_emb_mean": 0.020116739723854575,
+   "center_clean_mean": 0.021868632258121037,
+   "center_emb_mean": 0.0,
+   "segments_per_class": 40
+  },
+  "dynamics-stormtrooper": {
+   "auc_hist_pooled": 1.0,
+   "auc_hist_per_track": {
+    "catch-master": 1.0,
+    "hearts-master": 1.0,
+    "midnightride-master": 1.0,
+    "psyop-master": 1.0,
+    "whatitsounds-master": 1.0,
+    "velvetmind": 1.0
+   },
+   "decode_ok": {
+    "catch-master": true,
+    "hearts-master": true,
+    "midnightride-master": true,
+    "psyop-master": true,
+    "whatitsounds-master": true,
+    "velvetmind": true
+   }
+  },
+  "dynamics-darthvader": {
+   "auc_hist_pooled": 0.494320987654321,
+   "auc_hist_per_track": {
+    "catch-master": 0.47530864197530864,
+    "hearts-master": 0.5246913580246914,
+    "midnightride-master": 0.4921875,
+    "psyop-master": 0.46938775510204084,
+    "whatitsounds-master": 0.5,
+    "velvetmind": 0.52
+   },
+   "decode_ok": {
+    "catch-master": true,
+    "hearts-master": true,
+    "midnightride-master": true,
+    "psyop-master": true,
+    "whatitsounds-master": true,
+    "velvetmind": true
+   }
+  }
+ }
+}

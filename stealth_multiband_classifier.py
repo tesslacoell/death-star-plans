@@ -31,7 +31,8 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, BASE)
 import multiband_classifier as mb
 
-CACHE = os.path.expanduser("~/dynstego/stealth-auc-cache")
+CACHE = os.environ.get("DYNS_CACHE",
+                       os.path.expanduser("~/dynstego/stealth-auc-cache"))
 KEY, MSG, TRACKS = mb.KEY, mb.MSG, mb.TRACKS
 TRUE_GEOM = (12, 12, 250.0)  # bands, order, floor
 WRONG_GEOMS = [
