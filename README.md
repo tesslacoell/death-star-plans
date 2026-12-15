@@ -256,15 +256,51 @@ stormtrooper, which survives MP3 320k. Key travels out of band.
 differential sign bit, same keyed selection and winnow-and-chaff.
 Presets: `jabba` (weak), `bobafett` (guard on; survives MP3 320k joint
 stereo 4/4 — M/S coding stores this channel), `lukeskywalker` (stealth,
-classifier AUC 0.570). Capacity 259–480 bits/track single-band,
-877–1,115 multiband. Mono fold-down kills it cleanly. Combined with the
-dynamics channel: potentially 4 channels in one file, independent keys.
-Album-scale payload measured: roughly 1.5–6 KB (10–15 tracks) — a URL,
-a key, coordinates; not blueprints. See `rancor-probe-2026-12-14.md`.
+classifier AUC 0.570). Capacity 259–480 bits/track single-band.
+Mono fold-down kills it cleanly.
+
+### Multiband width (band-count sweep, 2026-12-14)
+
+Splitting width embedding across frequency bands (250 Hz floor, below
+untouched) multiplies capacity — up to a measured failure boundary.
+This is research, not marketing: failures are recorded with the same
+care as successes (`rancor-band-count-2026-12-14.md`, code
+`rancor_band_sweep.py` / `rancor_diag.py`).
+
+- Order-2 crossovers fail at ≥8 bands: write/measure basis mismatch —
+  time-varying per-band gains leak across crossovers, repair loop winds
+  up (gains to 43–49 dB, nulls −3…−17 dBFS, candidate-set drift
+  scrambling decoder slot selection). Diagnosis by instrumented
+  trajectories and independent code trace.
+- Sharper crossovers fix it monotonically (zero-phase filtering doubles
+  effective slope; order 12 ≈ 144 dB/oct): **12 bands order-12 clean —
+  Golden 2,288 bits (null −33.3), Sabrina 2,987 bits (null −37.1),
+  converged, bit-exact, max gain ≤5.1 dB.** 16 bands order-12 decodes
+  bit-exact (Sabrina ~3,841 bits, null −36.6) without formal
+  convergence in 60 repair iterations.
+- Ear verdict (Sabrina 16-band): "isn't bad at all... a little
+  psychoacoustic weirdness, but not enough to cause any listenability
+  issues."
+- Album-scale payload: ~4–7 KB (12-band width + dynamics, 10–15
+  tracks), ~5–8 KB at 16-band. A URL, a key, coordinates, a small
+  image across an album — blueprint-adjacent, honestly bounded.
+
+Combined with the dynamics channel: potentially many independent
+channels in one file (dynamics + width bands), independent keys, each
+surviving a different adversary (mono, codec, gain rides, classifier).
+No single scheme wins everywhere; the system is the portfolio, chosen
+by measured failure boundaries.
+
+Reproduction: `rancor_band_sweep.py` (env `RANCOR_ORDER`, floor
+options) against the corpus tracks named in the reports; raw sweep
+JSON retained with the research files. `deathstar.py --help` documents
+every dynamics option and preset; per-report reproduction parameters
+are in the report files in this repo.
 
 ## Audit
 
 Independent code/spec audit 2026-12-14: spec faithfully implemented,
 conclusions valid within measured bounds, no bugs invalidating results,
-one overstated capacity claim corrected above. See
-`audit-opencode-2026-12-14.md`. Summary: `SUMMARY-2026-12-14.md`.
+one overstated capacity claim corrected (and since re-measured upward
+by the band-count sweep above). See `audit-opencode-2026-12-14.md`.
+Summary: `SUMMARY-2026-12-14.md`.
