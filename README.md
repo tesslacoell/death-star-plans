@@ -178,6 +178,14 @@ full list. Highlights:
   fold first, then embed — dynamics 6/6 every preset, FFT12 6/6,
   FFT16 5/6, ~85–96% of stereo capacity, darthvader mono AUC 0.503
   (`mono-native-2026-12-15.md`). Width remains stereo-only.
+  Per-channel variant (2026-12-15, `per-channel-fft-2026-12-15.md`):
+  L and R as independent mono carriers, separate payload/key each —
+  FFT 12-band decodes both on 6/6 masters at 1.90x stereo-FFT
+  capacity (median 6,618 vs 3,474 bits) at the same null (median
+  -27.3 vs -27.1 dB rel), stereo-image perturbation no larger than
+  the stereo encode (median |dW| 0.085 vs 0.092 dB); dynamics
+  stormtrooper/darthvader per channel 6/6 both at 1.98x/1.96x,
+  darthvader AUC 0.499. Forced FFT AUC 1.000 either way.
   MP3 ≤192k reliably, AAC/Opus, embed-then-master,
   threshold gain rides, strong/stealth under lossy codecs.
 - Steganalysis (leave-one-track-out classifier): threshold weak AUC
@@ -256,6 +264,7 @@ other-artist and listenability runs used native rates in place.
 - `deathstar.py` — unified tool: dynamics + width channels (this README's subject)
 - `dynstego.py`, `dynstego_differential.py`, `rancor.py` — original modules, unchanged
 - `fftband_probe.py`, `profile_encode.py` — FFT amplitude-band channel + encode-cost profile
+- `per_channel_fft.py`, `mono_native.py`, `confirmation.py` — per-channel, mono-native, confirmation harnesses with reports/results JSON
 - `spec-2026-12-14.md`, `references.md`
 - Reports: grandmoffness matrix, differential, MP3 hardening, chaff
   variants, other-artists corpus, steganalysis classifier, detection
@@ -377,6 +386,9 @@ bands order-12: 1.000 both (see Measured results).
 Nulls louder than width (−26…−29 vs −31…−37); MP3 mostly fails at
 weak forcing. Compute profile and unified-tool verification are in
 the report.
+Per-channel FFT (L/R independent mono carriers, 2026-12-15):
+1.90x capacity at equal null, image perturbation no larger than
+stereo encode — see `per-channel-fft-2026-12-15.md`.
 
 ## Audit
 
