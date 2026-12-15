@@ -86,7 +86,8 @@ same preset/options used to embed.
 | Preset | Configuration | Use / tradeoff |
 |---|---|---|
 | `stormtrooper` (default) | differential weak, ratio 1.5 dB, cand 2.5, guard 3.5, density 1/2, 100 ms | Survives MP3 320k (8/8 own corpus, 6/6 other-artist); spike-detectable — the clue trail. Decoder public, key is the puzzle. |
-| `darthvader` | differential stealth: chaff none, guard off, touch flips, payload-only, preserve magnitudes, density 1/2 | Stealthiest measured (AUC 0.541), quietest nulls; fragile to gain rides and dither. Lossless only. |
+| `darthvader` | differential stealth: chaff none, guard off, touch flips, payload-only, preserve magnitudes, density 1/2 | AUC 0.541 vs magnitude adversary; 0.63–0.69 segment / 0.79–0.82 whole-track vs sign-aware adversary. Quiet nulls; fragile to gain rides and dither. Lossless only. |
+| `sith` | darthvader + sign-preservation fixes 3+2+1: compensating chaff, codeword balance, (3,2) matrix embedding | Stealthiest measured vs sign-aware adversary: segment AUC 0.50–0.55 stereo / 0.64–0.67 per-channel, whole-track 0.47–0.52 / 0.53–0.60. Capacity 2/3 of darthvader; `--preset darthvader --sign-chaff --codeword-balance` retains full capacity at slightly higher AUC. Lossless only, fragile. |
 | `grandmoff` | differential strong, chaff tuned, guard on, density 1/2 | Survives static ±3 dB and gain rides; detectable (AUC 1.000). |
 | `moff` | threshold strong, density 1/4, band ±3 dB, margin 0.5, gain-search ±3 dB | Most bits; stealthiest threshold mode (AUC 0.754); audible to a trained ear. Record the printed `thresh_db` for extract. |
 | `jabba` | width weak, uniform chaff, density 1/2 | Detectable, MP3-fragile; multiband `--bands 8 --order 12` cap ~2,100 bits. |
@@ -207,6 +208,16 @@ full list. Highlights:
   stay at chance; unknown-geometry guesses degrade to 0.61-0.64
   per-channel but do not protect. "Near chance" holds only against
   magnitude-distribution adversaries.
+  Sign-preservation fixes (2026-12-15, sign-fixes-2026-12-15.md),
+  in Tess's order 3, 2, 1: compensating chaff flips restoring
+  per-block sign statistics, codeword balance (keyed mask density
+  chosen to match carrier sign bias; decoder tries all, CRC
+  oracle, no capacity or self-correction loss), and (3,2) matrix
+  embedding (capacity 2/3). Combined as preset `sith`: segment
+  AUC 0.50–0.55 stereo / 0.64–0.67 per-channel, whole-track
+  0.47–0.52 / 0.53–0.60 against the same sign-aware adversary, at
+  a null no louder than darthvader. Fixes 3+2 alone retain full
+  capacity (segment 0.56–0.57 / 0.64–0.66).
   MP3 ≤192k reliably, AAC/Opus, embed-then-master,
   threshold gain rides, strong/stealth under lossy codecs.
 - Steganalysis (leave-one-track-out classifier): threshold weak AUC

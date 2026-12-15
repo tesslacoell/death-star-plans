@@ -18,7 +18,13 @@ Presets (explicit options override preset values individually):
            (8/8 + 6/6 other-artist carriers); detectable by design.
   empire   differential stealth (strong, chaff none, guard off,
            touch-flips-only, payload-only, preserve magnitudes) —
-           classifier AUC ~0.54, quietest nulls; fragile to rides/dither.
+           AUC ~0.54 vs magnitude adversary, 0.63-0.69 segment /
+           0.79-0.82 whole-track vs sign-aware adversary; fragile.
+  sith     darthvader + sign-preservation fixes 3+2+1 (compensating
+           chaff, codeword balance, (3,2) matrix embedding) —
+           sign-aware segment AUC 0.50-0.55 stereo / 0.64-0.67
+           per-channel, whole-track 0.47-0.52 / 0.53-0.60;
+           capacity 2/3 of darthvader. Stealthiest measured.
   robust   differential strong, chaff tuned, guard on — survives static
            and time-varying gain; detectable (AUC 1.000).
   capacity threshold strong, density 1/4, candidate band +/-3 dB,
@@ -483,7 +489,10 @@ def diff_candidates(vals, cand_db, min_peak_db):
 def diff_capacity(x, sr, cfg):
     vals, _, _ = window_peaks(x, sr, cfg["win_ms"])
     cand, _ = diff_candidates(vals, cfg["cand_db"], cfg["min_peak_db"])
-    return len(cand) // cfg["density_den"]
+    cap = len(cand) // cfg["density_den"]
+    if cfg.get("matrix_embedding"):
+        cap = (cap // 3) * 2  # (3,2) syndrome embedding
+    return cap
 
 
 def diff_chaff(key, pairs, cand, ratio, cfg):
@@ -509,6 +518,9 @@ def diff_chaff(key, pairs, cand, ratio, cfg):
 
 
 def diff_encode(x, sr, payload, key, cfg):
+    if cfg.get("sign_chaff") or cfg.get("codeword_balance") \
+            or cfg.get("matrix_embedding"):
+        return signfix_encode(x, sr, payload, key, cfg)
     y = x.copy()
     if y.ndim == 1:
         y = y[:, None]
@@ -628,6 +640,8 @@ def diff_encode(x, sr, payload, key, cfg):
 
 
 def diff_decode(x, sr, key, cfg):
+    if cfg.get("codeword_balance") or cfg.get("matrix_embedding"):
+        return signfix_decode(x, sr, key, cfg)
     vals, _, _ = window_peaks(x, sr, cfg["win_ms"])
     cand, _ = diff_candidates(vals, cfg["cand_db"], cfg["min_peak_db"])
     if not cand:
@@ -638,6 +652,239 @@ def diff_decode(x, sr, key, cfg):
     return unframe([1 if vals[2 * p] >= vals[2 * p + 1] else 0
                     for p in sel])
 
+
+
+# --------------------------------------------------------------------------
+# Sign-preservation fixes (2026-12-15, sign-fixes-2026-12-15.md).
+# Darthvader preserves |ratio| magnitudes but not pair-sign statistics:
+# clean music has positive pair-sign bias, framed payload signs drag
+# sign_mean down, per-channel embedding decorrelates L/R sign
+# agreement.  Three fixes, Tess's order 3, 2, 1:
+#   sign_chaff (3): compensating flips of non-payload candidate pairs,
+#     greedy per 30 s block, restoring per-channel sign_mean, L/R
+#     agreement, candidate sign_mean and transition counts.
+#     Magnitude preserved, candidate set invariant, decoder untouched.
+#   codeword_balance (2): XOR framed bits with a keyed mask of density
+#     q chosen from a 17-point grid (q=0 plain, q=1 inversion) so the
+#     embedded ones fraction matches the carrier's natural positive
+#     fraction.  Decoder tries all q, CRC is the oracle: no capacity
+#     or self-correction loss.
+#   matrix_embedding (1): (3,2) Hamming syndrome embedding -- the
+#     decoder-reproducible form of sign-matched selection; at most
+#     one flip per 3 slots, capacity 2/3 of selected slots.
+# Preset `sith` combines the measured best set (see report).
+# --------------------------------------------------------------------------
+
+SIGNFIX_Q_GRID = [i / 16 for i in range(17)]
+
+
+def _signfix_mask(key, q, count):
+    stream = hmac_stream(key, b"signfix-mask", count * 2)
+    u = np.array([struct.unpack(">H", stream[i * 2:i * 2 + 2])[0]
+                  for i in range(count)]) / 65535.0
+    return (u < q).astype(int)
+
+
+def _signfix_matrix_plan(bits, slots, lane_sign):
+    col = {(1, 0): 0, (0, 1): 1, (1, 1): 2}
+    target = {}
+    for b in range(len(bits) // 2):
+        blk = slots[3 * b:3 * b + 3]
+        s = [1 if lane_sign[p] > 0 else 0 for p in blk]
+        d = (s[0] ^ s[2] ^ bits[2 * b], s[1] ^ s[2] ^ bits[2 * b + 1])
+        for j, p in enumerate(blk):
+            target[p] = s[j]
+        if d != (0, 0):
+            target[blk[col[d]]] ^= 1
+    return target
+
+
+def signfix_encode(x, sr, payload, key, cfg):
+    y = x.copy()
+    if y.ndim == 1:
+        y = y[:, None]
+    vals, n, total = window_peaks(y, sr, cfg["win_ms"])
+    pairs = total // 2
+    cand, ratio = diff_candidates(vals, cfg["cand_db"],
+                                  cfg["min_peak_db"])
+    cand_set = set(cand)
+    sel = [cand[i] for i in select_indices(key, len(cand),
+                                           cfg["density_den"],
+                                           b"diff-select")]
+    bits = frame_bits(payload)
+    matrix = bool(cfg.get("matrix_embedding"))
+    cap = (len(sel) // 3) * 2 if matrix else len(sel)
+    if len(bits) > cap:
+        raise ValueError(f"payload needs {len(bits)} bits, "
+                         f"capacity {cap}")
+    lane_sign = np.where(ratio >= 0, 1, -1)
+    # per-channel ratios (mono duplicated: agreement term is inert)
+    ch_ratio = []
+    for c in range(2):
+        cc = min(c, y.shape[1] - 1)
+        v, _, _ = window_peaks(y[:, cc:cc + 1], sr, cfg["win_ms"])
+        ch_ratio.append(pair_ratios(v)[:pairs])
+    ch_ratio = np.array(ch_ratio)
+    orig_signs = np.where(ch_ratio >= 0, 1, -1)
+    cand_mask = np.zeros(pairs, bool)
+    cand_mask[cand] = True
+
+    def predicted(target):
+        cr = ch_ratio.copy()
+        for p, bit in target.items():
+            if lane_sign[p] != (1 if bit else -1):
+                cr[:, p] += -2.0 * ratio[p]
+        return np.where(cr >= 0, 1, -1), cr
+
+    def objective(signs):
+        d = signs.sum(axis=1) - orig_signs.sum(axis=1)
+        agree = (np.sum(signs[0] == signs[1])
+                 - np.sum(orig_signs[0] == orig_signs[1]))
+        trans = (np.sum(signs[:, 1:] != signs[:, :-1], axis=1)
+                 - np.sum(orig_signs[:, 1:] != orig_signs[:, :-1],
+                          axis=1))
+        cd = np.array([signs[c][cand_mask].sum()
+                       - orig_signs[c][cand_mask].sum()
+                       for c in (0, 1)])
+        return float(np.sum(d ** 2) + agree ** 2
+                     + 0.5 * np.sum(trans ** 2) + 0.5 * np.sum(cd ** 2))
+
+    def plan(q):
+        mb = _signfix_mask(key, q, len(sel))
+        masked = [b ^ int(mb[k]) for k, b in enumerate(bits)]
+        if matrix:
+            return _signfix_matrix_plan(masked, sel, lane_sign)
+        return {sel[k]: masked[k] for k in range(len(bits))}
+
+    if cfg.get("codeword_balance"):
+        target = min((plan(q) for q in SIGNFIX_Q_GRID),
+                     key=lambda t: objective(predicted(t)[0]))
+    else:
+        target = plan(0.0)
+    if cfg.get("sign_chaff"):
+        reserved = set(sel[:3 * (len(bits) // 2)]) if matrix \
+            else set(sel[:len(bits)])
+        signs, cr = predicted(target)
+        seg_pairs = max(1, int(round(30000 / cfg["win_ms"] / 2)))
+        for start in range(0, pairs, seg_pairs):
+            end = min(pairs, start + seg_pairs)
+            idx = np.arange(start, end)
+
+            def block_obj(sg, start=start, end=end, idx=idx):
+                d = sg[:, idx].sum(axis=1) - orig_signs[:, idx].sum(axis=1)
+                agree = (np.sum(sg[0, idx] == sg[1, idx])
+                         - np.sum(orig_signs[0, idx]
+                                  == orig_signs[1, idx]))
+                trans = (np.sum(sg[:, start + 1:end]
+                                != sg[:, start:end - 1], axis=1)
+                         - np.sum(orig_signs[:, start + 1:end]
+                                  != orig_signs[:, start:end - 1],
+                                  axis=1))
+                cd = np.array([
+                    sg[c, idx][cand_mask[idx]].sum()
+                    - orig_signs[c, idx][cand_mask[idx]].sum()
+                    for c in (0, 1)])
+                return float(np.sum(d ** 2) + agree ** 2
+                             + 0.5 * np.sum(trans ** 2)
+                             + 0.5 * np.sum(cd ** 2))
+
+            cur = block_obj(signs)
+            used = set()
+            for _ in range(4 * seg_pairs):
+                best = None
+                for p in cand:
+                    if not (start <= p < end) or p in reserved \
+                            or p in used:
+                        continue
+                    new_signs = signs.copy()
+                    nr = cr[:, p] - 2.0 * ratio[p]
+                    new_signs[:, p] = np.where(nr >= 0, 1, -1)
+                    if np.array_equal(new_signs[:, p], signs[:, p]):
+                        continue
+                    gain = cur - block_obj(new_signs) \
+                        - (0.6 + 0.3 * abs(ratio[p]))
+                    if best is None or gain > best[0]:
+                        best = (gain, p, new_signs)
+                if best is None or best[0] <= 0.25:
+                    break
+                _, p, signs = best
+                cur = block_obj(signs)
+                used.add(p)
+                cr[:, p] -= 2.0 * ratio[p]
+                target[p] = 0 if lane_sign[p] > 0 else 1
+    # apply target signs: preserve-magnitude touch-flips + smoothing
+    gains = np.ones(len(y))
+    for p, bit in target.items():
+        want = 1 if bit else -1
+        if lane_sign[p] == want:
+            continue
+        a, b = 2 * p, 2 * p + 1
+        if vals[a] <= 0 or vals[b] <= 0:
+            continue
+        gm = np.sqrt(vals[a] * vals[b])
+        mag = max(abs(ratio[p]), 0.005)
+        rr = 10 ** ((mag / 2) / 20)
+        ta, tb = (gm * rr, gm / rr) if want > 0 else (gm / rr, gm * rr)
+        gains[a * n:(a + 1) * n] = ta / vals[a]
+        gains[b * n:(b + 1) * n] = tb / vals[b]
+    k = max(1, int(sr * 0.001))
+    kernel = np.ones(k) / k
+    gains = np.convolve(np.pad(gains, k // 2, mode="edge"),
+                        kernel, mode="valid")[:len(y)]
+    out = y * gains[:, None]
+    for _ in range(8):
+        v2, _, _ = window_peaks(out, sr, cfg["win_ms"])
+        cand2, _ = diff_candidates(v2, cfg["cand_db"],
+                                   cfg["min_peak_db"])
+        bad = [p for p, bit in target.items()
+               if (1 if v2[2 * p] >= v2[2 * p + 1] else 0) != bit]
+        drift = sorted(set(cand2) ^ cand_set)
+        if not bad and not drift:
+            return out
+        for p in set(bad) | set(drift):
+            a, b = 2 * p, 2 * p + 1
+            if v2[a] <= 0 or v2[b] <= 0:
+                continue
+            gm = np.sqrt(v2[a] * v2[b])
+            if p in target:
+                want = 1 if target[p] else -1
+                mag = max(abs(ratio[p]), 0.02)
+            else:
+                want = 1 if ratio[p] >= 0 else -1
+                mag = max(abs(ratio[p]),
+                          cfg["cand_db"] + 0.5 if p not in cand_set
+                          else 0.1)
+            rr = 10 ** ((mag / 2) / 20)
+            ta, tb = (gm * rr, gm / rr) if want > 0 else (gm / rr, gm * rr)
+            out[a * n:(a + 1) * n] *= (ta / v2[a])
+            out[b * n:(b + 1) * n] *= (tb / v2[b])
+    raise RuntimeError("verify-and-repair did not converge")
+
+
+def signfix_decode(x, sr, key, cfg):
+    vals, _, _ = window_peaks(x, sr, cfg["win_ms"])
+    cand, ratio = diff_candidates(vals, cfg["cand_db"],
+                                  cfg["min_peak_db"])
+    if not cand:
+        return None
+    sel = [cand[i] for i in select_indices(key, len(cand),
+                                           cfg["density_den"],
+                                           b"diff-select")]
+    signs = [1 if ratio[p] >= 0 else 0 for p in sel]
+    if cfg.get("matrix_embedding"):
+        bits = []
+        for b in range(len(sel) // 3):
+            s = signs[3 * b:3 * b + 3]
+            bits += [s[0] ^ s[2], s[1] ^ s[2]]
+    else:
+        bits = signs
+    qs = SIGNFIX_Q_GRID if cfg.get("codeword_balance") else [0.0]
+    for q in qs:
+        mb = _signfix_mask(key, q, len(sel))
+        payload = unframe([b ^ int(mb[k]) for k, b in enumerate(bits)])
+        if payload is not None:
+            return payload
+    return None
 
 # --------------------------------------------------------------------------
 # Width scheme (Rancor): stereo mid/side width-ratio differential.
@@ -941,13 +1188,18 @@ BASE = dict(
     mag_floor=0.3, mag_cap=1.8, min_peak_db=-40.0,
     touch="all", payload_only=False, mag_mode="sample",
     bands=1, floor_hz=250.0, order=12, geometry="fixed", edges=None,
+    sign_chaff=False, codeword_balance=False, matrix_embedding=False,
 )
 
 STEALTH = dict(mode="stealth", ratio_db=1.0, cand_db=2.0, guard_db=3.0,
                chaff="none", guard="off", mag_floor=0.0, touch="flips",
                payload_only=True, mag_mode="preserve")
 
+SITH = dict(STEALTH, sign_chaff=True, codeword_balance=True,
+            matrix_embedding=True)
+
 PRESETS = {
+    "sith": dict(SITH),
     "stormtrooper": dict(), "ctf": dict(),  # BASE is the ctf configuration
     "darthvader": dict(STEALTH), "empire": dict(STEALTH),
     "grandmoff": dict(mode="strong", ratio_db=1.0, cand_db=2.0, guard_db=3.0,
@@ -1030,6 +1282,11 @@ def validate(cfg, explicit):
             and cfg.get("geometry") != "key":
         errs.append("never touch below 200 Hz above 4 bands "
                     "(--floor-hz >= 200 when --bands > 4)")
+    if cfg["scheme"] != "differential":
+        for k in ("sign_chaff", "codeword_balance", "matrix_embedding"):
+            if explicit.get(k):
+                errs.append(f"--{k.replace('_', '-')} is "
+                            "differential-only")
     if cfg["scheme"] != "width":
         for k in ("bands", "floor_hz", "order", "geometry"):
             if k in explicit:
@@ -1039,7 +1296,8 @@ def validate(cfg, explicit):
         for k in ("statistic", "channels", "margin_db", "thresh_db",
                   "gain_search_db", "candidate_band_db", "max_nudge_db",
                   "mag_floor", "mag_cap", "min_peak_db", "mag_mode",
-                  "touch", "payload_only"):
+                  "touch", "payload_only", "sign_chaff",
+                  "codeword_balance", "matrix_embedding"):
             if k in explicit:
                 errs.append(f"--{k.replace('_', '-')} is not a width option")
     elif cfg["scheme"] == "differential":
@@ -1092,7 +1350,7 @@ def parse_band(s):
 def add_options(p):
     s = argparse.SUPPRESS  # only options actually passed appear in vars()
     p.add_argument("--preset", choices=["stormtrooper", "moff", "grandmoff", "darthvader",
-                                        "jabba", "bobafett", "lukeskywalker",
+                                        "jabba", "bobafett", "lukeskywalker", "sith",
                                         "ctf", "empire", "robust", "capacity"], default=s,
                    help="ctf: diff weak ratio1.5 (MP3 320k, detectable); "
                         "empire: diff stealth guard-none (AUC~0.54, "
@@ -1165,6 +1423,22 @@ def add_options(p):
                    default=s,
                    help="strong magnitude: sample distribution or "
                         "preserve natural |ratio| (stealth)")
+    p.add_argument("--sign-chaff", action="store_true", default=s,
+                   help="compensating chaff flips restoring pair-sign "
+                        "statistics (fix 3; decoder unchanged)")
+    p.add_argument("--no-sign-chaff", action="store_false",
+                   dest="sign_chaff", default=s)
+    p.add_argument("--codeword-balance", action="store_true", default=s,
+                   help="keyed mask density chosen to match carrier "
+                        "sign bias (fix 2; decoder tries all, CRC "
+                        "oracle, no capacity loss)")
+    p.add_argument("--no-codeword-balance", action="store_false",
+                   dest="codeword_balance", default=s)
+    p.add_argument("--matrix-embedding", action="store_true", default=s,
+                   help="(3,2) syndrome embedding, at most 1 flip per "
+                        "3 slots, capacity 2/3 (fix 1, last resort)")
+    p.add_argument("--no-matrix-embedding", action="store_false",
+                   dest="matrix_embedding", default=s)
     p.add_argument("--bands", type=int, default=s,
                    help="width multiband count (default 1 = classic "
                         "rancor; 8/12/16 measured, order12)")
@@ -1197,6 +1471,7 @@ SELFTEST_CONFIGS = [
     ("moff", {"preset": "moff"}, ("gain", "mp3")),
     ("grandmoff", {"preset": "grandmoff"}, ("ride2", "ride6")),
     ("darthvader", {"preset": "darthvader"}, ("mp3",)),
+    ("sith", {"preset": "sith"}, ("mp3", "wrongkey")),
     ("jabba1", {"preset": "jabba"}, ("mp3", "mono")),
     ("bobafett1", {"preset": "bobafett"}, ("mp3", "mono")),
     ("lukeskywalker1", {"preset": "lukeskywalker"}, ("mono",)),
@@ -1217,6 +1492,7 @@ SELFTEST_QUICK = [c for c in SELFTEST_CONFIGS
 SELFTEST_EXPECT_FAIL = {
     ("stormtrooper", "mono"), ("stormtrooper", "wrongkey"),
     ("moff", "mp3"), ("darthvader", "mp3"),
+    ("sith", "mp3"), ("sith", "wrongkey"),
     ("jabba1", "mp3"), ("jabba1", "mono"), ("bobafett1", "mono"),
     ("lukeskywalker1", "mono"), ("jabba12", "mono"),
     ("lukeskywalker-geomkey", "wrongkey"),
@@ -1474,7 +1750,10 @@ def config_summary(cfg, preset):
                   f"mag_cap={cfg['mag_cap']:g}",
                   f"touch={cfg['touch']}",
                   f"payload_only={cfg['payload_only']}",
-                  f"mag_mode={cfg['mag_mode']}"]
+                  f"mag_mode={cfg['mag_mode']}",
+                  f"sign_chaff={cfg.get('sign_chaff', False)}",
+                  f"codeword_balance={cfg.get('codeword_balance', False)}",
+                  f"matrix_embedding={cfg.get('matrix_embedding', False)}"]
     else:
         parts += [f"statistic={cfg['statistic']}",
                   f"channels={cfg['channels']}",
