@@ -1,0 +1,1101 @@
+{
+ "tracks": {
+  "catch-master": {
+   "mono": {
+    "fft12": {
+     "channels": 1,
+     "capacity": 4291,
+     "null_db": -27.55421164236919,
+     "peak_dbfs": 0.8501654232298557,
+     "converged": false,
+     "decode_ok": true,
+     "bit_errors": 0,
+     "cand_drift": 1,
+     "max_gain_db": 14.388644671523636,
+     "repair_iters": 30,
+     "wrong_key_ok": false,
+     "dual_mono_ok": true,
+     "dual_mono_bit_errors": 0,
+     "dual_mono_drift": 0,
+     "wall_s": 158.3
+    },
+    "fft16": {
+     "channels": 1,
+     "capacity": 5553,
+     "null_db": -24.213997868356273,
+     "peak_dbfs": 4.775039460946593,
+     "converged": false,
+     "decode_ok": true,
+     "bit_errors": 0,
+     "cand_drift": 5,
+     "max_gain_db": 16.4943555330471,
+     "repair_iters": 30,
+     "wrong_key_ok": false,
+     "dual_mono_ok": true,
+     "dual_mono_bit_errors": 0,
+     "dual_mono_drift": 0,
+     "wall_s": 608.3
+    },
+    "darthvader": {
+     "channels": 1,
+     "capacity": 601,
+     "null_db": -33.54446593903787,
+     "peak_dbfs": -0.06665572086463485,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "dual_mono_ok": true,
+     "wall_s": 1.3
+    },
+    "grandmoff": {
+     "channels": 1,
+     "capacity": 601,
+     "null_db": -23.826011287873207,
+     "peak_dbfs": 0.7927145230678988,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "dual_mono_ok": true,
+     "wall_s": 1.5
+    },
+    "moff": {
+     "channels": 1,
+     "thresh_db": -0.2704316786662493,
+     "capacity": 648,
+     "median_thresh_decode_ok": true,
+     "null_db": -18.588954534599743,
+     "peak_dbfs": 0.32912317205748187,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "dual_mono_ok": true,
+     "wall_s": 4.0
+    },
+    "stormtrooper": {
+     "channels": 1,
+     "capacity": 632,
+     "null_db": -20.691931755460505,
+     "peak_dbfs": 0.6502927089131777,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "dual_mono_ok": true,
+     "wall_s": 0.8
+    }
+   },
+   "stereo": {
+    "fft12": {
+     "channels": 2,
+     "capacity": 4961,
+     "null_db": -26.58050190100208,
+     "peak_dbfs": 1.2466859431209478,
+     "converged": false,
+     "decode_ok": false,
+     "bit_errors": 30,
+     "cand_drift": 2,
+     "max_gain_db": 17.000615216541977,
+     "repair_iters": 30,
+     "wrong_key_ok": false,
+     "embed_then_fold_ok": false,
+     "embed_then_fold_bit_errors": 111,
+     "embed_then_fold_drift": 0,
+     "wall_s": 746.7
+    },
+    "darthvader": {
+     "channels": 2,
+     "capacity": 646,
+     "null_db": -33.7266584286502,
+     "peak_dbfs": -0.06224945253564775,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "embed_then_fold_ok": false,
+     "wall_s": 3.3
+    },
+    "grandmoff": {
+     "channels": 2,
+     "capacity": 646,
+     "null_db": -23.37289699471838,
+     "peak_dbfs": 0.8035078524948902,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "embed_then_fold_ok": false,
+     "wall_s": 3.2
+    },
+    "moff": {
+     "channels": 2,
+     "thresh_db": -0.10560806478406728,
+     "capacity": 684,
+     "median_thresh_decode_ok": true,
+     "null_db": -17.790186197629826,
+     "peak_dbfs": 1.0416236380946322,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "embed_then_fold_ok": false,
+     "wall_s": 8.0
+    },
+    "stormtrooper": {
+     "channels": 2,
+     "capacity": 664,
+     "null_db": -20.920125745328633,
+     "peak_dbfs": 0.6682172301764133,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "embed_then_fold_ok": false,
+     "wall_s": 2.1
+    },
+    "fft16": {
+     "channels": 2,
+     "capacity": 6457,
+     "null_db": -24.757002133835147,
+     "peak_dbfs": 4.298131128300271,
+     "converged": false,
+     "decode_ok": true,
+     "bit_errors": 0,
+     "cand_drift": 7,
+     "max_gain_db": 13.860779692785982,
+     "repair_iters": 30,
+     "wrong_key_ok": false,
+     "embed_then_fold_ok": false,
+     "embed_then_fold_bit_errors": 111,
+     "embed_then_fold_drift": 0,
+     "wall_s": 892.5
+    }
+   }
+  },
+  "hearts-master": {
+   "mono": {
+    "fft12": {
+     "channels": 1,
+     "capacity": 2845,
+     "null_db": -32.53431126981197,
+     "peak_dbfs": -0.29459731798815464,
+     "converged": true,
+     "decode_ok": true,
+     "bit_errors": 0,
+     "cand_drift": 0,
+     "max_gain_db": 3.6196319525397493,
+     "repair_iters": 11,
+     "wrong_key_ok": false,
+     "dual_mono_ok": true,
+     "dual_mono_bit_errors": 0,
+     "dual_mono_drift": 0,
+     "wall_s": 179.8
+    },
+    "fft16": {
+     "channels": 1,
+     "capacity": 3756,
+     "null_db": -32.06373945446595,
+     "peak_dbfs": -0.5891791096233543,
+     "converged": false,
+     "decode_ok": true,
+     "bit_errors": 0,
+     "cand_drift": 0,
+     "max_gain_db": 13.509272527304358,
+     "repair_iters": 30,
+     "wrong_key_ok": false,
+     "dual_mono_ok": true,
+     "dual_mono_bit_errors": 0,
+     "dual_mono_drift": 0,
+     "wall_s": 524.9
+    },
+    "darthvader": {
+     "channels": 1,
+     "capacity": 514,
+     "null_db": -36.22123373513425,
+     "peak_dbfs": -1.0041680187686413,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "dual_mono_ok": true,
+     "wall_s": 1.1
+    },
+    "grandmoff": {
+     "channels": 1,
+     "capacity": 514,
+     "null_db": -24.90719646394532,
+     "peak_dbfs": -0.1722945846581984,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "dual_mono_ok": true,
+     "wall_s": 1.0
+    },
+    "moff": {
+     "channels": 1,
+     "thresh_db": -1.4897156562117064,
+     "capacity": 576,
+     "median_thresh_decode_ok": true,
+     "null_db": -18.678111820048947,
+     "peak_dbfs": -1.0065488152855082,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "dual_mono_ok": true,
+     "wall_s": 3.5
+    },
+    "stormtrooper": {
+     "channels": 1,
+     "capacity": 535,
+     "null_db": -21.275162563194723,
+     "peak_dbfs": -0.27614401384004716,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "dual_mono_ok": true,
+     "wall_s": 0.9
+    }
+   },
+   "stereo": {
+    "fft12": {
+     "channels": 2,
+     "capacity": 3789,
+     "null_db": -30.057127094291577,
+     "peak_dbfs": 0.1197558572790382,
+     "converged": true,
+     "decode_ok": true,
+     "bit_errors": 0,
+     "cand_drift": 0,
+     "max_gain_db": 5.74678401584214,
+     "repair_iters": 20,
+     "wrong_key_ok": false,
+     "embed_then_fold_ok": false,
+     "embed_then_fold_bit_errors": 110,
+     "embed_then_fold_drift": 0,
+     "wall_s": 541.1
+    },
+    "darthvader": {
+     "channels": 2,
+     "capacity": 549,
+     "null_db": -40.64414581097007,
+     "peak_dbfs": -0.9739623003609414,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "embed_then_fold_ok": false,
+     "wall_s": 3.2
+    },
+    "grandmoff": {
+     "channels": 2,
+     "capacity": 549,
+     "null_db": -23.534782620727466,
+     "peak_dbfs": -0.09896230036093873,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "embed_then_fold_ok": false,
+     "wall_s": 4.5
+    },
+    "moff": {
+     "channels": 2,
+     "thresh_db": -1.0004493301428767,
+     "capacity": 601,
+     "median_thresh_decode_ok": true,
+     "null_db": -18.344641321841344,
+     "peak_dbfs": -0.47395514939739647,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "embed_then_fold_ok": false,
+     "wall_s": 7.1
+    },
+    "stormtrooper": {
+     "channels": 2,
+     "capacity": 568,
+     "null_db": -21.3235456339606,
+     "peak_dbfs": -0.2489623003609384,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "embed_then_fold_ok": false,
+     "wall_s": 2.5
+    },
+    "fft16": {
+     "channels": 2,
+     "capacity": 4956,
+     "null_db": -29.52924720650107,
+     "peak_dbfs": 0.41102745181372474,
+     "converged": false,
+     "decode_ok": true,
+     "bit_errors": 0,
+     "cand_drift": 2,
+     "max_gain_db": 10.441689135841735,
+     "repair_iters": 30,
+     "wrong_key_ok": false,
+     "embed_then_fold_ok": false,
+     "embed_then_fold_bit_errors": 106,
+     "embed_then_fold_drift": 0,
+     "wall_s": 853.1
+    }
+   }
+  },
+  "midnightride-master": {
+   "mono": {
+    "fft12": {
+     "channels": 1,
+     "capacity": 3495,
+     "null_db": -29.02175815478516,
+     "peak_dbfs": -0.20508988508097614,
+     "converged": false,
+     "decode_ok": true,
+     "bit_errors": 0,
+     "cand_drift": 0,
+     "max_gain_db": 5.683812841896951,
+     "repair_iters": 30,
+     "wrong_key_ok": false,
+     "dual_mono_ok": true,
+     "dual_mono_bit_errors": 0,
+     "dual_mono_drift": 0,
+     "wall_s": 321.0
+    },
+    "fft16": {
+     "channels": 1,
+     "capacity": 4392,
+     "null_db": -28.75112899404989,
+     "peak_dbfs": -0.08637104330983456,
+     "converged": false,
+     "decode_ok": true,
+     "bit_errors": 0,
+     "cand_drift": 3,
+     "max_gain_db": 12.12223555366431,
+     "repair_iters": 30,
+     "wrong_key_ok": false,
+     "dual_mono_ok": true,
+     "dual_mono_bit_errors": 0,
+     "dual_mono_drift": 0,
+     "wall_s": 420.5
+    },
+    "darthvader": {
+     "channels": 1,
+     "capacity": 535,
+     "null_db": -31.592638003547492,
+     "peak_dbfs": -0.9815829396703997,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "dual_mono_ok": true,
+     "wall_s": 1.1
+    },
+    "grandmoff": {
+     "channels": 1,
+     "capacity": 535,
+     "null_db": -23.74915304680206,
+     "peak_dbfs": -0.12267118232883234,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "dual_mono_ok": true,
+     "wall_s": 0.9
+    },
+    "moff": {
+     "channels": 1,
+     "thresh_db": -1.163626512605068,
+     "capacity": 561,
+     "median_thresh_decode_ok": true,
+     "null_db": -19.688452746542758,
+     "peak_dbfs": -0.8754476404190435,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "dual_mono_ok": true,
+     "wall_s": 3.6
+    },
+    "stormtrooper": {
+     "channels": 1,
+     "capacity": 552,
+     "null_db": -20.605669689489932,
+     "peak_dbfs": -0.25751872550830496,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "dual_mono_ok": true,
+     "wall_s": 0.8
+    }
+   },
+   "stereo": {
+    "fft12": {
+     "channels": 2,
+     "capacity": 4093,
+     "null_db": -27.709811916676248,
+     "peak_dbfs": -0.02927242223334571,
+     "converged": true,
+     "decode_ok": true,
+     "bit_errors": 0,
+     "cand_drift": 14,
+     "max_gain_db": 4.392800960860402,
+     "repair_iters": 29,
+     "wrong_key_ok": false,
+     "embed_then_fold_ok": false,
+     "embed_then_fold_bit_errors": 98,
+     "embed_then_fold_drift": 0,
+     "wall_s": 651.5
+    },
+    "darthvader": {
+     "channels": 2,
+     "capacity": 571,
+     "null_db": -39.39035637049671,
+     "peak_dbfs": -0.936735826597923,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "embed_then_fold_ok": false,
+     "wall_s": 3.1
+    },
+    "grandmoff": {
+     "channels": 2,
+     "capacity": 571,
+     "null_db": -23.764756789733678,
+     "peak_dbfs": -0.09529126222007729,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "embed_then_fold_ok": false,
+     "wall_s": 3.8
+    },
+    "moff": {
+     "channels": 2,
+     "thresh_db": -1.015035710261361,
+     "capacity": 581,
+     "median_thresh_decode_ok": true,
+     "null_db": -18.846612416081655,
+     "peak_dbfs": -0.5086937111801806,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "embed_then_fold_ok": false,
+     "wall_s": 5.7
+    },
+    "stormtrooper": {
+     "channels": 2,
+     "capacity": 576,
+     "null_db": -21.094658868571887,
+     "peak_dbfs": -0.21202580557998313,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "embed_then_fold_ok": false,
+     "wall_s": 2.3
+    },
+    "fft16": {
+     "channels": 2,
+     "capacity": 5227,
+     "null_db": -27.365063522385093,
+     "peak_dbfs": 0.009971988797617515,
+     "converged": false,
+     "decode_ok": true,
+     "bit_errors": 0,
+     "cand_drift": 8,
+     "max_gain_db": 11.45549472729493,
+     "repair_iters": 30,
+     "wrong_key_ok": false,
+     "embed_then_fold_ok": false,
+     "embed_then_fold_bit_errors": 92,
+     "embed_then_fold_drift": 0,
+     "wall_s": 720.0
+    }
+   }
+  },
+  "psyop-master": {
+   "mono": {
+    "fft12": {
+     "channels": 1,
+     "capacity": 2447,
+     "null_db": -29.23315574230488,
+     "peak_dbfs": 0.4820331222468091,
+     "converged": false,
+     "decode_ok": true,
+     "bit_errors": 0,
+     "cand_drift": 18,
+     "max_gain_db": 11.736618557816485,
+     "repair_iters": 30,
+     "wrong_key_ok": false,
+     "dual_mono_ok": true,
+     "dual_mono_bit_errors": 0,
+     "dual_mono_drift": 0,
+     "wall_s": 379.3
+    },
+    "fft16": {
+     "channels": 1,
+     "capacity": 3150,
+     "null_db": -27.07699132228917,
+     "peak_dbfs": 3.2363320938925026,
+     "converged": false,
+     "decode_ok": false,
+     "bit_errors": 1,
+     "cand_drift": 6,
+     "max_gain_db": 18.583912606257183,
+     "repair_iters": 30,
+     "wrong_key_ok": false,
+     "dual_mono_ok": false,
+     "dual_mono_bit_errors": 1,
+     "dual_mono_drift": 0,
+     "wall_s": 401.7
+    },
+    "darthvader": {
+     "channels": 1,
+     "capacity": 471,
+     "null_db": -32.087813560378436,
+     "peak_dbfs": -1.005953554974617,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "dual_mono_ok": true,
+     "wall_s": 1.0
+    },
+    "grandmoff": {
+     "channels": 1,
+     "capacity": 471,
+     "null_db": -23.58721931954772,
+     "peak_dbfs": -0.12458032511282484,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "dual_mono_ok": true,
+     "wall_s": 0.8
+    },
+    "moff": {
+     "channels": 1,
+     "thresh_db": -1.1687802638940008,
+     "capacity": 528,
+     "median_thresh_decode_ok": true,
+     "null_db": -18.86831011348801,
+     "peak_dbfs": -0.6889204717388844,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "dual_mono_ok": true,
+     "wall_s": 2.7
+    },
+    "stormtrooper": {
+     "channels": 1,
+     "capacity": 496,
+     "null_db": -20.60719243041862,
+     "peak_dbfs": -0.26302670215446183,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "dual_mono_ok": true,
+     "wall_s": 0.8
+    }
+   },
+   "stereo": {
+    "fft12": {
+     "channels": 2,
+     "capacity": 2848,
+     "null_db": -28.876642464798046,
+     "peak_dbfs": 0.17663763867924395,
+     "converged": false,
+     "decode_ok": true,
+     "bit_errors": 0,
+     "cand_drift": 1,
+     "max_gain_db": 8.211207210288569,
+     "repair_iters": 30,
+     "wrong_key_ok": false,
+     "embed_then_fold_ok": false,
+     "embed_then_fold_bit_errors": 112,
+     "embed_then_fold_drift": 0,
+     "wall_s": 620.0
+    },
+    "darthvader": {
+     "channels": 2,
+     "capacity": 513,
+     "null_db": -33.57928408344401,
+     "peak_dbfs": -0.9796540443815965,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "embed_then_fold_ok": false,
+     "wall_s": 2.2
+    },
+    "grandmoff": {
+     "channels": 2,
+     "capacity": 513,
+     "null_db": -23.818945508167847,
+     "peak_dbfs": -0.10006812206789509,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "embed_then_fold_ok": false,
+     "wall_s": 3.0
+    },
+    "moff": {
+     "channels": 2,
+     "thresh_db": -1.0218908349776727,
+     "capacity": 537,
+     "median_thresh_decode_ok": true,
+     "null_db": -18.927830156971197,
+     "peak_dbfs": -0.45584015455886645,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "embed_then_fold_ok": false,
+     "wall_s": 8.7
+    },
+    "stormtrooper": {
+     "channels": 2,
+     "capacity": 530,
+     "null_db": -20.763679884336995,
+     "peak_dbfs": -0.24540822129983872,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "embed_then_fold_ok": false,
+     "wall_s": 2.3
+    },
+    "fft16": {
+     "channels": 2,
+     "capacity": 3641,
+     "null_db": -28.85721549636473,
+     "peak_dbfs": 0.18508698126263187,
+     "converged": false,
+     "decode_ok": true,
+     "bit_errors": 0,
+     "cand_drift": 1,
+     "max_gain_db": 5.539097449937776,
+     "repair_iters": 30,
+     "wrong_key_ok": false,
+     "embed_then_fold_ok": false,
+     "embed_then_fold_bit_errors": 100,
+     "embed_then_fold_drift": 0,
+     "wall_s": 686.5
+    }
+   }
+  },
+  "whatitsounds-master": {
+   "mono": {
+    "fft12": {
+     "channels": 1,
+     "capacity": 2593,
+     "null_db": -27.433340946489416,
+     "peak_dbfs": -0.29830793526681937,
+     "converged": false,
+     "decode_ok": true,
+     "bit_errors": 0,
+     "cand_drift": 0,
+     "max_gain_db": 11.636863157898278,
+     "repair_iters": 30,
+     "wrong_key_ok": false,
+     "dual_mono_ok": true,
+     "dual_mono_bit_errors": 0,
+     "dual_mono_drift": 0,
+     "wall_s": 289.0
+    },
+    "darthvader": {
+     "channels": 1,
+     "capacity": 449,
+     "null_db": -28.94791549792518,
+     "peak_dbfs": -1.0104190019856394,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "dual_mono_ok": true,
+     "wall_s": 1.1
+    },
+    "grandmoff": {
+     "channels": 1,
+     "capacity": 449,
+     "null_db": -22.268571943660994,
+     "peak_dbfs": -0.1754578739266422,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "dual_mono_ok": true,
+     "wall_s": 0.9
+    },
+    "fft16": {
+     "channels": 1,
+     "capacity": 3309,
+     "null_db": -24.673225655356017,
+     "peak_dbfs": 3.817022286628282,
+     "converged": false,
+     "decode_ok": true,
+     "bit_errors": 0,
+     "cand_drift": 1,
+     "max_gain_db": 20.420441445432328,
+     "repair_iters": 30,
+     "wrong_key_ok": false,
+     "dual_mono_ok": true,
+     "dual_mono_bit_errors": 0,
+     "dual_mono_drift": 0,
+     "wall_s": 382.7
+    },
+    "moff": {
+     "channels": 1,
+     "thresh_db": -1.8973428325723907,
+     "capacity": 496,
+     "median_thresh_decode_ok": true,
+     "null_db": -17.145699845734164,
+     "peak_dbfs": -0.9807772834357587,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "dual_mono_ok": true,
+     "wall_s": 2.7
+    },
+    "stormtrooper": {
+     "channels": 1,
+     "capacity": 482,
+     "null_db": -19.725951468744928,
+     "peak_dbfs": -0.2727941964336724,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "dual_mono_ok": true,
+     "wall_s": 0.7
+    }
+   },
+   "stereo": {
+    "fft12": {
+     "channels": 2,
+     "capacity": 3158,
+     "null_db": -26.574915855189833,
+     "peak_dbfs": -0.20995787587427978,
+     "converged": true,
+     "decode_ok": true,
+     "bit_errors": 0,
+     "cand_drift": 0,
+     "max_gain_db": 6.931481269169662,
+     "repair_iters": 30,
+     "wrong_key_ok": false,
+     "embed_then_fold_ok": false,
+     "embed_then_fold_bit_errors": 104,
+     "embed_then_fold_drift": 0,
+     "wall_s": 575.0
+    },
+    "darthvader": {
+     "channels": 2,
+     "capacity": 502,
+     "null_db": -32.96323457164294,
+     "peak_dbfs": -0.9942055151171557,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "embed_then_fold_ok": false,
+     "wall_s": 2.9
+    },
+    "grandmoff": {
+     "channels": 2,
+     "capacity": 502,
+     "null_db": -24.32634160806172,
+     "peak_dbfs": -0.11027011675970502,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "embed_then_fold_ok": false,
+     "wall_s": 2.4
+    },
+    "moff": {
+     "channels": 2,
+     "thresh_db": -1.0233817956621214,
+     "capacity": 505,
+     "median_thresh_decode_ok": true,
+     "null_db": -19.28515233374252,
+     "peak_dbfs": -0.3037362905981062,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "embed_then_fold_ok": false,
+     "wall_s": 5.7
+    },
+    "stormtrooper": {
+     "channels": 2,
+     "capacity": 510,
+     "null_db": -20.992661806839756,
+     "peak_dbfs": -0.25818650167341956,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "embed_then_fold_ok": false,
+     "wall_s": 1.4
+    },
+    "fft16": {
+     "channels": 2,
+     "capacity": 4077,
+     "null_db": -24.533651794502,
+     "peak_dbfs": 3.5122216778433097,
+     "converged": false,
+     "decode_ok": false,
+     "bit_errors": 35,
+     "cand_drift": 2,
+     "max_gain_db": 18.71085994385396,
+     "repair_iters": 30,
+     "wrong_key_ok": false,
+     "embed_then_fold_ok": false,
+     "embed_then_fold_bit_errors": 110,
+     "embed_then_fold_drift": 0,
+     "wall_s": 668.9
+    }
+   }
+  },
+  "velvetmind": {
+   "mono": {
+    "fft12": {
+     "channels": 1,
+     "capacity": 2767,
+     "null_db": -24.642479679246506,
+     "peak_dbfs": -1.7132310185041253,
+     "converged": false,
+     "decode_ok": true,
+     "bit_errors": 0,
+     "cand_drift": 10,
+     "max_gain_db": 12.058765311637535,
+     "repair_iters": 30,
+     "wrong_key_ok": false,
+     "dual_mono_ok": true,
+     "dual_mono_bit_errors": 0,
+     "dual_mono_drift": 0,
+     "wall_s": 243.4
+    },
+    "fft16": {
+     "channels": 1,
+     "capacity": 3592,
+     "null_db": -24.4192203648049,
+     "peak_dbfs": -1.6944616860032233,
+     "converged": false,
+     "decode_ok": true,
+     "bit_errors": 0,
+     "cand_drift": 8,
+     "max_gain_db": 8.844780861738128,
+     "repair_iters": 30,
+     "wrong_key_ok": false,
+     "dual_mono_ok": true,
+     "dual_mono_bit_errors": 0,
+     "dual_mono_drift": 0,
+     "wall_s": 311.2
+    },
+    "darthvader": {
+     "channels": 1,
+     "capacity": 338,
+     "null_db": -27.555470675735478,
+     "peak_dbfs": -1.9848773565091529,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "dual_mono_ok": true,
+     "wall_s": 1.1
+    },
+    "grandmoff": {
+     "channels": 1,
+     "capacity": 338,
+     "null_db": -22.057972808894743,
+     "peak_dbfs": -1.9857848054355718,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "dual_mono_ok": true,
+     "wall_s": 0.7
+    },
+    "moff": {
+     "channels": 1,
+     "thresh_db": -6.893905859239437,
+     "capacity": 318,
+     "median_thresh_decode_ok": true,
+     "null_db": -12.702819262545786,
+     "peak_dbfs": -1.9848773565091529,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "dual_mono_ok": true,
+     "wall_s": 2.1
+    },
+    "stormtrooper": {
+     "channels": 1,
+     "capacity": 370,
+     "null_db": -19.5866610787714,
+     "peak_dbfs": -1.6012061682924172,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "dual_mono_ok": true,
+     "wall_s": 0.5
+    }
+   },
+   "stereo": {
+    "fft12": {
+     "channels": 2,
+     "capacity": 2960,
+     "null_db": -24.58553175986313,
+     "peak_dbfs": -1.035166337147001,
+     "converged": false,
+     "decode_ok": true,
+     "bit_errors": 0,
+     "cand_drift": 6,
+     "max_gain_db": 8.417487512258884,
+     "repair_iters": 30,
+     "wrong_key_ok": false,
+     "embed_then_fold_ok": false,
+     "embed_then_fold_bit_errors": 81,
+     "embed_then_fold_drift": 0,
+     "wall_s": 449.3
+    },
+    "darthvader": {
+     "channels": 2,
+     "capacity": 356,
+     "null_db": -28.39095944047214,
+     "peak_dbfs": -1.0458143454255295,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "embed_then_fold_ok": false,
+     "wall_s": 2.2
+    },
+    "grandmoff": {
+     "channels": 2,
+     "capacity": 356,
+     "null_db": -22.233704495761167,
+     "peak_dbfs": -1.0458143454255295,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "embed_then_fold_ok": false,
+     "wall_s": 1.5
+    },
+    "moff": {
+     "channels": 2,
+     "thresh_db": -5.153124629053517,
+     "capacity": 343,
+     "median_thresh_decode_ok": true,
+     "null_db": -12.762724430836114,
+     "peak_dbfs": -1.0458143454255295,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "embed_then_fold_ok": false,
+     "wall_s": 5.5
+    },
+    "stormtrooper": {
+     "channels": 2,
+     "capacity": 382,
+     "null_db": -19.856051574637632,
+     "peak_dbfs": -0.8701806729116865,
+     "decode_ok": true,
+     "wrong_key_ok": false,
+     "embed_then_fold_ok": false,
+     "wall_s": 1.5
+    },
+    "fft16": {
+     "channels": 2,
+     "capacity": 3858,
+     "null_db": -24.524174004222452,
+     "peak_dbfs": -0.8444219725439566,
+     "converged": false,
+     "decode_ok": true,
+     "bit_errors": 0,
+     "cand_drift": 12,
+     "max_gain_db": 7.253748405348253,
+     "repair_iters": 30,
+     "wrong_key_ok": false,
+     "embed_then_fold_ok": false,
+     "embed_then_fold_bit_errors": 71,
+     "embed_then_fold_drift": 0,
+     "wall_s": 511.9
+    }
+   }
+  }
+ },
+ "auc": {
+  "mono-dynamics-stormtrooper": {
+   "auc_hist_pooled": 1.0,
+   "auc_hist_per_track": {
+    "catch-master": 1.0,
+    "hearts-master": 1.0,
+    "midnightride-master": 1.0,
+    "psyop-master": 1.0,
+    "whatitsounds-master": 1.0,
+    "velvetmind": 1.0
+   }
+  },
+  "mono-dynamics-darthvader": {
+   "auc_hist_pooled": 0.502962962962963,
+   "auc_hist_per_track": {
+    "catch-master": 0.5,
+    "hearts-master": 0.49382716049382713,
+    "midnightride-master": 0.5078125,
+    "psyop-master": 0.5306122448979592,
+    "whatitsounds-master": 0.5,
+    "velvetmind": 0.52
+   }
+  },
+  "mono-fft12": {
+   "tracks_decode_ok": [
+    "catch-master",
+    "hearts-master",
+    "midnightride-master",
+    "psyop-master",
+    "whatitsounds-master",
+    "velvetmind"
+   ],
+   "auc_pooled": 1.0,
+   "auc_pooled_per_track": {
+    "catch-master": 1.0,
+    "hearts-master": 1.0,
+    "midnightride-master": 1.0,
+    "psyop-master": 1.0,
+    "whatitsounds-master": 1.0,
+    "velvetmind": 1.0
+   },
+   "auc_full": 1.0,
+   "auc_full_per_track": {
+    "catch-master": 1.0,
+    "hearts-master": 1.0,
+    "midnightride-master": 1.0,
+    "psyop-master": 1.0,
+    "whatitsounds-master": 1.0,
+    "velvetmind": 1.0
+   }
+  },
+  "mono-fft16": {
+   "tracks_decode_ok": [
+    "catch-master",
+    "hearts-master",
+    "midnightride-master",
+    "whatitsounds-master",
+    "velvetmind"
+   ],
+   "auc_pooled": 1.0,
+   "auc_pooled_per_track": {
+    "catch-master": 1.0,
+    "hearts-master": 1.0,
+    "midnightride-master": 1.0,
+    "whatitsounds-master": 1.0,
+    "velvetmind": 1.0
+   },
+   "auc_full": 1.0,
+   "auc_full_per_track": {
+    "catch-master": 1.0,
+    "hearts-master": 1.0,
+    "midnightride-master": 1.0,
+    "whatitsounds-master": 1.0,
+    "velvetmind": 1.0
+   }
+  },
+  "stereo-dynamics-stormtrooper": {
+   "auc_hist_pooled": 1.0,
+   "auc_hist_per_track": {
+    "catch-master": 1.0,
+    "hearts-master": 1.0,
+    "midnightride-master": 1.0,
+    "psyop-master": 1.0,
+    "whatitsounds-master": 1.0,
+    "velvetmind": 1.0
+   }
+  },
+  "stereo-dynamics-darthvader": {
+   "auc_hist_pooled": 0.494320987654321,
+   "auc_hist_per_track": {
+    "catch-master": 0.47530864197530864,
+    "hearts-master": 0.5246913580246914,
+    "midnightride-master": 0.4921875,
+    "psyop-master": 0.46938775510204084,
+    "whatitsounds-master": 0.5,
+    "velvetmind": 0.52
+   }
+  },
+  "stereo-fft12": {
+   "tracks_decode_ok": [
+    "hearts-master",
+    "midnightride-master",
+    "psyop-master",
+    "whatitsounds-master",
+    "velvetmind"
+   ],
+   "auc_pooled": 1.0,
+   "auc_pooled_per_track": {
+    "hearts-master": 1.0,
+    "midnightride-master": 1.0,
+    "psyop-master": 1.0,
+    "whatitsounds-master": 1.0,
+    "velvetmind": 1.0
+   },
+   "auc_full": 1.0,
+   "auc_full_per_track": {
+    "hearts-master": 1.0,
+    "midnightride-master": 1.0,
+    "psyop-master": 1.0,
+    "whatitsounds-master": 1.0,
+    "velvetmind": 1.0
+   }
+  },
+  "stereo-fft16": {
+   "tracks_decode_ok": [
+    "catch-master",
+    "hearts-master",
+    "midnightride-master",
+    "psyop-master",
+    "velvetmind"
+   ],
+   "auc_pooled": 1.0,
+   "auc_pooled_per_track": {
+    "catch-master": 1.0,
+    "hearts-master": 1.0,
+    "midnightride-master": 1.0,
+    "psyop-master": 1.0,
+    "velvetmind": 1.0
+   },
+   "auc_full": 1.0,
+   "auc_full_per_track": {
+    "catch-master": 1.0,
+    "hearts-master": 1.0,
+    "midnightride-master": 1.0,
+    "psyop-master": 1.0,
+    "velvetmind": 1.0
+   }
+  }
+ }
+}

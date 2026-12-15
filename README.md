@@ -166,14 +166,18 @@ full list. Highlights:
   `confirmation-2026-12-15.md`, post-mortems included): stormtrooper
   MP3 6/6, bobafett single+12-band MP3 6/6+6/6, stealth width12 AUC
   0.521, darthvader AUC 0.494, key-geometry 12/12, wrong-key 0/18.
-  Non-reproductions: mono kills dynamics and FFT too (0/6, candidate
-  drift — mono is a universal adversary); FFT12/16 clean 5/6 on loud
+  Non-reproductions: embed-then-mono-fold kills dynamics and FFT too
+  (0/6, candidate drift); FFT12/16 clean 5/6 on loud
   masters; jabba12 repair fails 1/6 (bobafett/lukeskywalker12 6/6).
 - Survives: FLAC, 16-bit TPDF dither, integer clipping (carrier-
   dependent), sample-rate conversion, static gain (threshold via
   search; differential natively), gain rides (differential guarded,
   ±2 dB/60 s class; ±6 dB/30 s carrier-dependent), MP3 320k (differential weak ratio 1.0/1.5 only).
-- Destroyed by: mono fold-down (all channels, 2026-12-15),
+- Destroyed by: mono fold-down after embedding (all channels,
+  2026-12-15). Pre-collapsed mono is a first-class carrier instead:
+  fold first, then embed — dynamics 6/6 every preset, FFT12 6/6,
+  FFT16 5/6, ~85–96% of stereo capacity, darthvader mono AUC 0.503
+  (`mono-native-2026-12-15.md`). Width remains stereo-only.
   MP3 ≤192k reliably, AAC/Opus, embed-then-master,
   threshold gain rides, strong/stealth under lossy codecs.
 - Steganalysis (leave-one-track-out classifier): threshold weak AUC
@@ -346,8 +350,9 @@ care as successes (`rancor-band-count-2026-12-14.md`, code
 Combined with the dynamics channel: potentially many independent
 channels in one file (dynamics + width bands), independent keys, each
 surviving a different adversary (codec, gain rides, classifier;
-mono fold-down kills every channel as measured 2026-12-15 — see
-confirmation post-mortem PM-1).
+mono fold-down after embedding kills every channel as measured
+2026-12-15 — see confirmation post-mortem PM-1; pre-collapsed mono
+carriers work for dynamics/FFT, see mono-native report).
 No single scheme wins everywhere; the system is the portfolio, chosen
 by measured failure boundaries.
 
@@ -361,8 +366,9 @@ are in the report files in this repo.
 
 Per-band amplitude dynamics (`fftband_probe.py`, report
 `fft-band-probe-2026-12-14.md`): differential sign bit per frequency
-band, equal L/R band gains (width preserved; mono survival was
-claimed by design and disproven 2026-12-15, FFT12 mono 0/6).
+band, equal per-channel band gains (width preserved; embed-then-fold
+mono survival disproven 2026-12-15, FFT12 fold-after 0/6 — but
+fold-first mono-native FFT12 decodes 6/6, FFT16 5/6).
 Order-4 ceiling 6 bands; steep order-12 crossovers restore the
 frontier — 12 converged (Sabrina 2,709 bits, null −29.4; 6/6 corpus
 tracks decode), 16 clean decode Golden/Sabrina (5/6 corpus), 20

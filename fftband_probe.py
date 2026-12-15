@@ -7,8 +7,9 @@ per 100 ms window statistic A = 10log10(E_L + E_R). Differential bit =
 which adjacent window is louder in that band. Candidates |dA|<=2 dB
 forced to +/-1.0 dB (jabba-equivalent), uniform chaff on all candidates,
 keyed selection density 1/2, framing magic+len+payload+CRC32 (rancor
-helpers). Embedding: per-band gain envelope applied equally to L and R
-band components (stereo width preserved), analytic component-domain
+helpers). Embedding: per-band gain envelope applied equally to every channel's
+band components (stereo width preserved; mono files embed natively in
+the single channel), analytic component-domain
 initial solve, then verify-and-repair measuring the re-split summed
 signal (coupling/leakage included, damping 0.85, tol 0.1 dB,
 candidate-set stability required).
@@ -87,14 +88,17 @@ class Track:
         return np.einsum('ij,ij->i', y, y, dtype=np.float64) / self.n
 
 def measure(tr, x, nbands, floor, untouched):
-    """Per-component A (dB), dA, band RMS dB from stereo signal x."""
-    comps_l = list(split_iter(x[:,0], tr.sr, nbands, floor, untouched))
-    comps_r = list(split_iter(x[:,1], tr.sr, nbands, floor, untouched))
+    """Per-component A (dB), dA, band RMS dB from mono/stereo signal x."""
+    if x.ndim == 1:
+        x = x[:, None]
+    comps = [list(split_iter(x[:, ch], tr.sr, nbands, floor, untouched))
+             for ch in range(x.shape[1])]
     out = []
-    for cl, cr in zip(comps_l, comps_r):
-        e = tr.win_energy(cl) + tr.win_energy(cr)
+    for band_comps in zip(*comps):
+        e = sum(tr.win_energy(c) for c in band_comps)
         A = 10.0*np.log10(e + 1e-18)
-        out.append((A, R.pair_dw(A), 10.0*np.log10(e/2 + 1e-18)))
+        out.append((A, R.pair_dw(A),
+                    10.0*np.log10(e / x.shape[1] + 1e-18)))
     return out
 
 def valid(rms_db):
@@ -118,7 +122,7 @@ def envelope(gains_db, tr, xfade_ms=10.0):
 
 def render(tr, comps, gains):
     out = np.zeros_like(tr.x)
-    for ch in range(2):
+    for ch in range(tr.x.shape[1]):
         acc = np.zeros(len(tr.x))
         for b, comp in enumerate(comps[ch]):
             env = np.ones(len(tr.x))
@@ -144,7 +148,7 @@ def decode_signal(tr, x, nbands, floor, untouched, orig_cand=None):
 
 def encode(tr, nbands, floor, untouched):
     comps = [[c.astype(np.float32) for c in split_iter(tr.x[:,ch], tr.sr, nbands, floor, untouched)]
-             for ch in range(2)]
+             for ch in range(tr.x.shape[1])]
     meas = measure(tr, tr.x, nbands, floor, untouched)
     bands = []
     for b in range(ncomp(nbands, untouched)):
@@ -203,6 +207,7 @@ def encode(tr, nbands, floor, untouched):
                                        [b["cand"] for b in bands])
     null_rel = 20*np.log10(np.sqrt(np.mean((out-tr.x)**2)) / (np.sqrt(np.mean(tr.x**2))+1e-18))
     info = dict(nbands=nbands, floor_hz=floor, untouched_low=untouched, order=ORDER,
+                channels=int(tr.x.shape[1]),
                 capacity=int(capacity), candidates=[len(b["cand"]) for b in bands],
                 pairs=int(tr.pairs), null_db=float(null_rel),
                 peak_dbfs=float(20*np.log10(np.max(np.abs(out))+1e-18)),
@@ -217,16 +222,19 @@ def encode(tr, nbands, floor, untouched):
 def mp3_roundtrip(tr, x, nbands, floor, untouched):
     with tempfile.TemporaryDirectory() as td:
         src, mp3, dec = [os.path.join(td, f) for f in ("in.wav","in.mp3","out.wav")]
-        wavfile.write(src, tr.sr, x.astype(np.float32))
+        wavfile.write(src, tr.sr,
+                      (x[:, 0] if x.shape[1] == 1 else x).astype(np.float32))
         ff = os.environ.get("FFMPEG") or os.path.expanduser("~/dynstego/bin/ffmpeg")
         if not os.path.exists(ff): ff = "ffmpeg"
         subprocess.run([ff,"-y","-v","error","-i",src,"-codec:a","libmp3lame","-b:a","320k",mp3], check=True)
         subprocess.run([ff,"-y","-v","error","-i",mp3,"-codec:a","pcm_f32le",dec], check=True)
         sr2, y = R.load(dec)
-        a = y[:tr.sr*10,0] + y[:tr.sr*10,1]
-        b = (tr.x[:tr.sr*10,0] + tr.x[:tr.sr*10,1])[::-1]
+        a = y[:tr.sr*10].sum(axis=1)
+        b = tr.x[:tr.sr*10].sum(axis=1)[::-1]
         lag = int(np.argmax(fftconvolve(a, b, mode="full")) - (len(b)-1))
         seg = y[max(0,lag):max(0,lag)+len(tr.x)]
+        if seg.shape[1] != tr.x.shape[1]:
+            seg = seg[:, :1] if tr.x.shape[1] == 1 else np.repeat(seg, 2, axis=1)
         if len(seg) < len(tr.x):
             seg = np.pad(seg, ((0, len(tr.x)-len(seg)), (0,0)))
         payload, errors, drift = decode_signal(tr, seg, nbands, floor, untouched)
@@ -252,7 +260,8 @@ def main():
         info.update(mp3_roundtrip(tr, out, a.bands, floor, untouched))
     if a.render:
         os.makedirs(os.path.dirname(a.render), exist_ok=True)
-        wavfile.write(a.render, tr.sr, out.astype(np.float32))
+        wavfile.write(a.render, tr.sr,
+                      (out[:, 0] if out.shape[1] == 1 else out).astype(np.float32))
         # verify decode from written file
         sr2, y = R.load(a.render)
         dec, err, drift = decode_signal(tr, y, a.bands, floor, untouched)
