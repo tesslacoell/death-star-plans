@@ -170,6 +170,66 @@ def select_indices(key, total, density_den, domain):
     return sorted(order[: total // density_den])
 
 
+# --------------------------------------------------------------------------
+# Anti-aggregation jitter options (2026-12-17, adversary synthesis).
+# Album/full-track aggregators exploit direction-consistent per-track
+# score shift from exact sign-statistic restoration (chaff overshoot).
+# Two independent on/off options, both default OFF (presets unchanged):
+#   chaff_jitter: sign-chaff objective targets are offset per 30 s
+#     block by keyed/carrier-seeded amounts within clean sampling
+#     noise (std 0.4*sqrt(block pairs) in sign-sum units), so the
+#     correction has no consistent direction across blocks/tracks.
+#     Embed-only; decoder untouched. Requires sign_chaff.
+#   param_jitter: per-track density fraction drawn from
+#     {0.40..0.50 step 0.02} and codeword-balance q offset by
+#     {-2..+2} grid steps from the objective optimum, seeded by
+#     key+carrier fingerprint (varies per track even under a fixed
+#     key). Decoder tries the density grid x q grid, CRC oracle,
+#     like codeword_balance. Capacity cost: mean density 0.45 vs
+#     0.50 (-10%, worst -20%); q offset trades sign-bias match.
+# --------------------------------------------------------------------------
+
+JITTER_DENSITY_GRID = [0.40, 0.42, 0.44, 0.46, 0.48, 0.50]
+JITTER_Q_STEPS = [-2, -1, 0, 1, 2]
+
+
+def _carrier_fingerprint(vals):
+    """Coarse pre-embed carrier fingerprint (0.5 dB peak bins)."""
+    import hashlib
+    q = np.round(20 * np.log10(np.maximum(vals, 1e-9)) * 2).astype(int)
+    return hashlib.sha256(q.tobytes()).digest()
+
+
+def _jitter_seed(key, vals):
+    return hmac_stream(key, b"jitter-v1" + _carrier_fingerprint(vals), 64)
+
+
+def _jitter_gauss(stream, offset):
+    """Approx standard normal from 4 uniform bytes (Irwin-Hall)."""
+    u = [stream[offset + i] / 255.0 for i in range(4)]
+    return (sum(u) - 2.0) * 1.732  # var 4/12 -> scale to unit
+
+
+def jitter_density_frac(key, vals):
+    stream = _jitter_seed(key, vals)
+    return JITTER_DENSITY_GRID[stream[0] % len(JITTER_DENSITY_GRID)]
+
+
+def jitter_q_steps(key, vals):
+    stream = _jitter_seed(key, vals)
+    return JITTER_Q_STEPS[stream[1] % len(JITTER_Q_STEPS)]
+
+
+def select_indices_frac(key, total, frac, domain):
+    if total <= 0:
+        return []
+    stream = hmac_stream(key, domain, total * 4)
+    rnd = [struct.unpack(">I", stream[i * 4:i * 4 + 4])[0]
+           for i in range(total)]
+    order = sorted(range(total), key=lambda i: rnd[i])
+    return sorted(order[: int(total * frac)])
+
+
 def frame(payload: bytes) -> bytes:
     return (MAGIC + struct.pack(">H", len(payload)) + payload
             + struct.pack(">I", zlib.crc32(payload)))
@@ -486,10 +546,15 @@ def diff_candidates(vals, cand_db, min_peak_db):
     return cand, ratio
 
 
-def diff_capacity(x, sr, cfg):
+def diff_capacity(x, sr, cfg, key=None):
     vals, _, _ = window_peaks(x, sr, cfg["win_ms"])
     cand, _ = diff_candidates(vals, cfg["cand_db"], cfg["min_peak_db"])
-    cap = len(cand) // cfg["density_den"]
+    if cfg.get("param_jitter"):
+        frac = (jitter_density_frac(key, vals) if key is not None
+                else min(JITTER_DENSITY_GRID))
+        cap = int(len(cand) * frac)
+    else:
+        cap = len(cand) // cfg["density_den"]
     if cfg.get("matrix_embedding"):
         cap = (cap // 3) * 2  # (3,2) syndrome embedding
     return cap
@@ -519,7 +584,8 @@ def diff_chaff(key, pairs, cand, ratio, cfg):
 
 def diff_encode(x, sr, payload, key, cfg):
     if cfg.get("sign_chaff") or cfg.get("codeword_balance") \
-            or cfg.get("matrix_embedding"):
+            or cfg.get("matrix_embedding") \
+            or cfg.get("chaff_jitter") or cfg.get("param_jitter"):
         return signfix_encode(x, sr, payload, key, cfg)
     y = x.copy()
     if y.ndim == 1:
@@ -640,7 +706,8 @@ def diff_encode(x, sr, payload, key, cfg):
 
 
 def diff_decode(x, sr, key, cfg):
-    if cfg.get("codeword_balance") or cfg.get("matrix_embedding"):
+    if cfg.get("codeword_balance") or cfg.get("matrix_embedding") \
+            or cfg.get("param_jitter"):
         return signfix_decode(x, sr, key, cfg)
     vals, _, _ = window_peaks(x, sr, cfg["win_ms"])
     cand, _ = diff_candidates(vals, cfg["cand_db"], cfg["min_peak_db"])
@@ -708,9 +775,14 @@ def signfix_encode(x, sr, payload, key, cfg):
     cand, ratio = diff_candidates(vals, cfg["cand_db"],
                                   cfg["min_peak_db"])
     cand_set = set(cand)
-    sel = [cand[i] for i in select_indices(key, len(cand),
-                                           cfg["density_den"],
-                                           b"diff-select")]
+    if cfg.get("param_jitter"):
+        frac = jitter_density_frac(key, vals)
+        sel = [cand[i] for i in select_indices_frac(
+            key, len(cand), frac, b"diff-select")]
+    else:
+        sel = [cand[i] for i in select_indices(key, len(cand),
+                                               cfg["density_den"],
+                                               b"diff-select")]
     bits = frame_bits(payload)
     matrix = bool(cfg.get("matrix_embedding"))
     cap = (len(sel) // 3) * 2 if matrix else len(sel)
@@ -736,16 +808,32 @@ def signfix_encode(x, sr, payload, key, cfg):
                 cr[:, p] += -2.0 * ratio[p]
         return np.where(cr >= 0, 1, -1), cr
 
+    # chaff-jitter whole-track target offsets (0 when off)
+    if cfg.get("chaff_jitter"):
+        _js = _jitter_seed(key, vals)
+        _sc = 0.4 * np.sqrt(max(pairs, 1))
+        _sc_c = 0.4 * np.sqrt(max(len(cand), 1))
+        jit_d = np.array([_jitter_gauss(_js, 4 + 4 * c) * _sc
+                          for c in (0, 1)])
+        jit_agree = _jitter_gauss(_js, 12) * _sc
+        jit_trans = np.array([_jitter_gauss(_js, 16 + 4 * c) * _sc
+                              for c in (0, 1)])
+        jit_cd = np.array([_jitter_gauss(_js, 24 + 4 * c) * _sc_c
+                           for c in (0, 1)])
+    else:
+        jit_d = jit_trans = jit_cd = np.zeros(2)
+        jit_agree = 0.0
+
     def objective(signs):
-        d = signs.sum(axis=1) - orig_signs.sum(axis=1)
+        d = signs.sum(axis=1) - orig_signs.sum(axis=1) - jit_d
         agree = (np.sum(signs[0] == signs[1])
-                 - np.sum(orig_signs[0] == orig_signs[1]))
+                 - np.sum(orig_signs[0] == orig_signs[1]) - jit_agree)
         trans = (np.sum(signs[:, 1:] != signs[:, :-1], axis=1)
                  - np.sum(orig_signs[:, 1:] != orig_signs[:, :-1],
-                          axis=1))
+                          axis=1) - jit_trans)
         cd = np.array([signs[c][cand_mask].sum()
                        - orig_signs[c][cand_mask].sum()
-                       for c in (0, 1)])
+                       for c in (0, 1)]) - jit_cd
         return float(np.sum(d ** 2) + agree ** 2
                      + 0.5 * np.sum(trans ** 2) + 0.5 * np.sum(cd ** 2))
 
@@ -757,8 +845,13 @@ def signfix_encode(x, sr, payload, key, cfg):
         return {sel[k]: masked[k] for k in range(len(bits))}
 
     if cfg.get("codeword_balance"):
-        target = min((plan(q) for q in SIGNFIX_Q_GRID),
-                     key=lambda t: objective(predicted(t)[0]))
+        plans = [plan(q) for q in SIGNFIX_Q_GRID]
+        objs = [objective(predicted(t)[0]) for t in plans]
+        best = int(np.argmin(objs))
+        if cfg.get("param_jitter"):
+            best = min(len(plans) - 1,
+                       max(0, best + jitter_q_steps(key, vals)))
+        target = plans[best]
     else:
         target = plan(0.0)
     if cfg.get("sign_chaff"):
@@ -770,20 +863,44 @@ def signfix_encode(x, sr, payload, key, cfg):
             end = min(pairs, start + seg_pairs)
             idx = np.arange(start, end)
 
-            def block_obj(sg, start=start, end=end, idx=idx):
-                d = sg[:, idx].sum(axis=1) - orig_signs[:, idx].sum(axis=1)
+            if cfg.get("chaff_jitter"):
+                _bs = hmac_stream(
+                    key, b"jitter-block-v1"
+                    + _carrier_fingerprint(vals)
+                    + struct.pack(">Q", start), 64)
+                _bsc = 0.4 * np.sqrt(max(end - start, 1))
+                _ncand_blk = max(int(cand_mask[idx].sum()), 1)
+                _bsc_c = 0.4 * np.sqrt(_ncand_blk)
+                bj_d = np.array([_jitter_gauss(_bs, 4 * c) * _bsc
+                                 for c in (0, 1)])
+                bj_agree = _jitter_gauss(_bs, 8) * _bsc
+                bj_trans = np.array(
+                    [_jitter_gauss(_bs, 12 + 4 * c) * _bsc
+                     for c in (0, 1)])
+                bj_cd = np.array(
+                    [_jitter_gauss(_bs, 20 + 4 * c) * _bsc_c
+                     for c in (0, 1)])
+            else:
+                bj_d = bj_trans = bj_cd = np.zeros(2)
+                bj_agree = 0.0
+
+            def block_obj(sg, start=start, end=end, idx=idx,
+                          bj_d=bj_d, bj_agree=bj_agree,
+                          bj_trans=bj_trans, bj_cd=bj_cd):
+                d = (sg[:, idx].sum(axis=1)
+                     - orig_signs[:, idx].sum(axis=1) - bj_d)
                 agree = (np.sum(sg[0, idx] == sg[1, idx])
                          - np.sum(orig_signs[0, idx]
-                                  == orig_signs[1, idx]))
+                                  == orig_signs[1, idx]) - bj_agree)
                 trans = (np.sum(sg[:, start + 1:end]
                                 != sg[:, start:end - 1], axis=1)
                          - np.sum(orig_signs[:, start + 1:end]
                                   != orig_signs[:, start:end - 1],
-                                  axis=1))
+                                  axis=1) - bj_trans)
                 cd = np.array([
                     sg[c, idx][cand_mask[idx]].sum()
                     - orig_signs[c, idx][cand_mask[idx]].sum()
-                    for c in (0, 1)])
+                    for c in (0, 1)]) - bj_cd
                 return float(np.sum(d ** 2) + agree ** 2
                              + 0.5 * np.sum(trans ** 2)
                              + 0.5 * np.sum(cd ** 2))
@@ -867,23 +984,32 @@ def signfix_decode(x, sr, key, cfg):
                                   cfg["min_peak_db"])
     if not cand:
         return None
-    sel = [cand[i] for i in select_indices(key, len(cand),
-                                           cfg["density_den"],
-                                           b"diff-select")]
-    signs = [1 if ratio[p] >= 0 else 0 for p in sel]
-    if cfg.get("matrix_embedding"):
-        bits = []
-        for b in range(len(sel) // 3):
-            s = signs[3 * b:3 * b + 3]
-            bits += [s[0] ^ s[2], s[1] ^ s[2]]
+    if cfg.get("param_jitter"):
+        fracs = JITTER_DENSITY_GRID
     else:
-        bits = signs
+        fracs = [None]
     qs = SIGNFIX_Q_GRID if cfg.get("codeword_balance") else [0.0]
-    for q in qs:
-        mb = _signfix_mask(key, q, len(sel))
-        payload = unframe([b ^ int(mb[k]) for k, b in enumerate(bits)])
-        if payload is not None:
-            return payload
+    for frac in fracs:
+        if frac is None:
+            sel = [cand[i] for i in select_indices(
+                key, len(cand), cfg["density_den"], b"diff-select")]
+        else:
+            sel = [cand[i] for i in select_indices_frac(
+                key, len(cand), frac, b"diff-select")]
+        signs = [1 if ratio[p] >= 0 else 0 for p in sel]
+        if cfg.get("matrix_embedding"):
+            bits = []
+            for b in range(len(sel) // 3):
+                s = signs[3 * b:3 * b + 3]
+                bits += [s[0] ^ s[2], s[1] ^ s[2]]
+        else:
+            bits = signs
+        for q in qs:
+            mb = _signfix_mask(key, q, len(sel))
+            payload = unframe([b ^ int(mb[k])
+                               for k, b in enumerate(bits)])
+            if payload is not None:
+                return payload
     return None
 
 # --------------------------------------------------------------------------
@@ -1189,6 +1315,7 @@ BASE = dict(
     touch="all", payload_only=False, mag_mode="sample",
     bands=1, floor_hz=250.0, order=12, geometry="fixed", edges=None,
     sign_chaff=False, codeword_balance=False, matrix_embedding=False,
+    chaff_jitter=False, param_jitter=False,
 )
 
 STEALTH = dict(mode="stealth", ratio_db=1.0, cand_db=2.0, guard_db=3.0,
@@ -1282,8 +1409,18 @@ def validate(cfg, explicit):
             and cfg.get("geometry") != "key":
         errs.append("never touch below 200 Hz above 4 bands "
                     "(--floor-hz >= 200 when --bands > 4)")
+    if cfg.get("chaff_jitter") and not cfg.get("sign_chaff"):
+        errs.append("--chaff-jitter requires --sign-chaff "
+                    "(inert otherwise)")
+    if cfg.get("param_jitter") and not (
+            cfg.get("sign_chaff") or cfg.get("codeword_balance")
+            or cfg.get("matrix_embedding")):
+        errs.append("--param-jitter requires a sign-fix option "
+                    "(--sign-chaff/--codeword-balance/"
+                    "--matrix-embedding; inert otherwise)")
     if cfg["scheme"] != "differential":
-        for k in ("sign_chaff", "codeword_balance", "matrix_embedding"):
+        for k in ("sign_chaff", "codeword_balance", "matrix_embedding",
+                  "chaff_jitter", "param_jitter"):
             if explicit.get(k):
                 errs.append(f"--{k.replace('_', '-')} is "
                             "differential-only")
@@ -1297,7 +1434,8 @@ def validate(cfg, explicit):
                   "gain_search_db", "candidate_band_db", "max_nudge_db",
                   "mag_floor", "mag_cap", "min_peak_db", "mag_mode",
                   "touch", "payload_only", "sign_chaff",
-                  "codeword_balance", "matrix_embedding"):
+                  "codeword_balance", "matrix_embedding",
+                  "chaff_jitter", "param_jitter"):
             if k in explicit:
                 errs.append(f"--{k.replace('_', '-')} is not a width option")
     elif cfg["scheme"] == "differential":
@@ -1439,6 +1577,19 @@ def add_options(p):
                         "3 slots, capacity 2/3 (fix 1, last resort)")
     p.add_argument("--no-matrix-embedding", action="store_false",
                    dest="matrix_embedding", default=s)
+    p.add_argument("--chaff-jitter", action="store_true", default=s,
+                   help="anti-aggregation: sign-chaff target offsets "
+                        "per 30 s block within clean noise "
+                        "(requires --sign-chaff; embed-only)")
+    p.add_argument("--no-chaff-jitter", action="store_false",
+                   dest="chaff_jitter", default=s)
+    p.add_argument("--param-jitter", action="store_true", default=s,
+                   help="anti-aggregation: per-track density "
+                        "0.40-0.50 + codeword q offset, key/carrier "
+                        "seeded; decoder grid-searches, CRC oracle; "
+                        "mean capacity -10%%")
+    p.add_argument("--no-param-jitter", action="store_false",
+                   dest="param_jitter", default=s)
     p.add_argument("--bands", type=int, default=s,
                    help="width multiband count (default 1 = classic "
                         "rancor; 8/12/16 measured, order12)")

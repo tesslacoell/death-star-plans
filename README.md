@@ -165,6 +165,15 @@ full list. Highlights, by group:
 - Sign-preservation fixes, individually flippable: `--sign-chaff`,
   `--codeword-balance`, `--matrix-embedding` (each with `--no-…`;
   all three together are preset `sith`)
+- Anti-aggregation jitter, individually flippable, **both default
+  OFF** (presets unchanged; measured 2026-12-17, see below):
+  `--chaff-jitter` (sign-chaff targets offset per 30 s block
+  within clean sampling noise, key+carrier seeded; embed-only,
+  requires `--sign-chaff`) and `--param-jitter` (per-track
+  density 0.40–0.50 + codeword-balance q offset, key+carrier
+  seeded; decoder grid-searches, CRC oracle; mean capacity
+  −10%). Recommendation as measured: chaff-jitter reasonable ON
+  when the album adversary is in scope; param-jitter OFF.
 
 **Threshold**
 
@@ -374,13 +383,129 @@ Combined as preset `sith`, against the same sign-aware adversary:
 - Fixes 3+2 alone retain full capacity (segment 0.56–0.57 / 0.64–0.66)
 
 Per-channel segment residual (~0.65, cross-channel) is real:
-sith is stealthier, not invisible.
+sith is stealthier, not invisible. **Superseded for per-channel
+as shipped (2026-12-17):** those per-channel cells came from
+harness embeds with joint-lane chaff; shipped-encoder
+per-channel embeds measure sign-aware seg 0.743/0.761 and album
+0.998/1.000 — see the 2026-12-17 section below. Harness numbers
+must never be quoted as shipped-encoder numbers.
 
 `--geometry key` derives bands/floor/edges/order/window from the key
 (HMAC geometry-v1), so geometry is part of the secret.
 
 Detection ≠ decoding; content stays key-bound at
 `--density-den` ≥ 2 (density 1 removes winnowing — see below).
+
+### Stronger adversaries (2026-12-17)
+
+Rich (SRM-style co-occurrence/Markov/conditional), sign-aware,
+geometry-search, calibration, envelope-ML, LLR, processing,
+transfer, and album-aggregation adversaries, plus fresh-embed
+all-schemes suites for moff/grandmoff, per-channel/mono, and
+width/FFT. Full reasoning, statistics, failures, and claim
+language: `reasoning-statistics-2026-12-17.md`. Headlines,
+adversary-scoped (seg = 30 s segment LOTO AUC unless noted):
+
+**Dynamics: sith / fix32.** Sith stereo at ~18–20 B/track,
+fresh key/payload per track, lossless, is the stealthiest
+measured operating point: sign-aware seg ET 0.560, rich
+RF/HGB 0.542/0.539, whole 0.47–0.55 — but album5 unpaired
+aggregation is the residual adversary at 0.697–0.703. No
+measured config is album-proof. Fix32 (chaff + balance, full
+capacity) is excerpt-stealthy (rich 0.545/0.561, sign-aware ET
+0.592) and album-weak (0.821); length is its lever (seg RF
+0.569 at 18 B → 0.641 at 36 B). Darthvader (no fixes) album
+1.000. Processing (MP3-320, gain ride) washes detectability
+toward chance and kills the payload (decode 0/17): fragile,
+not exposed. Density 1/4 buys no stealth over 1/2.
+
+**Anti-aggregation jitter (new options, default OFF).**
+`--chaff-jitter` alone, fresh material per track: modest album
+gain (album5 unpaired RF 0.732 → 0.656), segment unchanged, no
+capacity cost, null ~1.3 dB louder. Reasonable ON when the
+album adversary is in scope; not a fix. `--param-jitter`:
+album equal or worse, capacity −12% median, fewer embeds fit —
+**not worth it, recommend OFF**. Jitter does not rescue fixed
+key/payload reuse; fresh material per track remains
+load-bearing. Whole-track trees invert under both-jitter
+(0.414–0.465): overshoot flips direction rather than vanishing,
+which bounds the chaff-jitter claim to the album cell measured.
+
+**Width/FFT: pooled claim fails sign-aware; perm+balance+floor
+fix, drift cost.** The pooled-logistic stealth numbers above
+(width12 0.514, fft12 0.528) do not survive per-band sign-aware
+adversaries. Fresh 18-track all-schemes suite, shipped
+band-major presets at 216 bits: lukeskywalker12 sign-aware LR
+seg 0.621 / whole 0.731, rich HGB 0.678/0.886, band-1 candidate
+sign balance 0.662/0.843, while pooled sign balance (0.535) and
+pooled magnitude logistic (0.512) stay near chance — pooling
+dilutes the one touched band, because band-major slot order
+concentrates ~94–125 flips in band 1. FFT stealth leaks more:
+fft-stealth8/12/16 sign-aware ~0.70–0.73 seg, 0.85–0.97 whole;
+more bands do not help, the payload stays in band 1. Forced
+width/FFT (jabba/bobafett, fft-forced 8/12/16): rich AUC
+~0.989–1.000 seg, 1.000 whole — detectable by design.
+Failures: 1-band width capacity 162–176 bits < 216-bit frame
+on 2/18 tracks; one fft-forced8 and one fft-stealth16 decode
+failure (repair non-convergence/divergence).
+
+The fix, measured in real embeds at 216 bits (6 tracks):
+keyed cross-band slot permutation + codeword balance +
+magnitude floor ≤0.02 takes sign-aware seg width12
+0.679 → 0.495 (whole 0.944 → 0.444, an inversion at 6-vs-6,
+not margin) and fft12 0.611 → 0.533 (whole residual 0.611);
+sign balance closed at 0.503 both. Permutation alone does most
+of the work. Cost: permutation makes decode fragile to
+candidate drift — quant16 decode width 5/6 → 3/6, fft 6/6 →
+4/6 — so adoption needs drift-tolerant framing or an explicit
+lossless-float-only bound. Perm/balance are not yet shipped
+width/FFT options; rich/album cells for the fix are unmeasured,
+so the fix claim stays sign-aware-scoped. Payload cap
+~216–432 bits; ≥25% fill is detectable (simulation, validated
+at 216 bits), full-capacity fill 0.964/0.981. Album-scale
+kilobyte arithmetic elsewhere in this README is a capacity
+statement at detectable fill, not a stealth statement.
+
+**Per-channel as shipped: sign-aware failure.** Per-channel
+roughly doubles capacity (~1.9x) and is not stealthy as
+shipped: sith/fix32 per-channel sign-aware seg 0.743/0.761
+(darthvader-level), album5 unpaired 0.998/1.000, even though
+the rich adversary alone reads 0.55–0.57 (its features have no
+L/R sign-agreement term). Mechanism: the shipped encoder run
+independently per channel duplicates the other channel in each
+lane's chaff objective, so the agreement term is inert and L/R
+sign agreement is never restored. Harness joint-lane cells
+(seg 0.64–0.67, album 0.949/0.978) are better but still not
+album-stealthy, and are not shipped numbers. Until a joint
+L/R chaff objective ships and is measured shipped, prefer
+stereo or mono sith for stealth; treat per-channel as a
+capacity lane. Mono fold-first: sith_mono seg 0.518–0.532,
+album 0.638/0.664, comparable to sith stereo where it fits
+(14/18 carriers at 18 B); rich HGB inverts (album 0.173 —
+signal, not stealth).
+
+**moff / grandmoff: detectable, priced.** Threshold-capacity
+and ride-robust lanes, no stealth claim: rich/sign-aware seg
+0.98–1.00, album5 unpaired 1.000 for moff, moff_mid, and
+grandmoff. moff_mid buys mono-fold survival (17/17 vs 0/17)
+at slightly higher detectability. Reserve them for channels
+where robustness or capacity outranks detectability.
+
+**Sparse carriers: no results.** Speech/piano/ambient/acoustic
+carriers are unmeasured; a pilot design (per-class clean sign
+statistics, capacity refusal rate as a primary outcome, LOTO
+by recording, repair-convergence and audibility accounting)
+is in the reasoning document. No stealth claim for sparse
+carriers until it exists. Likewise unmeasured: trained CNN
+adversary (corpus bound, not evidence of safety), decoy
+payloads, book keys, audibility ABX.
+
+**Pick two:** no measured config is stealthy + codec-robust +
+high-capacity. Stealth message: sith stereo (or sith_mono
+where it fits), fresh key/payload, ≤ ~20 B/track, lossless,
+album ~0.70 (~0.66 RF with chaff-jitter). Capacity message:
+fix32 stereo, excerpt-scoped adversary only. Robust message:
+stormtrooper/bobafett/grandmoff class, detectable by design.
 
 ### Audibility
 
@@ -545,6 +670,12 @@ Independent code/spec audit 2026-12-14 (`audit-opencode-2026-12-14.md`):
 
 Summary: `SUMMARY-2026-12-14.md`.
 
+Research-arm audit 2026-12-17 (`audit-opencode-research-2026-12-17.md`):
+multiple models, independently, audit-only — no code or document
+changes, findings reported with suggested fixes described, not
+applied. Reasoning and statistics behind the 2026-12-17 results:
+`reasoning-statistics-2026-12-17.md`.
+
 ## Files
 
 - `deathstar.py` — unified tool: dynamics + width channels
@@ -562,6 +693,13 @@ Summary: `SUMMARY-2026-12-14.md`.
 - `options_interaction_sweep.py`, `options_interaction_analysis.py` —
   randomized flippable-options sweep (180 combos, 951 jobs) +
   analysis, with report, raw JSONL, and summary JSON
+- `reasoning-statistics-2026-12-17.md` — reasoning/statistics
+  synthesis for the 2026-12-17 adversary arms (sith/fix32,
+  jitter, width/FFT all-schemes + perm+balance+floor,
+  per-channel shipped failure, moff/grandmoff, sparse-carrier
+  pilot design, failures and claim language)
+- `audit-opencode-research-2026-12-17.md` — independent
+  multi-model audit note (audit-only) for the research arm
 - `spec-2026-12-14.md`, `references.md`
 - Reports: robustness matrix, differential, MP3 hardening, chaff
   variants, other-artists corpus, steganalysis classifier, detection
