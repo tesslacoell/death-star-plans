@@ -572,3 +572,7 @@ Summary: `SUMMARY-2026-12-14.md`.
   scripts and raw JSON where applicable.
 
 A paper PDF will follow. Many boffins died to bring us this information.
+
+## License
+
+BSD 3-Clause License — see [LICENSE](LICENSE). Third-party libraries and dependencies remain under their own respective licenses.
