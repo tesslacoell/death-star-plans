@@ -222,6 +222,22 @@ six vector cells only.
 | Phase coding benchmark | 0.964 | 0.880 | — | 1.000 | — | — | **E_p** | 3/6 Partial | ~16,384 bits/segment; 18 B tested | Null -4.4 dB separate |
 | Block QIM benchmark | 0.772 | 0.832 | — | 0.998 | — | — | **E_p** | 3/6 Partial | 240 slot bits/min; 18 B tested | Quiet null does not rescue class |
 
+Win15 payload-fill rows (full 6/6 vector unless noted; full grid in
+`WIN15-FILL-2026-12-17.md`):
+
+| Variant | S | W | M | A | T | G | Class | Coverage | Capacity / payload | SRI |
+|---|---:|---:|---:|---:|---:|---:|---|---:|---|---:|
+| fix32 win15 144 B | 0.537 | 0.563 | 0.574 | 0.648 | 0.527 | 0.536 | **A** | 6/6 Complete | 144 B; 308.2 framed bits/min; 18/18 | 61.1 |
+| darthvader win15 72 B | 0.531 | 0.529 | 0.582 | 0.645 | 0.519 | 0.521 | **A** | 6/6 Complete | 72 B; 163.2 framed bits/min; 18/18 | 59.7 |
+| sith_perchan win15 72 B | 0.518 | 0.539 | 0.573 | 0.562 | 0.517 | 0.520 | **A** | 6/6 Complete | 72 B total; 181.3 framed bits/min; 18/18 | 49.5 |
+| lukeskywalker1 win15 72 B | 0.528 | 0.574 | 0.548 | 0.610 | 0.509 | 0.544 | **A_p** | 6/6 cells, 17/18 subset | 72 B; 164.6 framed bits/min | 51.2 |
+| darthvader win15 216 B | 0.559 | 0.593 | 0.623 | 0.727 | 0.544 | 0.546 | **B** | 6/6 Complete | 216 B; 453.3 framed bits/min; 18/18 | 93.6 |
+| sith_perchan win15 144 B | 0.548 | 0.554 | 0.582 | 0.715 | 0.535 | 0.525 | **B** | 6/6 Complete | 144 B total; 326.3 framed bits/min; 18/18 | 88.2 |
+| fix32 win15 288 B | 0.560 | 0.539 | 0.625 | 0.741 | 0.553 | 0.551 | **B_p** | 6/6 cells, 16/18 subset | 288 B; 583.5 framed bits/min | 99.2 |
+| fix32_perchan win15 288 B | 0.596 | 0.636 | 0.715 | 0.882 | 0.569 | 0.562 | **C** | 6/6 Complete | 288 B total; 616.4 framed bits/min; 18/18 | 157.7 |
+| fix32_perchan win15 432 B | 0.627 | 0.673 | 0.684 | 0.900 | 0.633 | 0.606 | **D** | 6/6 Complete | 432 B total; 906.5 framed bits/min; 18/18 | 165.7 |
+| darthvader_perchan win15 576 B | 0.707 | 0.754 | 0.805 | 0.988 | 0.696 | 0.609 | **E_p** | 6/6 cells, 16/18 subset | 576 B total; 1167.0 framed bits/min | 215.0 |
+
 ### Worked composite examples
 
 Sith stereo baseline:
@@ -251,11 +267,18 @@ of the result.
 
 | Class | Best current measured capacity-at-class | Configuration | Coverage caveat |
 |---|---|---|---|
-| A | 144 B/track; 308.2 framed bits/min | Win15 payload fill | **A_p only**; whole/max/transfer/geometry missing |
-| B | 144 B/track; 308.2 framed bits/min | Win10 payload fill; win15 also meets B gates on measured cells | Provisional; complete-coverage B example is sith baseline at ~18 B/track |
-| B, Complete | ~18 B/track | Sith stereo baseline, fresh key/payload | Album cell binding at 0.732 |
-| C | ~18 B/track excerpt-stealth | Fix32 stereo | Album-exposed; use only when album adversary is out of scope |
-| D/E | Higher payloads measured | Combined arms and classic methods | Capacity bought with detectability; not stealth capacity |
+| A, Complete | 144 B/track; 308.2 framed bits/min; SRI 61.1 | fix32 win15 payload fill, 18/18 | Full 6/6 vector; ABX/CNN unmeasured |
+| A_p | 144 B/track; 308.2 framed bits/min; SRI 50.6 | sith win15 payload fill | Sparse 2/6; whole/max/transfer/geometry missing for that row |
+| B, Complete | 216 B/track; 453.3 framed bits/min; SRI 93.6 | darthvader win15 payload fill, 18/18 | Full 6/6 vector |
+| B_p | 288 B/track; 583.5 framed bits/min; SRI 99.2 | fix32 win15, 16/18 embedded subset | Capacity refusal on 2/18; not complete coverage |
+| C, Complete | 288 B/track; 616.4 framed bits/min; SRI 157.7 | fix32_perchan win15, 18/18 | Album-exposed by design of the class |
+| D, Complete | 432 B/track; 906.5 framed bits/min; SRI 165.7 | fix32_perchan win15, 18/18 | Detectable; capacity bought with detectability |
+| E_p | 576 B/track; 1167.0 framed bits/min; SRI 215.0 | darthvader_perchan win15, 16/18 subset | Exposed, album 0.988; not stealth capacity |
+
+Graphs: `graphs/capacity-vs-stealth.png` / `.svg` (framed bits/min vs
+SRI, Pareto frontier, hollow = provisional) and
+`graphs/class-frontier.png` / `.svg` (best framed bits/min by class);
+plotted points in `graphs/capacity-stealth-points.csv`.
 
 ## 9. Reporting template
 

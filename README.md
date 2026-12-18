@@ -554,13 +554,37 @@ Missing cells make the class provisional (`A_p`, `B_p`, ...); capacity is
 reported as framed capacity-at-class, and null/ABX audibility stays separate.
 
 Examples: sith stereo baseline is **Class B, Complete coverage** at
-~18 B/track (album 0.732 is binding); win15 at 144 B is **Class A_p** on
-measured segment/album cells (0.525/0.622, 308.2 framed bits/min) but
-whole/max/transfer/geometry and ABX are missing; fix32 is **Class C_p**
-(excerpt-stealthy, album 0.821); sith+FFT18 combined is **Class D_p**
-(segment 0.640, album 0.936). Full formula, gates, coverage rules,
-capacity-at-class, and classification of reported variants:
-`STEALTH-SCORING-2026-12-17.md`.
+~18 B/track (album 0.732 is binding); win15 sith at 144 B is
+**Class A_p** on measured segment/album cells (0.525/0.622, 308.2 framed
+bits/min, SRI 50.6) but whole/max/transfer/geometry and ABX are missing
+for that row; the win15 fill suite below now supplies complete 6/6
+vectors for the other A_p schemes. Best complete-coverage Class A point
+is fix32 win15 at 144 B (308.2 framed bits/min, SRI 61.1, 18/18).
+Sith+FFT18 combined is **Class D_p** (segment 0.640, album 0.936).
+Full formula, gates, coverage rules, capacity-at-class, and
+classification of reported variants: `STEALTH-SCORING-2026-12-17.md`.
+
+#### Best in class (measured, 2026-12-17)
+
+Best framed payload rate per stealth class. Provisional (`_p`) rows are
+embedded-subset or incomplete-coverage measurements and are listed
+separately from complete-coverage rows; slot capacity is never used.
+
+| Class | Best complete coverage | SRI | Best provisional | SRI |
+|---|---|---:|---|---:|
+| **A** | fix32 win15, 144 B/track, 308.2 framed bits/min, 18/18, 6/6 | 61.1 | sith win15, 144 B, 308.2 framed bits/min, 2/6 sparse | 50.6 |
+| **B** | darthvader win15, 216 B/track, 453.3 framed bits/min, 18/18, 6/6 | 93.6 | fix32 win15, 288 B, 583.5 framed bits/min, 16/18 subset, 6/6 cells | 99.2 |
+| **C** | fix32_perchan win15, 288 B/track, 616.4 framed bits/min, 18/18, 6/6 | 157.7 | darthvader win15, 288 B, 583.5 framed bits/min, 16/18 subset | 119.0 |
+| **D** | fix32_perchan / darthvader_perchan win15, 432 B/track, 906.5 framed bits/min, 18/18, 6/6 | 165.7 / 200.0 | fix32_perchan win15, 576 B, 1167.0 framed bits/min, 16/18 subset | 191.3 |
+| **E** | none complete at tested payloads | — | darthvader_perchan win15, 576 B, 1167.0 framed bits/min, 16/18 subset, album 0.988 | 215.0 |
+
+Capacity-vs-stealth frontier and best-by-class graphs:
+`graphs/capacity-vs-stealth.png` / `.svg`,
+`graphs/class-frontier.png` / `.svg`, plotted points
+`graphs/capacity-stealth-points.csv`, generator
+`make_capacity_stealth_graphs.py`. Hollow markers are provisional;
+SRI is measured-cells-only, missing cells are never imputed, and
+ABX/CNN adversary remain unmeasured.
 
 ### Findings table (2026-12-17, updated)
 
@@ -784,6 +808,36 @@ coding wrong-key decoded throughout, and block QIM (A_p win15,
 for all dynamics/width schemes. ABX and CNN adversary unmeasured.
 Full table/report/data: `WINDOW-RETEST-2026-12-17.md`,
 `window-retest-results.json`, `window-retest-summary.csv`.
+
+#### Win15 payload-fill adversaries (full vector)
+
+The win15 A_p schemes from the window retest (darthvader, fix32,
+lukeskywalker1, and per-channel variants) payload-filled against the
+full stealth vector V=(segment, whole, max-segment, album-5, transfer,
+unknown-geometry), 18 carriers, fresh payload+key/track, wrong-key 0
+throughout. Single-lane payloads 18-288 B; per-channel totals
+36-576 B split across lanes.
+
+Capacity at class: darthvader A to 72 B (163.2 framed bits/min),
+B to 216 B (453.3, SRI 93.6), C_p at 288 B on a 16/18 subset.
+Fix32 A to 144 B (308.2, SRI 61.1) — non-monotonic: B at 72 B
+(album 0.671), A at 144 B (album 0.648), C at 216 B (whole-track
+0.699), B_p at 288 B on a 16/18 subset (583.5 framed bits/min);
+the subset row is not a complete-coverage capacity claim.
+Lukeskywalker1 A_p to 72 B (164.6, 17/18 subset), C_p at 144 B
+(album 0.784, unknown-geometry 0.636), D_p at 288 B (10/18 subset).
+Per-channel lanes fill worse than single-lane at equal total payload:
+darthvader/fix32 per-channel A only at 36 B, B at 72 B, C at 144 B,
+D at 288-432 B, E_p/D_p at 576 B subsets; sith_perchan A to 72 B
+(181.3), B at 144 B (326.3, SRI 88.2), D at 288 B. Transfer and
+unknown-geometry cells stay near chance (worst 0.696/0.769, both at
+exposed payloads) — aggregation (album/max-segment/whole) is the
+binding adversary, not geometry secrecy. Nulls at A/B points run
+-41 to -31 dB; audibility ABX and data-rich CNN adversary remain
+unmeasured, survivability was not measured in this suite.
+Full grid/report/data: `WIN15-FILL-2026-12-17.md`,
+`win15-fill-results.json`, `win15-fill-scored.json`,
+`win15-fill-summary.csv`.
 
 ### Audibility
 
