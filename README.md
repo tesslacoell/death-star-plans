@@ -596,6 +596,14 @@ Capacity-vs-stealth frontier and best-by-class graphs:
 SRI is measured-cells-only, missing cells are never imputed, and
 ABX/CNN adversary remain unmeasured.
 
+![Death Star plans ladder](graphs/death-star-ladder.png)
+
+The plans, priced in stealth: 439 B detected-scale image under the
+576 B/track highest-tested budget, 168 B under the 216 B Class B
+budget, 137 B under the 144 B Class A budget, then a 32-byte pointer
+— address, not plans. Illustration of payload size, not a new
+detectability measurement; native PNGs, hashes, and caveats in DEATH-STAR-LADDER.md.
+
 ### Findings table (2026-12-17, updated)
 
 This is the readable summary table. AUC 0.50 is chance. Segment AUC
