@@ -21,8 +21,9 @@ The idea dates to about Y2K: a conversation with Ted Tso outside
 the VA Linux/Andover.net offices in Acton about winnow-and-chaff
 in music files, in which Tess LaCoell ran the idea past him and he
 agreed it was feasible. The Bandcamp framing was a joke from last
-year (2025), not the origin of the idea. The system was built and
-measured over 2026-12-14 to 2026-12-17.
+year (2025), not the origin of the idea. That conversation reignited
+her original interest in a question never answered in 2001. The
+system was built and measured over 2026-12-14 to 2026-12-17.
 
 The question, as posed in the README title — the 2025 Bandcamp
 joke: *could we transmit the plans to the Death Star over
