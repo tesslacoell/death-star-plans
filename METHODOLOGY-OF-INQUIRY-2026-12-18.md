@@ -545,6 +545,17 @@ could have misled, during the inquiry:
     inflated by carrier-set/protocol variance before prospective
     use (PROSPECTIVE-VALIDATION-2026-12-18.md).
 
+    Widened-band recalibration of that test: album SD widened by
+    k ~= 4 restores nominal 68/95 coverage (72.7% / 100% at k=4)
+    but the band is then wider than a stealth class; segment has
+    no single k (per-scheme k 0.52-8.86). Bias-corrected
+    prospective sigma is ~0.014 segment / ~0.082 album around
+    biases -0.0098 / +0.0759. Coefficient shift (excess-AUC
+    geomean 0.72 segment / 1.48 album) with album above segment
+    in 11/11 cells stays inside bag-gain/square-root-law shape
+    bounds; exponent claims rest on the fitting sweeps, not on
+    this n=11-12 prospective set.
+
 14. **Square-root-law shape, measured coefficients.** The
     AUC-vs-framed-rate equations are read against prior theory,
     not as isolated curve fits: Ker (2006) on batch steganography

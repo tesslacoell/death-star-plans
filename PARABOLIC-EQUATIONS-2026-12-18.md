@@ -260,3 +260,19 @@ The math is reproducible as *shape + local equation*: within-scheme framed-rate 
 ## Prospective validation (2026-12-18)
 
 Equations/SD above were locked before measuring win15 darthvader/fix32/sith at 36/72/144/216 B on 6 held-out corpus carriers (fitting used 18 confirm+repro carriers). Segment MAE 0.013 AUC, coverage 5/12 within +/-1 SD and 7/12 within +/-2 SD. Album-5 MAE 0.097 AUC, coverage 2/11 within +/-1 SD and 3/11 within +/-2 SD, measured above prediction in 9/11 cells; exact seg+album class 2/12. The fitted shapes screen; the LOO SD bands do not transfer across carrier sets/protocol (album-5 was 5-of-6 here vs 5-of-18 in fitting). Prospective album SD ~0.10 AUC. Full report: PROSPECTIVE-VALIDATION-2026-12-18.md, graph graphs/prospective-pred-vs-meas.png.
+
+Widened-band recalibration (post-hoc, in-sample on the prospective
+set): album needs k ~= 4 widening of the locked SD to restore
+nominal coverage (k thresholds 3.99 for 68.3% at +/-1k SD, 3.90
+for 95.4% at +/-2k SD; k=4 coverage 72.7% / 100%), but +/-2k SD
+is then +/-0.18-0.29 AUC, wider than a stealth class. Segment has
+no single k (thresholds 3.65 / 5.91; per-scheme RMS-z k:
+darthvader 8.86, fix32 2.30, sith 0.52). Bias-corrected
+recalibrated sigma: segment -0.0098 +/- 0.0139, album +0.0759 +/-
+0.0820; bias-corrected sigma laws segment
+sqrt(0.0120^2+(0.00041*sqrt(x))^2), album
+sqrt(0.0466^2+(0.00412*sqrt(x))^2). The shift is coefficient
+variance, not exponent change: measured/predicted excess-AUC
+geomean 0.72 segment / 1.48 album, album above segment in 11/11
+cells -- inside bag-gain/square-root-law shape bounds, outside
+point-prediction bounds. Detail: PROSPECTIVE-VALIDATION-2026-12-18.md.

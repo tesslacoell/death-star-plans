@@ -41,3 +41,65 @@ Question: do the locked parabolic/power equations and SD bands predict segment/a
 - Revised rule stands, strengthened: **equations screen, measurements certify** — and SD bands must be inflated by carrier-set/protocol variance before any prospective use. A defensible prospective album SD from this test is ~0.10 AUC, not 0.022–0.036.
 
 Graph: `graphs/prospective-pred-vs-meas.png`. Data: `prospective-locked-predictions.json`, `prospective-results.json`, `prospective-scored.json`. Harness: `prospective_validation.py`, scorer `prospective_score.py`.
+
+## Widened bands / recalibration (post-hoc, in-sample)
+
+Question: if the locked SD bands are widened by a factor k, what k
+restores nominal 68.3% coverage at +/-1k SD and 95.4% at +/-2k SD?
+Recalibration below is fitted on this same prospective set: it sizes
+the missing carrier-set/protocol variance, it does not validate it.
+Script: `prospective_widened_bands.py`; data:
+`prospective-widened-bands.json`.
+
+| Cell | n | Bias | MAE | RMS resid | k for >=68.3% at +/-1k SD | k for >=95.4% at +/-2k SD | Coverage at k=4 (+/-1k / +/-2k) |
+|---|---:|---:|---:|---:|---:|---:|---|
+| Segment | 12 | -0.0098 | 0.0126 | 0.0170 | 3.65 | 5.91 | 9/12=75.0% / 10/12=83.3% |
+| Album-5 | 11 | +0.0759 | 0.0972 | 0.1117 | 3.99 | 3.90 | 8/11=72.7% / 11/11=100% |
+
+- **Album: one widening factor works.** k ~= 4 satisfies both
+  nominal levels (thresholds 3.99 and 3.90). RMS-z widening
+  k=3.96 gives 7/11=63.6% / 11/11=100%. But +/-2k SD is then
+  +/-0.18-0.29 AUC -- wider than a stealth class, so the widened
+  band screens, it cannot certify class.
+- **Segment: no single k works.** k=2.5 gives 66.7% / 75.0%;
+  k=4 gives 75.0% / 83.3%; k=6 gives 83.3% / 100%. The failure is
+  scheme-specific, not global: per-scheme RMS-z widening is
+  darthvader k=8.86 (locked SD 0.003, two residuals ~0.035),
+  fix32 k=2.30, sith k=0.52. A pooled k mostly re-prices
+  darthvader's too-tight locked SD.
+- **Additive carrier-set variance** sigma_new^2 = sigma_locked^2 +
+  tau^2, tau matched to RMS residual: segment tau=0.0156
+  (coverage 66.7% / 83.3%), album tau=0.1077 (54.5% / 100%).
+  Album under-coverage at +/-1 SD is bias, not just variance:
+  measured above prediction in 9/11 cells, bias +0.0759.
+- **Bias-corrected recalibration:** segment prediction -0.0098
+  +/- sigma 0.0139 (75.0% / 100%); album prediction +0.0759 +/-
+  sigma 0.0820 (63.6% / 100%). Sigma laws fitted as
+  resid^2 = A + B*x (x = framed bits/min), bias-corrected:
+  segment sigma(x)=sqrt(0.0120^2+(0.00041*sqrt(x))^2), ~0.012-0.015
+  over the tested range (75.0% / 91.7%); album
+  sigma(x)=sqrt(0.0466^2+(0.00412*sqrt(x))^2), 0.056 at 54
+  framed bits/min rising to 0.105 at 517 (54.5% / 100%).
+  Without bias correction the album law is nearly constant:
+  sigma(x)=sqrt(0.1049^2+(0.00236*sqrt(x))^2) ~= 0.106-0.118.
+
+### Within bag-gain / square-root-law bounds?
+
+Yes in shape and coefficient-variance terms; no as a proof.
+Widening sigma changes no exponent. What shifted prospectively is
+the effective coefficient: measured/predicted excess-AUC ratio
+geomean 0.72 segment (log SD 0.46) and 1.48 album (log SD 0.40) --
+a x/div ~1.5 coefficient shift, comparable to the per-file alpha
+variation (x/div ~1.4 at 1 SD) measured in fitting, here acting at
+carrier-set/protocol level (5-of-6 album resampling vs 5-of-18).
+Aggregation behavior is the bag-gain/pooled prediction: album AUC
+above segment AUC in 11/11 cells, measured album-segment gap mean
+0.205 (range 0.098-0.329) vs 0.119 predicted, segment near chance
+while album is detectable. Pooled measured excess-AUC log-log
+slopes on this small set are noisy (segment 0.67, R2=0.43, n=12;
+album 0.37, R2=0.26, n=11) and neither confirm nor refute the
+fitted beta ~= 0.48-0.49. The widened bands therefore remain
+inside the hypothesis bounds as *shape + Fisher/root-rate-like
+coefficient variance*; they do not rescue point prediction of
+album AUC or class on a new carrier set. Equations screen,
+measurements certify.

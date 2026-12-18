@@ -1,0 +1,542 @@
+{
+  "segment": {
+    "n": 12,
+    "bias": -0.0098,
+    "mae": 0.0126,
+    "rms_resid": 0.017,
+    "resid_sd": 0.0139,
+    "z_rms": 5.294,
+    "median_abs_z": 1.732,
+    "k_for_nominal": {
+      "k_at_1sd_for_68.3pct": 3.645,
+      "k_at_2sd_for_95.4pct": 5.912,
+      "note": "discrete n: thresholds are the smallest k reaching at least nominal coverage"
+    },
+    "k_grid": {
+      "1": {
+        "within_1sd": [
+          5,
+          12,
+          0.4167
+        ],
+        "within_2sd": [
+          7,
+          12,
+          0.5833
+        ]
+      },
+      "1.5": {
+        "within_1sd": [
+          5,
+          12,
+          0.4167
+        ],
+        "within_2sd": [
+          8,
+          12,
+          0.6667
+        ]
+      },
+      "2": {
+        "within_1sd": [
+          7,
+          12,
+          0.5833
+        ],
+        "within_2sd": [
+          9,
+          12,
+          0.75
+        ]
+      },
+      "2.5": {
+        "within_1sd": [
+          8,
+          12,
+          0.6667
+        ],
+        "within_2sd": [
+          9,
+          12,
+          0.75
+        ]
+      },
+      "3": {
+        "within_1sd": [
+          8,
+          12,
+          0.6667
+        ],
+        "within_2sd": [
+          10,
+          12,
+          0.8333
+        ]
+      },
+      "4": {
+        "within_1sd": [
+          9,
+          12,
+          0.75
+        ],
+        "within_2sd": [
+          10,
+          12,
+          0.8333
+        ]
+      },
+      "5": {
+        "within_1sd": [
+          9,
+          12,
+          0.75
+        ],
+        "within_2sd": [
+          10,
+          12,
+          0.8333
+        ]
+      },
+      "6": {
+        "within_1sd": [
+          10,
+          12,
+          0.8333
+        ],
+        "within_2sd": [
+          12,
+          12,
+          1.0
+        ]
+      }
+    },
+    "per_scheme": {
+      "darthvader": {
+        "n": 4,
+        "bias": -0.0149,
+        "rms_resid": 0.0266,
+        "k_rms_z": 8.86,
+        "locked_sd": 0.003
+      },
+      "fix32": {
+        "n": 4,
+        "bias": -0.0099,
+        "rms_resid": 0.0115,
+        "k_rms_z": 2.3,
+        "locked_sd": 0.005
+      },
+      "sith": {
+        "n": 4,
+        "bias": -0.0045,
+        "rms_resid": 0.0052,
+        "k_rms_z": 0.52,
+        "locked_sd": 0.01
+      }
+    },
+    "k_rms_z": {
+      "k": 5.294,
+      "within_1sd": [
+        9,
+        12,
+        0.75
+      ],
+      "within_2sd": [
+        10,
+        12,
+        0.8333
+      ]
+    },
+    "k_median": {
+      "k": 2.568,
+      "within_1sd": [
+        8,
+        12,
+        0.6667
+      ],
+      "within_2sd": [
+        9,
+        12,
+        0.75
+      ]
+    },
+    "additive_tau_rms_match": {
+      "tau": 0.0156,
+      "within_1sd": [
+        8,
+        12,
+        0.6667
+      ],
+      "within_2sd": [
+        10,
+        12,
+        0.8333
+      ]
+    },
+    "const_sigma_rms": {
+      "sigma": 0.017,
+      "within_1sd": [
+        9,
+        12,
+        0.75
+      ],
+      "within_2sd": [
+        10,
+        12,
+        0.8333
+      ]
+    },
+    "bias_plus_resid_sd": {
+      "bias": -0.0098,
+      "sigma": 0.0139,
+      "within_1sd": [
+        9,
+        12,
+        0.75
+      ],
+      "within_2sd": [
+        12,
+        12,
+        1.0
+      ]
+    },
+    "sigma_law_raw": {
+      "A": -7.223338936951428e-05,
+      "B": 1.2470466469151334e-06,
+      "a": 0.0,
+      "b": 0.00112,
+      "sigma_at_x": {
+        "54.4": 0.0,
+        "103": 0.0075,
+        "186": 0.0126,
+        "308": 0.0177,
+        "351": 0.0191,
+        "453": 0.0222,
+        "517": 0.0239
+      },
+      "within_1sd": [
+        8,
+        12,
+        0.6667
+      ],
+      "within_2sd": [
+        11,
+        12,
+        0.9167
+      ]
+    },
+    "sigma_law_bias_corrected": {
+      "A": 0.00014382339356880386,
+      "B": 1.7120177519555537e-07,
+      "a": 0.012,
+      "b": 0.00041,
+      "sigma_at_x": {
+        "54.4": 0.0124,
+        "103": 0.0127,
+        "186": 0.0133,
+        "308": 0.014,
+        "351": 0.0143,
+        "453": 0.0149,
+        "517": 0.0152
+      },
+      "within_1sd": [
+        9,
+        12,
+        0.75
+      ],
+      "within_2sd": [
+        11,
+        12,
+        0.9167
+      ]
+    },
+    "excess_ratio": {
+      "median": 0.801,
+      "geomean": 0.722,
+      "log_sd": 0.464,
+      "range": [
+        0.332,
+        2.015
+      ]
+    },
+    "measured_excess_slope_pooled": {
+      "slope": 0.672,
+      "r2": 0.432,
+      "n": 12
+    }
+  },
+  "album": {
+    "n": 11,
+    "bias": 0.0759,
+    "mae": 0.0972,
+    "rms_resid": 0.1117,
+    "resid_sd": 0.082,
+    "z_rms": 3.959,
+    "median_abs_z": 3.733,
+    "k_for_nominal": {
+      "k_at_1sd_for_68.3pct": 3.993,
+      "k_at_2sd_for_95.4pct": 3.895,
+      "note": "discrete n: thresholds are the smallest k reaching at least nominal coverage"
+    },
+    "k_grid": {
+      "1": {
+        "within_1sd": [
+          2,
+          11,
+          0.1818
+        ],
+        "within_2sd": [
+          3,
+          11,
+          0.2727
+        ]
+      },
+      "1.5": {
+        "within_1sd": [
+          2,
+          11,
+          0.1818
+        ],
+        "within_2sd": [
+          4,
+          11,
+          0.3636
+        ]
+      },
+      "2": {
+        "within_1sd": [
+          3,
+          11,
+          0.2727
+        ],
+        "within_2sd": [
+          8,
+          11,
+          0.7273
+        ]
+      },
+      "2.5": {
+        "within_1sd": [
+          4,
+          11,
+          0.3636
+        ],
+        "within_2sd": [
+          9,
+          11,
+          0.8182
+        ]
+      },
+      "3": {
+        "within_1sd": [
+          4,
+          11,
+          0.3636
+        ],
+        "within_2sd": [
+          10,
+          11,
+          0.9091
+        ]
+      },
+      "4": {
+        "within_1sd": [
+          8,
+          11,
+          0.7273
+        ],
+        "within_2sd": [
+          11,
+          11,
+          1.0
+        ]
+      },
+      "5": {
+        "within_1sd": [
+          9,
+          11,
+          0.8182
+        ],
+        "within_2sd": [
+          11,
+          11,
+          1.0
+        ]
+      },
+      "6": {
+        "within_1sd": [
+          10,
+          11,
+          0.9091
+        ],
+        "within_2sd": [
+          11,
+          11,
+          1.0
+        ]
+      }
+    },
+    "per_scheme": {
+      "darthvader": {
+        "n": 4,
+        "bias": 0.0378,
+        "rms_resid": 0.1078,
+        "k_rms_z": 4.9,
+        "locked_sd": 0.022
+      },
+      "fix32": {
+        "n": 4,
+        "bias": 0.1184,
+        "rms_resid": 0.1346,
+        "k_rms_z": 3.74,
+        "locked_sd": 0.036
+      },
+      "sith": {
+        "n": 3,
+        "bias": 0.07,
+        "rms_resid": 0.0783,
+        "k_rms_z": 2.61,
+        "locked_sd": 0.03
+      }
+    },
+    "k_rms_z": {
+      "k": 3.959,
+      "within_1sd": [
+        7,
+        11,
+        0.6364
+      ],
+      "within_2sd": [
+        11,
+        11,
+        1.0
+      ]
+    },
+    "k_median": {
+      "k": 5.535,
+      "within_1sd": [
+        10,
+        11,
+        0.9091
+      ],
+      "within_2sd": [
+        11,
+        11,
+        1.0
+      ]
+    },
+    "additive_tau_rms_match": {
+      "tau": 0.1077,
+      "within_1sd": [
+        6,
+        11,
+        0.5455
+      ],
+      "within_2sd": [
+        11,
+        11,
+        1.0
+      ]
+    },
+    "const_sigma_rms": {
+      "sigma": 0.1117,
+      "within_1sd": [
+        6,
+        11,
+        0.5455
+      ],
+      "within_2sd": [
+        11,
+        11,
+        1.0
+      ]
+    },
+    "bias_plus_resid_sd": {
+      "bias": 0.0759,
+      "sigma": 0.082,
+      "within_1sd": [
+        7,
+        11,
+        0.6364
+      ],
+      "within_2sd": [
+        11,
+        11,
+        1.0
+      ]
+    },
+    "sigma_law_raw": {
+      "A": 0.010994043711154327,
+      "B": 5.553261718239863e-06,
+      "a": 0.1049,
+      "b": 0.00236,
+      "sigma_at_x": {
+        "54.4": 0.1063,
+        "103": 0.1075,
+        "186": 0.1097,
+        "308": 0.1127,
+        "351": 0.1138,
+        "453": 0.1162,
+        "517": 0.1178
+      },
+      "within_1sd": [
+        6,
+        11,
+        0.5455
+      ],
+      "within_2sd": [
+        11,
+        11,
+        1.0
+      ]
+    },
+    "sigma_law_bias_corrected": {
+      "A": 0.002167427129638957,
+      "B": 1.6949111404431734e-05,
+      "a": 0.0466,
+      "b": 0.00412,
+      "sigma_at_x": {
+        "54.4": 0.0556,
+        "103": 0.0626,
+        "186": 0.0729,
+        "308": 0.086,
+        "351": 0.0901,
+        "453": 0.0992,
+        "517": 0.1045
+      },
+      "within_1sd": [
+        6,
+        11,
+        0.5455
+      ],
+      "within_2sd": [
+        11,
+        11,
+        1.0
+      ]
+    },
+    "excess_ratio": {
+      "median": 1.649,
+      "geomean": 1.481,
+      "log_sd": 0.398,
+      "range": [
+        0.625,
+        2.623
+      ]
+    },
+    "measured_excess_slope_pooled": {
+      "slope": 0.365,
+      "r2": 0.261,
+      "n": 11
+    }
+  },
+  "album_minus_segment_gap": {
+    "measured_mean": 0.205,
+    "measured_range": [
+      0.098,
+      0.329
+    ],
+    "predicted_mean": 0.119,
+    "album_above_segment_cells": "11/11"
+  },
+  "note": "Recalibration is in-sample on the prospective set: it sizes the missing carrier-set/protocol variance, it does not validate it."
+}

@@ -786,6 +786,13 @@ was 5-of-6 resampling vs 5-of-18 in fitting). Equations screen,
 measurements certify; prospective album SD is ~0.10 AUC, not
 0.022-0.036. Full report: PROSPECTIVE-VALIDATION-2026-12-18.md, graph graphs/prospective-pred-vs-meas.png.
 
+Widened bands: album locked SD x ~4 restores nominal 68/95
+coverage (72.7% / 100% at k=4) but is wider than a stealth class;
+segment has no single widening factor (per-scheme k 0.52-8.86).
+Bias-corrected prospective sigma ~0.014 segment / ~0.082 album.
+Coefficient shift with album above segment in 11/11 cells remains
+inside bag-gain/square-root-law shape bounds.
+
 #### Randomized interaction sweep
 
 120 randomized configurations (48 dynamics, 72 multiband); 98 usable for
