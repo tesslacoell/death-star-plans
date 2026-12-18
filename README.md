@@ -1,11 +1,10 @@
 # Could We Transmit the Plans to the Death Star Over Bandcamp?
 
-**Short answer: yes — but only the coordinates, ,
-  not the blueprints.
+**Short answer: yes — but only the coordinates, not the blueprints.
 Lossless is the safe channel; one mode also survives MP3 320k.**
 
-A four-minute track carries a few dozen bytes this way: a key, a hash, a
-seed, a pointer. The plans themselves would need an album, and patience.
+A four-minute track carries a key, a hash, a seed, a pointer —
+up to 144 B measured tolerably in the small-window payload-fill grid. The plans themselves would need an album, and patience.
 
 - The FLAC/WAV download preserves the message bit-exact.
 - Streaming bitrates destroy it — except differential weak mode, which
@@ -643,6 +642,23 @@ are distinguished there; filled stealth capacity is measured
 in `PAYLOAD-FILL-2026-12-17.md`, not inferred from slot
 capacity.
 
+
+#### Randomized interaction sweep
+
+120 randomized configurations (48 dynamics, 72 multiband); 98 usable for
+predictive modelling. Tolerable means segment AUC ≤0.60 and album-5 AUC
+≤0.75. Dynamics: 23/48 tolerable; best full-embed point dyn37
+(win16.14 ms, density 2, 111 B, 18/18 decode, wrong-key 0, 241.7 framed
+bits/min, segment 0.562, album 0.656, null −35.3 dB). Multiband: 9/72
+tolerable; best mb23 (FFT12 order12, density 2, 42 B, 6/6 decode, 117.3
+framed bits/min, segment 0.538, album 0.696, null −40.8 dB; six-carrier
+rows, noisier album estimates). Density-1 rows again lost key protection
+in places (113 wrong-key decodes across the sweep); density ≥2 remains
+required for a key-bound claim. Predictive segment-AUC test R² was
+0.50–0.57, album R² 0.10–0.33, null R² 0.91–0.97: interactions are real
+and partly predictable, not a substitute for measuring a chosen config.
+Full report/data/graphs: `RANDOMIZED-INTERACTIONS-2026-12-17.md`,
+`randomized-interactions-results.json`, `randomized-interactions.csv`.
 
 ### Audibility
 
