@@ -101,12 +101,14 @@ def main():
         "ABX and data-rich CNN adversary remain unmeasured. Survivability",
         "was not measured in this suite.", "",
         "## Capacity at class", "",
-        "| Scheme | Capacity-at-A | Capacity-at-B | First non-B / refusal |",
+        "| Scheme | Capacity-at-A | Capacity-at-B | First non-B break |",
         "|---|---|---|---|"]
     for scheme in d["schemes"]:
         sr = [r for r in rows if r["scheme"] == scheme]
+        first = next((r for r in sr if r["base_class"] not in "AB"), None)
+        upto = sr[:sr.index(first)] if first else sr
         def cap(classes):
-            ok = [r for r in sr if r["base_class"] in classes and
+            ok = [r for r in upto if r["base_class"] in classes and
                   r["decode_exact"] == r["n_embed"] and r["n_embed"] > 0]
             if not ok: return "none measured"
             r = max(ok, key=lambda r: r["payload_bytes"])
@@ -114,8 +116,6 @@ def main():
                     f"{r['framed_bits_per_min_median']:.1f} framed bits/min, "
                     f"{r['payload_bytes_per_min_median']:.1f} payload B/min, "
                     f"{r['n_embed']}/{r['n_tracks']} embed")
-        first = next((r for r in sr if r["base_class"] not in "AB" or
-                      r["n_embed"] < r["n_tracks"]), None)
         first_s = ("none in grid" if first is None else
                    f"{first['payload_bytes']} B: {first['class']}, "
                    f"{first['n_embed']}/{first['n_tracks']} embed")
@@ -141,7 +141,11 @@ def main():
               "success. Slot bits/min is an upper bound, not stealth capacity;",
               "framed bits/min and payload B/min are the measured rates at",
               "the stated payload.", "",
-              f"Runtime {d['runtime_s']} s on bailetaraan. Harness",
+              "Non-monotonic cells exist (album/whole noisy at 18 carriers):",
+              "fix32 B at 72 B, A at 144 B, C at 216 B (whole 0.699), then",
+              "B_p on 16/18 subset at 288 B; capacity-at-class stops at",
+              "first non-B break and does not claim the later subset cell.", "",
+              f"Final checkpointed classifier pass {d['runtime_s']} s on bailetaraan; extraction/earlier passes checkpointed separately. Harness",
               "`win15_fill.py`, scorer `win15_fill_summarize.py`, results",
               "`win15-fill-results.json`, scored rows `win15-fill-scored.json`,",
               "flat table `win15-fill-summary.csv`."]
