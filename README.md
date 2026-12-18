@@ -569,8 +569,7 @@ bits/min and fill are the filled payload. Null is an
 audibility proxy only, not ABX. AUCs are embedded-subset,
 leave-one-track-out, fixed-hyperparameter, adversary-scoped
 lower bounds; album confidence intervals overlap and no CNN
-adversary was measured. Graph:
-`graphs/payload-fill-small-windows.png` / `.svg`.
+adversary was measured. Graph: payload-fill small-windows figure (PNG/SVG).
 
 #### Multiband width/FFT
 
@@ -637,8 +636,8 @@ against this suite. Pick two still holds: stealth, capacity,
 robustness.
 
 Graphs and nonlinear fits for the parameter interactions are in
-`GRAPHS-2026-12-17.md` and `graphs/`, including
-`graphs/payload-fill-small-windows.png` / `.svg` from the
+`GRAPHS-2026-12-17.md`, including the payload-fill
+small-windows figure (PNG/SVG) from the
 completed payload-fill table. Slot capacity and framed payload
 are distinguished there; filled stealth capacity is measured
 in `PAYLOAD-FILL-2026-12-17.md`, not inferred from slot
@@ -716,8 +715,7 @@ No single scheme wins everywhere. The system is the portfolio, chosen
 by measured failure boundaries.
 
 Reproduction: `rancor_band_sweep.py` (env `RANCOR_ORDER`, floor
-options) against the corpus tracks named in the reports; raw sweep
-JSON retained with the research files.
+options) against the corpus tracks named in the reports.
 
 ## Channel 3: FFT amplitude bands
 
@@ -749,16 +747,16 @@ Compute profile and unified-tool verification are in the report.
 
 ## Reproducing the reports
 
-Audio carriers are not in this repo (they are commercial masters and
-premaster work). Exact table values require the original carriers.
+Exact table values require the original audio (commercial masters
+and premaster work, not included here).
 
 The parameters, message (`Death Star plans!!`, 18 B unless a report
 says otherwise) and key (`rebellion-key`) below reproduce the method
 on any lossless carrier. The findings generalize across the
 14 carriers tested.
 
-Sandbox corpus copies were 44.1 kHz float WAV; other-artist and
-listenability runs used native rates in place.
+Corpus copies were 44.1 kHz float WAV; other-artist runs used
+native rates.
 
 | Report | Reproduction parameters |
 |---|---|
@@ -767,7 +765,7 @@ listenability runs used native rates in place.
 | MP3 hardening (`mp3-hardening-report-2026-12-14.md`) | Differential weak at `--ratio-db {1.0,1.5,2.0}` (candidate/guard bounds follow automatically), ffmpeg MP3 320k/192k round-trip, extract at the same ratio. Ratio 1.5 = `--preset stormtrooper`. |
 | Chaff variants (`chaff-variants-report-2026-12-14.md`) | Differential strong with `--chaff {tuned,carrier,none}`; `--preset grandmoff` is the tuned variant. |
 | Other-artists corpus (`other-artists-corpus-2026-12-14.md`) | Threshold weak/strong as above; differential `--preset stormtrooper` and `--preset grandmoff`. |
-| Steganalysis classifier (`steganalysis-classifier-2026-12-14.md`, script `steganalysis_classifier.py`) | Leave-one-track-out logistic regression on 30 s segment features; needs clean + embedded WAVs per track (listenability set, not in repo). |
+| Steganalysis classifier (`steganalysis-classifier-2026-12-14.md`, script `steganalysis_classifier.py`) | Leave-one-track-out logistic regression on 30 s segment features; needs clean + embedded WAVs per track (not in repo). |
 | Detection fixes (`detection-fixes-report-2026-12-14.md`, script `detection_fixes_sweep.py`) | Variant table maps to options, e.g. kitchen guard-none = `--mode strong --chaff none --mag-floor 0 --guard off --touch flips --payload-only`; preserve-flips guard-none adds `--mag-mode preserve` and is `--preset darthvader`. |
 | Window size (`window-size-report-2026-12-14.md`, script `window_sweep.py`) | `--win-ms {25,50,100,200,250,500}` per scheme; 100 ms is a good default, not magic. |
 | Spec and rulings | `spec-2026-12-14.md` |
@@ -843,7 +841,7 @@ applied. Reasoning and statistics behind the 2026-12-17 results:
   `sith-multiband-report-2026-12-17.md`, `PAYLOAD-FILL-2026-12-17.md`,
   `GRAPHS-2026-12-17.md`
   — late 2026-12-17 adversary/capacity reports, with harnesses,
-  raw results JSON, and `graphs/` frontier figures
+  raw results JSON, and frontier figures
 - `spec-2026-12-14.md`, `references.md`
 - Reports: robustness matrix, differential, MP3 hardening, chaff
   variants, other-artists corpus, steganalysis classifier, detection
