@@ -683,6 +683,30 @@ and partly predictable, not a substitute for measuring a chosen config.
 Full report/data/graphs: `RANDOMIZED-INTERACTIONS-2026-12-17.md`,
 `randomized-interactions-results.json`, `randomized-interactions.csv`.
 
+#### Prior-scheme window retest
+
+Prior schemes retested at 15/25/100 ms windows, 18 carriers, fresh
+18 B payload + key per track, known-geometry rich/sign-aware
+adversaries. Classes are worst-adversary provisional (`_p`, 3/6
+coverage: segment/whole/album-5; max-segment, transfer, and
+unknown-geometry missing), per `STEALTH-SCORING-2026-12-17.md`.
+Small windows rescue several schemes at fixed 18 B: darthvader,
+fix32, sith, lukeskywalker1, and per-channel variants reach A_p at
+win15 (segment 0.507-0.521, album-5 0.540-0.594); fix32/sith/
+lukeskywalker1 also reach A_p at win25. At win100 only fix32 and
+sith stay tolerable (B_p); darthvader/lukeskywalker1 are D_p and
+per-channel/classic methods E_p. Robust/capacity presets
+(stormtrooper, grandmoff, moff, moff_mid, jabba1, bobafett1) stay
+E_p at every window. Bounds: mono rows duplicated mono to identical
+stereo channels (AUC 1.000 is a channel-identity artifact, not the
+fold-first mono result); classic small-window rows mostly failed
+decode (spread 0/18 win15, echo 1/18, patchwork 0/18 embed), phase
+coding wrong-key decoded throughout, and block QIM (A_p win15,
+18/18 decode) had 0 quant16/gain/mono survival. Wrong-key was 0
+for all dynamics/width schemes. ABX and CNN adversary unmeasured.
+Full table/report/data: `WINDOW-RETEST-2026-12-17.md`,
+`window-retest-results.json`, `window-retest-summary.csv`.
+
 ### Audibility
 
 Mastering engineer's ears:
@@ -878,7 +902,7 @@ applied. Reasoning and statistics behind the 2026-12-17 results:
 - `CHAFF-SWEEP-2026-12-17.md`, `OTHER-METHODS-BENCHMARK-2026-12-17.md`,
   `PARAM-SWEEP-2026-12-17.md`, `WINDOW-BREAK-2026-12-17.md`,
   `sith-multiband-report-2026-12-17.md`, `PAYLOAD-FILL-2026-12-17.md`,
-  `GRAPHS-2026-12-17.md`
+  `GRAPHS-2026-12-17.md`, `WINDOW-RETEST-2026-12-17.md`
   — late 2026-12-17 adversary/capacity reports, with harnesses,
   raw results JSON, and frontier figures
 - `spec-2026-12-14.md`, `references.md`
