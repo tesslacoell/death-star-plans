@@ -628,6 +628,39 @@ Multiband chaff rows are series simulation validated at zero chaff,
 not real embeds; null/audibility for chaff rows is unmeasured.
 Keep multiband compensating chaff at zero.
 
+#### Filter-order sweep (multiband)
+
+Real perm+balance+floor0.02 embeds, 216-bit frame, width/FFT x
+bands 8/12 x Butterworth orders 2/4/6/8/10/12/16, 6 carriers.
+Classes per `STEALTH-SCORING-2026-12-17.md` (worst folded AUC,
+coverage S/W/A = 3/6 Partial, provisional). Full 28-config table:
+`FILTER-ORDER-2026-12-17.md`, data `filter-order-results.json` /
+`filter-order.csv`, graph `graphs/filter-order.png` (SVG beside it).
+
+The break is functional first: order 2 fails everywhere (0-2/6
+decode, null -11 to -31 dB); bands8 recovers at o4, width12 at o6,
+fft12 at o8, with non-monotonic 5/6 dips (width12-o8, fft8-o12).
+Above threshold, segment stealth is roughly flat in order (usable
+worst-folded S mostly 0.52-0.59; width8-o16 exception 0.610,
+Class D_p) and album-5 cells swing non-monotonically at n=6
+(5-of-6 resampling noise dominates any order trend). Null improves
+to the mid orders then plateaus; slot capacity falls slightly as
+order rises. Class counts: A_p 3/28, B_p 11/28, C_p 10/28, D_p 4/28,
+all A_p/B_p rows at 6/6 clean decode.
+
+| Family | Lowest 6/6 order | Best-SRI usable | S / W / A folded | Null med | Slot bits/min |
+|---|---|---|---|---:|---:|
+| width8 | o4 (B_p) | o4 B_p, SRI 83.2 | 0.539 / 0.528 / 0.702 | -46.3 dB | 491 |
+| width12 | o6 (A_p) | o12 A_p, SRI 45.7 | 0.531 / 0.556 / 0.610 | -49.3 dB | 664 |
+| fft8 | o4 (B_p) | o10 B_p, SRI 70.1 | 0.535 / 0.583 / 0.669 | -40.6 dB | 466 |
+| fft12 | o8 (A_p) | o8 A_p, SRI 47.9 | 0.545 / 0.556 / 0.614 | -42.3 dB | 682 |
+
+Order 12 is not a stealth optimum by itself: width12-o12 is the
+best measured point while fft12-o12 is C_p (album 0.756). Album
+cells here are sign-aware-logreg only, 5-of-6 resamples, folded
+inversions flagged in the report; no CNN/ABX/transfer cells.
+Quant16 survival is channel-shaped: fft8 4-6/6, width12 2-3/6.
+
 #### Sith + multiband combined
 
 Average track duration was 225.7 s (median 214.3 s). Combined-domain

@@ -208,6 +208,9 @@ six vector cells only.
 | Sith200 + FFT18 combined | 0.640 | 0.735 | — | 0.936 | — | 0.541 | **D_p** | 4/6 Partial | 26 B/track; 164.2 framed bits/min; 17/18 | Wrong geometry near chance does not rescue combined/album leak |
 | Sith200 + FFT36 combined | 0.714 | 0.824 | — | 0.987 | — | — | **E_p** | 3/6 Partial | 44 B/track; 241.1 framed bits/min; 15/18 | Album exposed |
 | Triple width+FFT+sith | 0.787 | 0.898 | — | 1.000 | — | — | **E_p** | 3/6 Partial | 44 B target; 0/18 all-arm decode | Functional failure as well as exposed |
+| width12-o12 filter-order | 0.531 | 0.556 | — | 0.610 | — | — | **A_p** | 3/6 Partial | 216-bit frame, 6/6 decode, slot 664 bits/min | Album folded from 0.390 inversion; full 28-config table in `FILTER-ORDER-2026-12-17.md` |
+| fft12-o8 filter-order | 0.545 | 0.556 | — | 0.614 | — | — | **A_p** | 3/6 Partial | 216-bit frame, 6/6 decode, slot 682 bits/min | Album folded from 0.386 inversion |
+| width12-o6 filter-order | 0.550 | 0.556 | — | 0.526 | — | — | **A_p** | 3/6 Partial | 216-bit frame, 6/6 decode, slot 688 bits/min | Lowest width12 order at 6/6 |
 | Randomized dyn37 | 0.562 | — | — | 0.656 | — | — | **B_p** | 2/6 Sparse | 111 B; 241.7 framed bits/min; 18/18 | Whole/max/transfer/geometry missing |
 | Randomized mb23 | 0.538 | — | — | 0.696 | — | — | **B_p** | 2/6 Sparse | 42 B; 117.3 framed bits/min; 6/6 | Six-carrier row; album noisier |
 | Win15 payload fill, 144 B | 0.525 | — | — | 0.622 | — | — | **A_p** | 2/6 Sparse | 144 B/track; 308.2 framed bits/min; fill 0.56; 18/18 | Best measured frontier point, but whole/max/transfer/geometry and ABX missing |
