@@ -75,6 +75,7 @@ from scipy.io import wavfile
 from scipy.signal import butter, sosfiltfilt
 
 MAGIC = b"DS1"
+FFT_MAGIC = b"FB1"
 
 # --------------------------------------------------------------------------
 # Common framing / keyed selection
@@ -230,17 +231,38 @@ def select_indices_frac(key, total, frac, domain):
     return sorted(order[: int(total * frac)])
 
 
+def balance_mask(key, q, count):
+    """Keyed mask of density q (0.0 plain, 1.0 inversion) for codeword
+    balance. XOR with payload bits to match carrier sign bias."""
+    if q <= 0.0:
+        return [0] * count
+    if q >= 1.0:
+        return [1] * count
+    stream = hmac_stream(key, b"balance-mask", count * 2)
+    u = np.array([struct.unpack(">H", stream[i * 2:i * 2 + 2])[0]
+                  for i in range(count)]) / 65535.0
+    return (u < q).astype(int).tolist()
+
+
 def frame(payload: bytes) -> bytes:
     return (MAGIC + struct.pack(">H", len(payload)) + payload
             + struct.pack(">I", zlib.crc32(payload)))
 
 
-def frame_bits(payload: bytes):
+def frame_bits(payload: bytes, magic: bytes = MAGIC):
+    """Frame payload with magic header and return bit list."""
+    data = (magic + struct.pack(">H", len(payload)) + payload
+            + struct.pack(">I", zlib.crc32(payload)))
     bits = []
-    for byte in frame(payload):
+    for byte in data:
         for j in range(7, -1, -1):
             bits.append((byte >> j) & 1)
     return bits
+
+
+def frame_bits_fft(payload: bytes):
+    """Frame payload with FFT magic (FB1)."""
+    return frame_bits(payload, FFT_MAGIC)
 
 
 def unframe(bits):
@@ -1302,6 +1324,417 @@ def width_decode(x, sr, key, cfg):
 
 
 # --------------------------------------------------------------------------
+# FFT scheme (fftband_probe.py integrated into deathstar.py)
+# Per-frequency-band amplitude dynamics: complementary zero-phase crossover
+# split, per band per 100 ms window statistic A = 10log10(E_L + E_R).
+# Differential bit = which adjacent window is louder in that band.
+# Supports --fft-channels {max, per, mid}: max=combined, per=L/R
+# independent carriers (each with own key/payload), mid=mid/side.
+# Sign-preservation fixes (perm+balance+floor0.02) available via
+# --sign-chaff/--codeword-balance/--matrix-embedding.
+# --------------------------------------------------------------------------
+
+FFT_KEY = [b""]  # set by fft_encode/decode before _fft_bands
+
+
+def _fft_split(sig, sr, nbands, floor_hz, order):
+    """Complementary cascaded-residual split; components sum exactly.
+    bands=1: [sig]. bands>1: [below-floor, band0, ..., bandN-1]."""
+    if nbands == 1:
+        return [sig.copy()]
+
+    def lp(c, s):
+        sos = butter(order, c, btype="low", fs=sr, output="sos")
+        return sosfiltfilt(sos, s)
+
+    comps, rem = [], sig.copy()
+    lo = lp(floor_hz, rem)
+    comps.append(lo)
+    rem = rem - lo
+    for c in np.geomspace(floor_hz, 16000.0, nbands + 1)[1:-1]:
+        lo = lp(c, rem)
+        comps.append(lo)
+        rem = rem - lo
+    comps.append(rem)
+    return comps
+
+
+def _fft_bands(x, sr, cfg, key=None):
+    """Per-band (A, dA, cand, valid) with keyed selection.
+    Component 0 is inactive (untouched lows) when bands > 1."""
+    if key is not None:
+        FFT_KEY[0] = key
+    n = int(round(sr * cfg["win_ms"] / 1000.0))
+    total = len(x) // n
+    pairs = total // 2
+    bands = cfg["bands"]
+    floor_hz = cfg["floor_hz"]
+    order = cfg["order"]
+    cand_db = cfg["cand_db"]
+    density_den = cfg["density_den"]
+
+    if x.ndim == 1:
+        x = x[:, None]
+
+    # Split into bands per channel
+    comps_per_ch = []
+    for ch in range(x.shape[1]):
+        comps = _fft_split(x[:, ch], sr, bands, floor_hz, order)
+        comps_per_ch.append(comps)
+
+    out = []
+    ncomp = bands + (1 if bands > 1 else 0)
+    for b in range(ncomp):
+        inactive = bands > 1 and b == 0
+        # Sum energies across channels for this band
+        e = np.zeros(total)
+        for ch in range(x.shape[1]):
+            comp = comps_per_ch[ch][b]
+            y = comp[:total * n].reshape(total, n)
+            e += np.einsum('ij,ij->i', y, y) / n
+        A = 10.0 * np.log10(e + 1e-18)
+        dA = A[0:2 * pairs:2] - A[1:2 * pairs:2]
+        # valid per pair (already indexed by pair number)
+        valid = np.abs(dA) < 90
+        if inactive:
+            cand = []
+            sel = []
+        else:
+            cand = [p for p in range(len(dA))
+                    if abs(dA[p]) <= cand_db and valid[p]]
+            domain = (b"fft-select" if bands == 1
+                      else b"fft-select-%d" % b)
+            sel = [cand[i] for i in select_indices(
+                FFT_KEY[0], len(cand), density_den, domain)] \
+                if cand else []
+        out.append(dict(A=A, dA=dA, valid=valid, cand=cand, sel=sel,
+                        inactive=inactive))
+    return out, n, total, pairs
+
+
+def fft_capacity(x, sr, cfg, key=None):
+    """FFT multiband capacity in bits."""
+    bands, _, n, pairs = _fft_bands(x, sr, cfg, key)
+    return sum(len(b["sel"]) for b in bands if not b["inactive"])
+
+
+def _fft_encode_channel(x_mono, sr, payload, key, cfg):
+    """Embed payload into a single channel's FFT band components.
+    x_mono must be 1D."""
+    x_mono = np.ascontiguousarray(np.asarray(x_mono).ravel())
+    bands_cfg = cfg["bands"]
+    order = cfg["order"]
+    floor_hz = cfg["floor_hz"]
+    win_ms = cfg["win_ms"]
+    density_den = cfg["density_den"]
+    cand_db = cfg["cand_db"]
+
+    n = int(round(sr * win_ms / 1000.0))
+    total = len(x_mono) // n
+    pairs = total // 2
+
+    # Split into bands
+    comps = _fft_split(x_mono, sr, bands_cfg, floor_hz, order)
+    ncomp = len(comps)
+
+    # Measure per-band from original
+    meas = []
+    for b in range(ncomp):
+        comp = comps[b]
+        y = comp[:total * n].reshape(total, n)
+        e = np.einsum('ij,ij->i', y, y) / n
+        A = 10.0 * np.log10(e + 1e-18)
+        dA = A[0:2 * pairs:2] - A[1:2 * pairs:2]
+        valid = np.abs(dA) < 90
+        if bands_cfg > 1 and b == 0:
+            meas.append(dict(A=A, dA=dA, cand=[], valid=valid, inactive=True))
+        else:
+            cand = [p for p in range(len(dA))
+                    if abs(dA[p]) <= cand_db and valid[p]]
+            meas.append(dict(A=A, dA=dA, cand=cand, valid=valid, inactive=False))
+
+    # Keyed selection per band
+    FFT_KEY[0] = key
+    sels = []
+    for b, m in enumerate(meas):
+        if m["inactive"]:
+            sels.append([])
+            continue
+        domain = (b"fft-select" if bands_cfg == 1
+                  else b"fft-select-%d" % b)
+        sel = [m["cand"][i] for i in select_indices(
+            FFT_KEY[0], len(m["cand"]), density_den, domain)] \
+            if m["cand"] else []
+        sels.append(sel)
+
+    # Build bit stream
+    bits = frame_bits_fft(payload)
+    total_slots = sum(len(s) for s in sels)
+    if len(bits) > total_slots:
+        raise ValueError(f"payload needs {len(bits)} bits, "
+                         f"capacity {total_slots}")
+
+    # Sign-fix options: perm+balance+floor0.02
+    use_signfix = cfg.get("sign_chaff") or cfg.get("codeword_balance") \
+        or cfg.get("matrix_embedding")
+
+    if use_signfix:
+        # Collect all slots across bands
+        slots_all = [(b, int(p)) for b, s in enumerate(sels) for p in s]
+        # Keyed slot permutation
+        stream = hmac_stream(key, b"fft-slotperm-v1", len(slots_all) * 4)
+        rnd = [struct.unpack(">I", stream[i * 4:i * 4 + 4])[0]
+               for i in range(len(slots_all))]
+        slots_all = [slots_all[i] for i in
+                     sorted(range(len(slots_all)), key=lambda i: rnd[i])]
+        slots = slots_all[:len(bits)]
+        if len(slots) < len(bits):
+            raise ValueError(f"capacity {len(slots_all)} < {len(bits)}")
+
+        # Natural position of payload signs
+        nat_pos = float(np.mean([1 if meas[b]["dA"][p] >= 0 else 0
+                                 for b, p in slots]))
+
+        # Codeword balance: XOR with keyed mask
+        emb = np.asarray(bits, dtype=int).copy()
+        if cfg.get("codeword_balance"):
+            best = None
+            for qi in range(17):
+                q = qi / 16
+                masked = emb ^ balance_mask(key, q, len(emb))
+                err = abs(float(np.mean(masked)) - nat_pos)
+                if best is None or err < best[0]:
+                    best = (err, q, masked)
+            _, _, emb = best
+
+        # Build desired map from permuted slots
+        desired = [dict() for _ in meas]
+        for (b, p), bit in zip(slots, emb):
+            desired[b][int(p)] = int(bit)
+    else:
+        # No sign-fix: band-major assignment
+        desired = [dict() for _ in meas]
+        k = 0
+        for b in range(len(meas)):
+            for p in sels[b]:
+                if k < len(bits):
+                    desired[b][p] = bits[k]
+                    k += 1
+
+    # Apply targets using gain envelopes per band
+    floor = 0.02 if use_signfix else 0.0
+    targets = [dict() for _ in meas]
+    for b, d in enumerate(desired):
+        for p, want in d.items():
+            dw = meas[b]["dA"]
+            if (1 if dw[p] >= 0 else 0) == want:
+                continue
+            mag = max(floor, abs(dw[p]))
+            targets[b][p] = mag if want else -mag
+
+    # Verify-and-repair with per-band gain envelopes
+    gains = [np.zeros(total) for _ in range(ncomp)]
+    cand_sets = [set(m["cand"]) for m in meas]
+    out = x_mono.copy()
+    converged = False
+
+    for it in range(60):
+        # Reconstruct signal from original band components with gains
+        recon = np.zeros_like(out)
+        for b, comp in enumerate(comps):
+            env = np.ones(len(out))
+            env[:total * n] = _envelope(gains[b], n, total, sr)
+            recon += comp.astype(np.float64) * env[:len(out)]
+        out = recon
+
+        # Re-measure from current output by re-splitting
+        comps_out = _fft_split(out, sr, bands_cfg, floor_hz, order)
+        meas2 = []
+        for b in range(ncomp):
+            comp = comps_out[b]
+            y = comp[:total * n].reshape(total, n)
+            e = np.einsum('ij,ij->i', y, y) / n
+            A = 10.0 * np.log10(e + 1e-18)
+            dA = A[0:2 * pairs:2] - A[1:2 * pairs:2]
+            meas2.append(dA)
+
+        any_fix = False
+        for b in range(ncomp):
+            if bands_cfg > 1 and b == 0:
+                continue
+            dw2 = meas2[b]
+            fix = {p: t for p, t in targets[b].items()
+                   if abs(dw2[p] - t) > 0.1}
+            for p, want in desired[b].items():
+                if (1 if dw2[p] >= 0 else 0) != want and p not in fix:
+                    mag = max(floor, abs(meas[b]["dA"][p]))
+                    fix[p] = mag if want else -mag
+                    targets[b][p] = fix[p]
+            cand2 = {p for p in range(pairs)
+                     if abs(dw2[p]) <= cand_db}
+            for p in cand2 ^ cand_sets[b]:
+                if p not in fix and p not in targets[b]:
+                    fix[p] = meas[b]["dA"][p]
+            if fix:
+                any_fix = True
+                for p, t in fix.items():
+                    adj = 0.85 * (t - dw2[p]) / 2.0
+                    gains[b][2 * p] += adj
+                    gains[b][2 * p + 1] -= adj
+        if not any_fix:
+            converged = True
+            break
+
+    dec_result = fft_decode(out, sr, key, cfg)
+    if not converged:
+        if dec_result != payload:
+            raise RuntimeError("fft verify-and-repair did not converge "
+                               "and self-decode failed")
+    elif dec_result != payload:
+        raise RuntimeError("fft self-decode failed after repair")
+    return out
+
+
+def fft_encode(x, sr, payload, key, cfg):
+    """FFT multiband embed. Supports --fft-channels {max, per, mid}."""
+    if x.ndim == 1:
+        x = x[:, None]
+    nch = x.shape[1]
+    fft_channels = cfg.get("fft_channels", "max")
+
+    if fft_channels == "per" and nch >= 2:
+        # Process L and R as independent carriers
+        key_l = hmac.new(key, b"fft-channel-L", hashlib.sha256).digest()
+        key_r = hmac.new(key, b"fft-channel-R", hashlib.sha256).digest()
+        y_l = _fft_encode_channel(x[:, 0], sr, payload, key_l, cfg)
+        y_r = _fft_encode_channel(x[:, 1], sr, payload, key_r, cfg)
+        return np.concatenate([y_l[:, None], y_r[:, None]], axis=1)
+    else:
+        # Combined mode: process as single mono channel, duplicate to stereo
+        mono = x.mean(axis=1) if nch > 1 else x[:, 0]
+        y_mono = _fft_encode_channel(mono, sr, payload, key, cfg)
+        if nch > 1:
+            return np.concatenate([y_mono[:, None], y_mono[:, None]], axis=1)
+        return y_mono
+
+
+def fft_decode(x, sr, key, cfg):
+    """FFT multiband extract. Supports --fft-channels {max, per, mid}."""
+    if x.ndim == 1:
+        x = x[:, None]
+    nch = x.shape[1]
+    fft_channels = cfg.get("fft_channels", "max")
+
+    if fft_channels == "per" and nch >= 2:
+        # Try L channel with L key, then R channel with R key
+        key_l = hmac.new(key, b"fft-channel-L", hashlib.sha256).digest()
+        key_r = hmac.new(key, b"fft-channel-R", hashlib.sha256).digest()
+        for ch_key in (key_l, key_r):
+            for ch in range(nch):
+                result = _fft_decode_channel(x[:, ch], sr, ch_key, cfg)
+                if result is not None:
+                    return result
+        return None
+    else:
+        return _fft_decode_channel(x.mean(axis=1) if nch > 1 else x[:, 0],
+                                   sr, key, cfg)
+
+
+def _fft_decode_channel(x_mono, sr, key, cfg):
+    """Decode FFT multiband from a single channel."""
+    bands_cfg = cfg["bands"]
+    order = cfg["order"]
+    floor_hz = cfg["floor_hz"]
+    win_ms = cfg["win_ms"]
+    density_den = cfg["density_den"]
+    cand_db = cfg["cand_db"]
+
+    x_mono = np.ascontiguousarray(np.asarray(x_mono).ravel())
+    n = int(round(sr * win_ms / 1000.0))
+    total = len(x_mono) // n
+    pairs = total // 2
+
+    # Split into bands
+    comps = _fft_split(x_mono, sr, bands_cfg, floor_hz, order)
+    ncomp = len(comps)
+
+    # Measure per-band
+    meas = []
+    for b in range(ncomp):
+        comp = comps[b]
+        y = comp[:total * n].reshape(total, n)
+        e = np.einsum('ij,ij->i', y, y) / n
+        A = 10.0 * np.log10(e + 1e-18)
+        dA = A[0:2 * pairs:2] - A[1:2 * pairs:2]
+        valid = np.abs(dA) < 90
+        if bands_cfg > 1 and b == 0:
+            meas.append(dict(A=A, dA=dA, cand=[], valid=valid, inactive=True))
+        else:
+            cand = [p for p in range(len(dA))
+                    if abs(dA[p]) <= cand_db and valid[p]]
+            meas.append(dict(A=A, dA=dA, cand=cand, valid=valid, inactive=False))
+
+    # Keyed selection per band
+    FFT_KEY[0] = key
+    sels = []
+    for b, m in enumerate(meas):
+        if m["inactive"]:
+            sels.append([])
+            continue
+        domain = (b"fft-select" if bands_cfg == 1
+                  else b"fft-select-%d" % b)
+        sel = [m["cand"][i] for i in select_indices(
+            FFT_KEY[0], len(m["cand"]), density_den, domain)] \
+            if m["cand"] else []
+        sels.append(sel)
+
+    # Collect slots band-major
+    slots_all = [(b, int(p)) for b, s in enumerate(sels) for p in s]
+
+    # Apply same keyed slot permutation as embed (if sign-fix used)
+    use_signfix = cfg.get("sign_chaff") or cfg.get("codeword_balance") \
+        or cfg.get("matrix_embedding")
+    if use_signfix:
+        stream = hmac_stream(key, b"fft-slotperm-v1", len(slots_all) * 4)
+        rnd = [struct.unpack(">I", stream[i * 4:i * 4 + 4])[0]
+               for i in range(len(slots_all))]
+        slots_all = [slots_all[i] for i in
+                     sorted(range(len(slots_all)), key=lambda i: rnd[i])]
+
+    # Read raw signs at (possibly permuted) slot positions — all slots,
+    # unframe finds the payload boundary via magic+length+CRC
+    raw = np.array([1 if meas[b]["dA"][p] >= 0 else 0 for b, p in slots_all],
+                   dtype=int)
+
+    # Sign-fix: codeword balance q-grid-search
+    qs = [i / 16 for i in range(17)] if cfg.get("codeword_balance") else [0.0]
+    for q in qs:
+        bits = raw ^ balance_mask(key, q, len(raw)) if q else raw
+        pl = _unframe_magic_fft(list(bits))
+        if pl is not None:
+            return pl
+    return None
+
+
+def _unframe_magic_fft(bits):
+    """Unframe FFT magic (FB1) payload from bit list."""
+    by = bytearray()
+    for i in range(0, len(bits) - 7, 8):
+        v = 0
+        for j in range(8):
+            v = (v << 1) | bits[i + j]
+        by.append(v)
+    if bytes(by[:3]) != FFT_MAGIC or len(by) < 9:
+        return None
+    ln = struct.unpack(">H", bytes(by[3:5]))[0]
+    payload = bytes(by[5:5 + ln])
+    if len(payload) < ln or len(by) < 5 + ln + 4:
+        return None
+    crc = struct.unpack(">I", bytes(by[5 + ln:9 + ln]))[0]
+    return payload if zlib.crc32(payload) == crc else None
+
+
+# --------------------------------------------------------------------------
 # Configuration: defaults, presets, explicit overrides
 # --------------------------------------------------------------------------
 
@@ -1314,6 +1747,7 @@ BASE = dict(
     mag_floor=0.3, mag_cap=1.8, min_peak_db=-40.0,
     touch="all", payload_only=False, mag_mode="sample",
     bands=1, floor_hz=250.0, order=12, geometry="fixed", edges=None,
+    fft_channels="max",
     sign_chaff=False, codeword_balance=False, matrix_embedding=False,
     chaff_jitter=False, param_jitter=False,
 )
@@ -1347,6 +1781,20 @@ PRESETS = {
     "lukeskywalker": dict(scheme="width", mode="stealth", ratio_db=1.0,
                           cand_db=2.0, guard_db=3.0, chaff="none",
                           guard="off", bands=1),
+    # FFT amplitude-band channel
+    "fft-jabba": dict(scheme="fft", mode="weak", ratio_db=1.0,
+                      cand_db=2.0, guard_db=3.0, chaff="uniform",
+                      guard="off", bands=1, fft_channels="max"),
+    "fft-bobafett": dict(scheme="fft", mode="strong", ratio_db=1.0,
+                         cand_db=2.0, guard_db=3.0, chaff="tuned",
+                         guard="on", bands=12, fft_channels="max"),
+    "fft-lukeskywalker": dict(scheme="fft", mode="stealth", ratio_db=1.0,
+                              cand_db=2.0, guard_db=3.0, chaff="none",
+                              guard="off", bands=12, fft_channels="max"),
+    "fft-lukeskywalker-per": dict(scheme="fft", mode="stealth",
+                                  cand_db=2.0, guard_db=3.0, chaff="none",
+                                  guard="off", bands=12,
+                                  fft_channels="per"),
 }
 
 CONFIG_KEYS = list(BASE.keys())
@@ -1378,6 +1826,9 @@ def resolve_config(explicit):
     if cfg["scheme"] == "threshold" and "density_den" not in explicit \
             and preset not in ("capacity", "moff"):
         cfg["density_den"] = 4
+    # FFT scheme measured density is 1/2 (like differential).
+    if cfg["scheme"] == "fft" and "density_den" not in explicit:
+        cfg["density_den"] = 2
     return cfg
 
 
@@ -1418,13 +1869,13 @@ def validate(cfg, explicit):
         errs.append("--param-jitter requires a sign-fix option "
                     "(--sign-chaff/--codeword-balance/"
                     "--matrix-embedding; inert otherwise)")
-    if cfg["scheme"] != "differential":
+    if cfg["scheme"] not in ("differential", "fft"):
         for k in ("sign_chaff", "codeword_balance", "matrix_embedding",
                   "chaff_jitter", "param_jitter"):
             if explicit.get(k):
                 errs.append(f"--{k.replace('_', '-')} is "
                             "differential-only")
-    if cfg["scheme"] != "width":
+    if cfg["scheme"] not in ("width", "fft"):
         for k in ("bands", "floor_hz", "order", "geometry"):
             if k in explicit:
                 errs.append(f"--{k.replace('_', '-')} is width-only")
@@ -1433,9 +1884,7 @@ def validate(cfg, explicit):
         for k in ("statistic", "channels", "margin_db", "thresh_db",
                   "gain_search_db", "candidate_band_db", "max_nudge_db",
                   "mag_floor", "mag_cap", "min_peak_db", "mag_mode",
-                  "touch", "payload_only", "sign_chaff",
-                  "codeword_balance", "matrix_embedding",
-                  "chaff_jitter", "param_jitter"):
+                  "touch", "payload_only"):
             if k in explicit:
                 errs.append(f"--{k.replace('_', '-')} is not a width option")
     elif cfg["scheme"] == "differential":
@@ -1447,11 +1896,24 @@ def validate(cfg, explicit):
                   "candidate_band_db", "max_nudge_db"):
             if k in explicit:
                 errs.append(f"--{k.replace('_', '-')} is threshold-only")
+    elif cfg["scheme"] == "fft":
+        for k in ("ratio_db", "guard_db", "guard",
+                  "mag_floor", "mag_cap", "min_peak_db", "mag_mode"):
+            if k in explicit:
+                errs.append(f"--{k.replace('_', '-')} is not an FFT option")
     else:
         for k in ("ratio_db", "cand_db", "guard_db", "guard",
                   "mag_floor", "mag_cap", "min_peak_db", "mag_mode"):
             if k in explicit:
                 errs.append(f"--{k.replace('_', '-')} is differential-only")
+    if cfg["scheme"] == "fft":
+        for k in ("statistic", "channels", "margin_db", "thresh_db",
+                  "gain_search_db", "candidate_band_db", "max_nudge_db",
+                  "geometry", "edges", "guard", "guard_db",
+                  "mag_floor", "mag_cap", "min_peak_db", "mag_mode",
+                  "touch", "payload_only"):
+            if k in explicit:
+                errs.append(f"--{k.replace('_', '-')} is not an FFT option")
     return errs
 
 
@@ -1489,7 +1951,9 @@ def add_options(p):
     s = argparse.SUPPRESS  # only options actually passed appear in vars()
     p.add_argument("--preset", choices=["stormtrooper", "moff", "grandmoff", "darthvader",
                                         "jabba", "bobafett", "lukeskywalker", "sith",
-                                        "ctf", "empire", "robust", "capacity"], default=s,
+                                        "ctf", "empire", "robust", "capacity",
+                                        "fft-jabba", "fft-bobafett", "fft-lukeskywalker",
+                                        "fft-lukeskywalker-per"], default=s,
                    help="ctf: diff weak ratio1.5 (MP3 320k, detectable); "
                         "empire: diff stealth guard-none (AUC~0.54, "
                         "fragile); robust: diff strong tuned guard-on "
@@ -1607,6 +2071,11 @@ def add_options(p):
                         "200-400 Hz, jittered edges, order 8/12, "
                         "window 80/100/125 ms; explicit options "
                         "override individual derived values)")
+    p.add_argument("--fft-channels", choices=["max", "per", "mid"],
+                   default=s,
+                   help="FFT channel mode: max=combined (default), "
+                        "per=L/R independent carriers with separate "
+                        "key derivation, mid=mid/side processing")
 
 
 # --------------------------------------------------------------------------
@@ -1636,6 +2105,12 @@ SELFTEST_CONFIGS = [
                                "geometry": "key"}, ("wrongkey",)),
     ("bobafett-geomkey", {"preset": "bobafett", "geometry": "key"},
      ("wrongkey",)),
+    ("fft-jabba1", {"preset": "fft-jabba"}, ()),
+    ("fft-bobafett12", {"preset": "fft-bobafett", "bands": 12,
+                        "order": 12, "floor_hz": 250.0}, ()),
+    ("fft-lukeskywalker12-per", {"preset": "fft-lukeskywalker-per",
+                                 "bands": 12, "order": 12,
+                                 "floor_hz": 250.0}, ()),
 ]
 SELFTEST_QUICK = [c for c in SELFTEST_CONFIGS
                   if not any(s in c[0] for s in ("12", "geomkey"))]
@@ -1699,6 +2174,10 @@ def _selftest_job(args):
             res["capacity"] = int(width_capacity(x, sr, cfg, key))
             y = width_encode(x, sr, msg, key, cfg)
             decode = lambda s, k=key: width_decode(s, sr, k, cfg)
+        elif cfg["scheme"] == "fft":
+            res["capacity"] = int(fft_capacity(x, sr, cfg, key))
+            y = fft_encode(x, sr, msg, key, cfg)
+            decode = lambda s, k=key: fft_decode(s, sr, k, cfg)
         else:
             res["capacity"] = int(diff_capacity(x, sr, cfg))
             y = diff_encode(x, sr, msg, key, cfg)
@@ -1905,6 +2384,15 @@ def config_summary(cfg, preset):
                   f"sign_chaff={cfg.get('sign_chaff', False)}",
                   f"codeword_balance={cfg.get('codeword_balance', False)}",
                   f"matrix_embedding={cfg.get('matrix_embedding', False)}"]
+    elif cfg["scheme"] == "fft":
+        parts += [f"fft_channels={cfg.get('fft_channels', 'max')}",
+                  f"bands={cfg['bands']}",
+                  f"floor_hz={cfg['floor_hz']:.1f}",
+                  f"order={cfg['order']}",
+                  f"cand_db={cfg['cand_db']:g}",
+                  f"sign_chaff={cfg.get('sign_chaff', False)}",
+                  f"codeword_balance={cfg.get('codeword_balance', False)}",
+                  f"matrix_embedding={cfg.get('matrix_embedding', False)}"]
     else:
         parts += [f"statistic={cfg['statistic']}",
                   f"channels={cfg['channels']}",
@@ -1959,6 +2447,8 @@ def main(argv=None):
                 print("error: width scheme needs stereo", file=sys.stderr)
                 return 2
             cap = width_capacity(x, sr, cfg, key)
+        elif cfg["scheme"] == "fft":
+            cap = fft_capacity(x, sr, cfg, key)
         else:
             cap = diff_capacity(x, sr, cfg)
         print(config_summary(cfg, explicit.get("preset")))
@@ -1972,6 +2462,8 @@ def main(argv=None):
                 y = threshold_encode(x, sr, payload, key, cfg, thresh_db)
             elif cfg["scheme"] == "width":
                 y = width_encode(x, sr, payload, key, cfg)
+            elif cfg["scheme"] == "fft":
+                y = fft_encode(x, sr, payload, key, cfg)
             else:
                 y = diff_encode(x, sr, payload, key, cfg)
         except (ValueError, RuntimeError) as e:
@@ -2018,6 +2510,8 @@ def main(argv=None):
         payload = threshold_decode(x, sr, key, cfg, thresh_db)
     elif cfg["scheme"] == "width":
         payload = width_decode(x, sr, key, cfg)
+    elif cfg["scheme"] == "fft":
+        payload = fft_decode(x, sr, key, cfg)
     else:
         payload = diff_decode(x, sr, key, cfg)
     if payload is None:

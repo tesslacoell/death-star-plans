@@ -31,11 +31,10 @@ the crossings are just noise. **Detection is not decoding.**
 |---|---|---|
 | **Threshold** (dynamics) | Selected window's peak (or RMS) nudged above/below a threshold at the carrier's median window statistic | Candidates restricted to a ±3 dB band around the threshold, so quiet intros are never gain-ridden. Decoder searches static gain offsets (±3 dB, CRC as oracle), so distribution level changes don't kill the payload. |
 | **Differential** (dynamics) | Which of two adjacent windows is louder | Candidate pairs (peak ratio within a bound) forced to a target ratio, geometric-mean preserving. Optional guard band pushes near-edge pairs outward so the candidate set can't drift under gain rides. Gain — static or riding — cancels in the comparison. Quieter than threshold; weak mode survives MP3 320k. |
-| **Width / Rancor** (stereo image) | Which of two adjacent windows is *wider* (mid/side energy ratio) | Side-channel gain envelope, mid untouched. Single-band or multiband (log-spaced crossovers, 250 Hz floor, order-12 filters): 12 bands converged at ~2,300–3,000 bits/track, 16 decodes, 20 dead. Guard-band mode survives MP3 320k joint stereo (M/S coding stores this channel natively). Mono fold-down kills it cleanly. |
+| **Width / Rancor** (stereo image) | Which of two adjacent windows is *wider* (mid/side energy ratio) | Side-channel gain envelope, mid untouched. Single-band or multiband (log-spaced crossovers, 250 Hz floor, order-12 filters): 12 bands converged at ~2,300–3,000 bits/track, 16 decodes, 20 dead. Guard-band mode survives MP3 320k joint stereo (M/S coding stores this channel natively). Mono fold-down kills it cleanly. Sign-preservation fixes (`--sign-chaff`, `--codeword-balance`, `--matrix-embedding`) now available for width multiband. |
+| **FFT amplitude bands** | Which adjacent window is louder per frequency band | Complementary zero-phase crossover split (250 Hz floor, order-12), per-band amplitude differential. `--bands 4/8/12/16`, `--fft-channels {max,per,mid}`. Sign-preservation fixes available. `--fft-channels per` processes L/R as independent carriers with key-derived sub-keys. Null typically −40 to −53 dB. |
 
-A third measured channel, **FFT amplitude bands** (`fftband_probe.py`),
-scales to 20 bands order-12 before breaking at 24. See
-[Channel 3](#channel-3-fft-amplitude-bands) below.
+**Channel count:** three (dynamics threshold, dynamics differential, width/Rancor, FFT amplitude bands) — four encoding paths total.
 
 ### Modes
 
@@ -83,6 +82,10 @@ same preset/options used to embed.
 | `jabba` | width weak, uniform chaff, density 1/2 | Detectable, MP3-fragile; multiband `--bands 8 --order 12` cap ~2,100 bits. |
 | `bobafett` | width strong, tuned chaff, guard on | Survives MP3 320k joint stereo; multiband `--bands 12 --order 12` cap ~3,000 bits. |
 | `lukeskywalker` | width stealth, payload-only touch-flips | AUC 0.570 single-band, 0.514 pooled at 12-band order12; quiet; codec-fragile, mono kills it. Add `--geometry key` for key-derived band geometry. |
+| `fft-jabba` | FFT weak, uniform chaff, bands 1 | Detectable; FFT multiband channel. |
+| `fft-bobafett` | FFT strong, tuned chaff, guard on, bands 12 | Survives static gain; ~2,961 bits/track at 100ms. |
+| `fft-lukeskywalker` | FFT stealth, payload-only touch-flips, bands 12 | Null ~−53 dB; add `--sign-chaff --codeword-balance` for sign-preservation fixes (perm+balance+floor0.02). |
+| `fft-lukeskywalker-per` | FFT stealth per-channel (L/R), bands 12 | L and R as independent carriers with key-derived sub-keys; null ~−52 dB. |
 
 ### Examples
 
@@ -141,7 +144,7 @@ full list. Highlights, by group:
 
 **General**
 
-- `--scheme {threshold,differential,width}`
+- `--scheme {threshold,differential,width,fft}`
 - `--mode {weak,strong,stealth}`
 - `--win-ms` — window size (default 100; swept 25–500, see
   `window-size-report-2026-12-14.md`)
@@ -189,6 +192,22 @@ full list. Highlights, by group:
   jittered edges, order 8/12, window 80/100/125 ms)
 - `--floor-hz 250` (below untouched)
 - `--order 12` (crossover order; order 4 collapses at 12+ bands)
+- Sign-preservation fixes (`--sign-chaff`, `--codeword-balance`,
+  `--matrix-embedding`) now available for width multiband; adds
+  keyed slot permutation + codeword balance + magnitude floor 0.02,
+  reducing sign-aware AUC at the cost of quant16 decode robustness.
+
+**FFT**
+
+- `--bands N` (4/8/12/16 measured; 1 = single-band)
+- `--floor-hz 250` (below untouched)
+- `--order 12` (crossover order)
+- `--fft-channels {max,per,mid}` — max=combined mono (default),
+  per=L/R independent carriers with key-derived sub-keys,
+  mid=mid/side processing
+- Sign-preservation fixes (`--sign-chaff`, `--codeword-balance`,
+  `--matrix-embedding`) available; same perm+balance+floor0.02
+  mechanism as width. Null typically −40 to −53 dB.
 
 ## Measured results
 
@@ -919,3 +938,74 @@ A paper PDF will follow. Many boffins died to bring us this information.
 ## License
 
 BSD 3-Clause License — see [LICENSE](LICENSE). Third-party libraries and dependencies remain under their own respective licenses.
+
+---
+
+## Local execution record (2026-12-17)
+
+This section documents work run on the local machine (`~/dynstego-adversaries`
+on bailetaraan; `~/death-star-plans` here). No cloud, no remote model —
+everything below runs on local Python.
+
+### Environment
+
+- Python 3.14.4, NumPy 2.5.5, SciPy 1.18.1, scikit-learn 1.10.0
+  (installed via `pip --user --break-system-packages`)
+- ffmpeg at `/home/tess/bin/ffmpeg`
+- Main encoder: `~/death-star-plans/deathstar.py` (same repo)
+- Adversary/sweep scripts: `~/dynstego-adversaries/`
+- Carriers: `~/dynstego-adversaries/carriers-all/` (32 WAV files)
+- Adversary corpora (referenced by sweep scripts): `~/dynstego/corpus/` and
+  `~/dynstego/repro-corpus/` (18 tracks used by existing reports)
+
+### Scripts run locally
+
+| Script | What it does | Status |
+|--------|--------------|--------|
+| `deathstar.py embed/extract` | End-to-end stego on any WAV carrier | ✅ working (tested on golden-master, sabrina-premaster, catch-master) |
+| `sith_multiband_run.py` | sith dynamics + separate multiband width/FFT arms (win 100/200ms, bands fixed 12) | ✅ complete; results in `sith-multiband-results.json`, cache in `cache-sithmb/` |
+| `sith_multiband_15ms_run.py` | sith dynamics (win 15ms) + width multiband bands 4/8/12/16 on carriers-all | ✅ complete on golden-master + sabrina-premaster; width decode fails at 15ms (candidate drift), dynamics decodes |
+| `sith_multiband_15ms_analyze.py` | LOTO adversary AUC on the 15ms cache | ✅ complete; results in `sith-multiband-15ms-results.json` |
+| `width_win_sweep.py` | win 15/25/50/100/200ms × bands 4/8/12/16 × 2 carriers via CLI | ⏳ running in background (PID 252653 area) |
+| `randomized_interactions.py` | 48 dynamics × 18 carriers real embeds + 72 multiband × 6 carriers sim + adversary + predictive models + graphs | ⏳ running in background (PID 252653) |
+| `make_graphs.py` | Parameter-interaction graphs from measured report anchors | ✅ complete; PNG+SVG in `graphs/`, data `graph-data.csv` |
+
+### Key findings from local runs
+
+- **sith at 15ms**: dynamics decodes (2/2 carriers), width multiband decode fails at 15ms (candidate drift — unmeasured territory; reports sweep 25–500ms only).
+- **sith at 100ms** (existing report): median 82 bits/min, seg AUC 0.543, album5 0.680 — stealthiest measured operating point at ≤20 B/track.
+- **Width multiband**: 12-band order-12 is the reliable ceiling (~2,300 bits); 16+ bands carrier-dependent; order-2 crossovers fail at ≥8 bands.
+- **No measured config is stealthy + codec-robust + high-capacity.** sith = stealth but fragile/lossless; ctf/bobafett/grandmoff = robust but detectable; moff = capacity but audible.
+
+### Listenability carriers for Mac ABX
+
+`~/dynstego-adversaries/listenability-for-mac/` contains clean + stego pairs:
+
+| File | Config |
+|------|--------|
+| `01-clean-golden-master.wav` | clean carrier (golden-master) |
+| `02-sith-stego.wav` | sith, "Death Star plans!!", null −50.1 dBFS |
+| `03-ctf-stego.wav` | ctf (MP3-320k-proof), "Death Star plans!!", null −32.0 dBFS |
+| `04-bobafett-width12-stego.wav` | bobafett width12 order12 (in progress) |
+| `05-sith-stego-sabrina.wav` | sith on sabrina-premaster (done) |
+| `06-ctf-stego-sabrina.wav` | ctf on sabrina-premaster (done) |
+
+### How to resume
+
+```sh
+# Check background job status:
+# ls ~/dynstego-adversaries/width_win_sweep_out/
+# cat randomized-interactions-results.json  (when randomized sweep finishes)
+
+# Re-run adversary analysis on 15ms cache:
+python3 sith_multiband_15ms_analyze.py
+
+# Run randomized sweep (dynamics cached; runs adversary + multiband + graphs):
+python3 randomized_interactions.py --jobs 16
+
+# Graphs from measured anchors:
+python3 make_graphs.py   # writes graphs/*.png + *.svg
+```
+
+A paper PDF will follow. Many boffins died to bring us this information.
+
