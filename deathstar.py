@@ -1610,11 +1610,13 @@ def fft_encode(x, sr, payload, key, cfg):
         y_r = _fft_encode_channel(x[:, 1], sr, payload, key_r, cfg)
         return np.concatenate([y_l[:, None], y_r[:, None]], axis=1)
     else:
-        # Combined mode: process as single mono channel, duplicate to stereo
+        # Combined/mid mode: encode the mono/mid signal, then add only
+        # the embed delta to every channel. This preserves the side
+        # signal exactly; duplicating y_mono would destroy stereo.
         mono = x.mean(axis=1) if nch > 1 else x[:, 0]
         y_mono = _fft_encode_channel(mono, sr, payload, key, cfg)
         if nch > 1:
-            return np.concatenate([y_mono[:, None], y_mono[:, None]], axis=1)
+            return x + (y_mono - mono)[:, None]
         return y_mono
 
 
