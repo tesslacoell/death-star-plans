@@ -256,3 +256,7 @@ carrier-scoped.
 
 The math is reproducible as *shape + local equation*: within-scheme framed-rate curves predict segment AUC to ±0.01 and album to ±0.03–0.06. It is not reproducible as a universal profile predictor: across randomized parameters, album PI90 ≈ ±0.17 and exact-class accuracy ≤51%. Screen with equations, certify by measurement.
 
+
+## Prospective validation (2026-12-18)
+
+Equations/SD above were locked before measuring win15 darthvader/fix32/sith at 36/72/144/216 B on 6 held-out corpus carriers (fitting used 18 confirm+repro carriers). Segment MAE 0.013 AUC, coverage 5/12 within +/-1 SD and 7/12 within +/-2 SD. Album-5 MAE 0.097 AUC, coverage 2/11 within +/-1 SD and 3/11 within +/-2 SD, measured above prediction in 9/11 cells; exact seg+album class 2/12. The fitted shapes screen; the LOO SD bands do not transfer across carrier sets/protocol (album-5 was 5-of-6 here vs 5-of-18 in fitting). Prospective album SD ~0.10 AUC. Full report: PROSPECTIVE-VALIDATION-2026-12-18.md, graph graphs/prospective-pred-vs-meas.png.

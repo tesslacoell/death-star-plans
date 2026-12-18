@@ -775,6 +775,17 @@ Graphs: `graphs/percarrier-curves.png`,
 `graphs/percarrier-pred-vs-meas.png`,
 `graphs/percarrier-residual-sd.png`.
 
+
+Prospective test (2026-12-18): equations/SD locked before measuring
+win15 darthvader/fix32/sith at 36-216 B on 6 held-out corpus
+carriers. Segment MAE 0.013 AUC, but SD coverage failed:
+5/12 within +/-1 SD segment, 2/11 album; album MAE 0.097,
+measured above prediction in 9/11 cells; exact class 2/12.
+LOO SD bands do not transfer across carrier sets (album-5 here
+was 5-of-6 resampling vs 5-of-18 in fitting). Equations screen,
+measurements certify; prospective album SD is ~0.10 AUC, not
+0.022-0.036. Full report: PROSPECTIVE-VALIDATION-2026-12-18.md, graph graphs/prospective-pred-vs-meas.png.
+
 #### Randomized interaction sweep
 
 120 randomized configurations (48 dynamics, 72 multiband); 98 usable for

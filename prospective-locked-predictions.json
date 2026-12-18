@@ -1,0 +1,218 @@
+{
+ "locked_utc": "2026-12-18T07:20:36.689240+00:00",
+ "protocol": "Prospective validation. Equations/coefficients/SD locked BEFORE any embed/adversary measurement on held-out corpus carriers. No refit before scoring.",
+ "held_out_carriers": [
+  "digitalghost-master",
+  "golden-master",
+  "innocente-master",
+  "more-master",
+  "nightclub-premaster",
+  "sabrina-premaster"
+ ],
+ "carrier_durations_s": {
+  "digitalghost-master": 145.92,
+  "golden-master": 202.5,
+  "innocente-master": 389.3333333333333,
+  "more-master": 176.55172335600906,
+  "nightclub-premaster": 215.51022675736962,
+  "sabrina-premaster": 248.2285941043084
+ },
+ "median_duration_s": 209.00511337868483,
+ "fitting_carriers_note": "win15-fill/parabolic fitting used confirm+repro 18 carriers; corpus 6 not in that fitting set. Task suggested repro/confirm, but those were fitting carriers, so corpus used as genuinely held-out.",
+ "equations": {
+  "darthvader": {
+   "seg": {
+    "form": "quadratic",
+    "coef": [
+     -2.50737e-07,
+     0.000260795,
+     0.492321
+    ],
+    "sd_loo": 0.003
+   },
+   "album": {
+    "form": "power",
+    "a": 0.00762516,
+    "b": 0.566592,
+    "sd_loo": 0.022
+   }
+  },
+  "fix32": {
+   "seg": {
+    "form": "power",
+    "a": 0.000647749,
+    "b": 0.716808,
+    "sd_loo": 0.005
+   },
+   "album": {
+    "form": "power",
+    "a": 0.00922392,
+    "b": 0.508053,
+    "sd_loo": 0.036
+   }
+  },
+  "sith": {
+   "seg": {
+    "form": "power",
+    "a": 3.245864474928468e-05,
+    "b": 1.1867926544553509,
+    "sd_locked": 0.01,
+    "note": "fit pre-lock to payload-fill win15 36/72/144 aggregate points; SD inflated from rmse 0.0034 for n=3"
+   },
+   "album": {
+    "form": "power",
+    "a": 0.006680101646347171,
+    "b": 0.5179961860550732,
+    "sd_locked": 0.03,
+    "note": "fit pre-lock to payload-fill win15 points; SD inflated from rmse 0.0095"
+   }
+  }
+ },
+ "predictions": [
+  {
+   "scheme": "darthvader",
+   "payload_bytes": 36,
+   "framed_bits": 360,
+   "framed_bits_per_min_at_median_duration": 103.34675382254477,
+   "pred_segment_auc": 0.5165953072152617,
+   "sd_segment": 0.003,
+   "pred_album5_auc": 0.6055682776338207,
+   "sd_album": 0.022,
+   "pred_class_seg_album": "A_p(seg+album)",
+   "extrapolation": false
+  },
+  {
+   "scheme": "darthvader",
+   "payload_bytes": 72,
+   "framed_bits": 648,
+   "framed_bits_per_min_at_median_duration": 186.0241568805806,
+   "pred_segment_auc": 0.5321584193825112,
+   "sd_segment": 0.003,
+   "pred_album5_auc": 0.6472884850545185,
+   "sd_album": 0.022,
+   "pred_class_seg_album": "A_p(seg+album)",
+   "extrapolation": false
+  },
+  {
+   "scheme": "darthvader",
+   "payload_bytes": 144,
+   "framed_bits": 1224,
+   "framed_bits_per_min_at_median_duration": 351.37896299665226,
+   "pred_segment_auc": 0.5530010874371171,
+   "sd_segment": 0.003,
+   "pred_album5_auc": 0.711186006873104,
+   "sd_album": 0.022,
+   "pred_class_seg_album": "B_p(seg+album)",
+   "extrapolation": false
+  },
+  {
+   "scheme": "darthvader",
+   "payload_bytes": 216,
+   "framed_bits": 1800,
+   "framed_bits_per_min_at_median_duration": 516.7337691127238,
+   "pred_segment_auc": 0.5601323471185321,
+   "sd_segment": 0.003,
+   "pred_album5_auc": 0.7627630224419764,
+   "sd_album": 0.022,
+   "pred_class_seg_album": "C_p(seg+album)",
+   "extrapolation": false
+  },
+  {
+   "scheme": "fix32",
+   "payload_bytes": 36,
+   "framed_bits": 360,
+   "framed_bits_per_min_at_median_duration": 103.34675382254477,
+   "pred_segment_auc": 0.5179999309998395,
+   "sd_segment": 0.005,
+   "pred_album5_auc": 0.5973385964947393,
+   "sd_album": 0.036,
+   "pred_class_seg_album": "A_p(seg+album)",
+   "extrapolation": false
+  },
+  {
+   "scheme": "fix32",
+   "payload_bytes": 72,
+   "framed_bits": 648,
+   "framed_bits_per_min_at_median_duration": 186.0241568805806,
+   "pred_segment_auc": 0.5274316678850114,
+   "sd_segment": 0.005,
+   "pred_album5_auc": 0.6312130534313409,
+   "sd_album": 0.036,
+   "pred_class_seg_album": "A_p(seg+album)",
+   "extrapolation": false
+  },
+  {
+   "scheme": "fix32",
+   "payload_bytes": 144,
+   "framed_bits": 1224,
+   "framed_bits_per_min_at_median_duration": 351.37896299665226,
+   "pred_segment_auc": 0.5432752095845558,
+   "sd_segment": 0.005,
+   "pred_album5_auc": 0.6812610695186521,
+   "sd_album": 0.036,
+   "pred_class_seg_album": "B_p(seg+album)",
+   "extrapolation": false
+  },
+  {
+   "scheme": "fix32",
+   "payload_bytes": 216,
+   "framed_bits": 1800,
+   "framed_bits_per_min_at_median_duration": 516.7337691127238,
+   "pred_segment_auc": 0.557055580868272,
+   "sd_segment": 0.005,
+   "pred_album5_auc": 0.720495072002076,
+   "sd_album": 0.036,
+   "pred_class_seg_album": "B_p(seg+album)",
+   "extrapolation": false
+  },
+  {
+   "scheme": "sith",
+   "payload_bytes": 36,
+   "framed_bits": 360,
+   "framed_bits_per_min_at_median_duration": 103.34675382254477,
+   "pred_segment_auc": 0.507977798741346,
+   "sd_segment": 0.01,
+   "pred_album5_auc": 0.5738212086455657,
+   "sd_album": 0.03,
+   "pred_class_seg_album": "A_p(seg+album)",
+   "extrapolation": false
+  },
+  {
+   "scheme": "sith",
+   "payload_bytes": 72,
+   "framed_bits": 648,
+   "framed_bits_per_min_at_median_duration": 186.0241568805806,
+   "pred_segment_auc": 0.5160264971245598,
+   "sd_segment": 0.01,
+   "pred_album5_auc": 0.6000947583661134,
+   "sd_album": 0.03,
+   "pred_class_seg_album": "A_p(seg+album)",
+   "extrapolation": false
+  },
+  {
+   "scheme": "sith",
+   "payload_bytes": 144,
+   "framed_bits": 1224,
+   "framed_bits_per_min_at_median_duration": 351.37896299665226,
+   "pred_segment_auc": 0.5340908908945446,
+   "sd_segment": 0.01,
+   "pred_album5_auc": 0.6391506384965515,
+   "sd_album": 0.03,
+   "pred_class_seg_album": "A_p(seg+album)",
+   "extrapolation": false
+  },
+  {
+   "scheme": "sith",
+   "payload_bytes": 216,
+   "framed_bits": 1800,
+   "framed_bits_per_min_at_median_duration": 516.7337691127238,
+   "pred_segment_auc": 0.5538785057772616,
+   "sd_segment": 0.01,
+   "pred_album5_auc": 0.6699201754631602,
+   "sd_album": 0.03,
+   "pred_class_seg_album": "B_p(seg+album)",
+   "extrapolation": true
+  }
+ ],
+ "scoring": "z=(measured-predicted)/SD; coverage within 1SD (expect ~68%) and 2SD (~95%); class from seg+album gates A s<=.55,a<=.65 B s<=.60,a<=.75 C s<=.60 else D/E; full vector class reported separately if measured."
+}

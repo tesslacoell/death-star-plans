@@ -537,6 +537,14 @@ could have misled, during the inquiry:
     68.0%/95.9% within 1/2 SD. Aggregate precision does not
     transfer to a single file.
 
+    Prospective lock-and-measure test (2026-12-18, held-out
+    corpus carriers, win15 darthvader/fix32/sith 36-216 B):
+    segment MAE 0.013 AUC but SD coverage 5/12 within +/-1 SD;
+    album MAE 0.097, coverage 2/11 within +/-1 SD, exact class
+    2/12. LOO SD bands are fitting-set-scoped and must be
+    inflated by carrier-set/protocol variance before prospective
+    use (PROSPECTIVE-VALIDATION-2026-12-18.md).
+
 14. **Square-root-law shape, measured coefficients.** The
     AUC-vs-framed-rate equations are read against prior theory,
     not as isolated curve fits: Ker (2006) on batch steganography
