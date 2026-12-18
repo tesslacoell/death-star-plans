@@ -511,6 +511,29 @@ data-rich CNN adversary remain unmeasured. Capacity message:
 fix32 stereo, excerpt-scoped adversary only. Robust message:
 stormtrooper/bobafett/grandmoff class, detectable by design.
 
+### Stealth scoring
+
+Stealth is scored by the worst measured adversary, never by average AUC.
+Each configuration gets a folded-AUC vector
+`V=(segment, whole-track, max-segment, album-5, transfer, unknown-geometry)`;
+AUC below 0.50 is folded (`AUC*=max(AUC,1-AUC)`) because systematic
+inversion is signal. Normalized risk is `r_i=(2*AUC*_i-1)/b_i` with
+Class B budgets segment 0.60, whole/max/transfer/geometry 0.65, album 0.75;
+composite `SRI=100*max(r_i)+5*mean(min(r_i,2))`, lower better, with the mean
+only as a tie-break. Classes: **A** album-stealth, **B** tolerable stealth,
+**C** excerpt-stealth/album-exposed, **D** detectable, **E** exposed.
+Missing cells make the class provisional (`A_p`, `B_p`, ...); capacity is
+reported as framed capacity-at-class, and null/ABX audibility stays separate.
+
+Examples: sith stereo baseline is **Class B, Complete coverage** at
+~18 B/track (album 0.732 is binding); win15 at 144 B is **Class A_p** on
+measured segment/album cells (0.525/0.622, 308.2 framed bits/min) but
+whole/max/transfer/geometry and ABX are missing; fix32 is **Class C_p**
+(excerpt-stealthy, album 0.821); sith+FFT18 combined is **Class D_p**
+(segment 0.640, album 0.936). Full formula, gates, coverage rules,
+capacity-at-class, and classification of reported variants:
+`STEALTH-SCORING-2026-12-17.md`.
+
 ### Findings table (2026-12-17, updated)
 
 This is the readable summary table. AUC 0.50 is chance. Segment AUC
