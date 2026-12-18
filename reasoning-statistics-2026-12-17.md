@@ -863,10 +863,19 @@ improve measured AUC/null: win50 579 bits, 168.6 bits/min,
 segment 0.517–0.533, album 0.550–0.651; win25 1,288 bits,
 333.2 bits/min, segment 0.502–0.523, album 0.503–0.618; win15
 2,174 bits, 543.8 bits/min, segment 0.500–0.514, album
-0.495–0.550. This is slot capacity at fixed framed payload
-(54.4 framed bits/min), not filled stealth capacity. Payload-fill
-stealth at those windows remains the measurement that decides
-usable capacity.
+0.0.495–0.550. That was slot capacity at fixed framed payload
+(54.4 framed bits/min). Payload fill was then measured
+directly: segment AUC never exceeded 0.544 in the
+win7.5–win35 × 18–144 B grid; album-5 aggregation was the
+break. Win15-144B was the cleanest frontier point (18/18
+decode, 308.2 framed bits/min, fill 0.56, segment
+0.508–0.525, album 0.522–0.622, null −34.1 dB). Win10-144B
+also stayed tolerable (album max 0.733); win7.5 exceeded the
+album threshold at 36 B and above despite low fill; win25/35
+broke first on capacity refusal. Wrong-key decodes were 0.
+Bounds: known geometry, embedded-subset AUCs, LOTO fixed
+hyperparameters, album CIs overlap, no CNN adversary, null
+is not ABX. Full table: `PAYLOAD-FILL-2026-12-17.md`.
 
 Density 1 raises slot capacity but costs key protection in
 single-band sith variants (wrong-key decodes measured) and can

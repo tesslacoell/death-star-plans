@@ -1,6 +1,7 @@
 # Could We Transmit the Plans to the Death Star Over Bandcamp?
 
-**Short answer: yes — but only the coordinates, not the blueprints.
+**Short answer: yes — but only the coordinates, ,
+  not the blueprints.
 Lossless is the safe channel; one mode also survives MP3 320k.**
 
 A four-minute track carries a few dozen bytes this way: a key, a hash, a
@@ -501,9 +502,13 @@ adversary (corpus bound, not evidence of safety), decoy
 payloads, book keys, audibility ABX.
 
 **Pick two:** no measured config is stealthy + codec-robust +
-high-capacity. Stealth message: sith stereo (or sith_mono
-where it fits), fresh key/payload, ≤ ~20 B/track, lossless,
-album ~0.70 (~0.66 RF with chaff-jitter). Capacity message:
+high-capacity. Stealth message at the win100 baseline: sith
+stereo (or sith_mono where it fits), fresh key/payload,
+≤ ~20 B/track, lossless, album ~0.70 (~0.66 RF with
+chaff-jitter). Small-window payload fill changes that bound:
+win15 carried 144 B/track tolerably against the measured
+segment/album adversaries below; audibility ABX and a
+data-rich CNN adversary remain unmeasured. Capacity message:
 fix32 stereo, excerpt-scoped adversary only. Robust message:
 stormtrooper/bobafett/grandmoff class, detectable by design.
 
@@ -532,14 +537,40 @@ framed payload. Stealth claims are adversary-scoped, never blanket.
 | Chaff amount: current | 0.510–0.555 | 0.525–0.732 | 298 bits; 82.2 bits/min | 18 B | 17/17 embedded | Not a sharp optimum |
 | Chaff amount: above current | 0.511–0.567 | 0.512–0.776 | 298 bits; 82.2 bits/min | 18 B | 17/17 embedded | Saturated; louder, no stealth to buy |
 | Window 50 ms | 0.517–0.533 | 0.550–0.651 | 579 bits; 168.6 bits/min | 18 B tested | 18/18 | Slot capacity doubles at base stealth |
-| Window 25 ms | 0.502–0.523 | 0.503–0.618 | 1,288 bits; 333.2 bits/min | 18 B tested | 18/18 | Filled-payload stealth unmeasured |
-| Window 15 ms | 0.500–0.514 | 0.495–0.550 | 2,174 bits; 543.8 bits/min | 18 B tested | 18/18 | Slot capacity, not filled stealth capacity |
+| Window 25 ms | 0.502–0.523 | 0.503–0.618 | 1,288 bits; 333.2 bits/min | 72 B filled tolerably | 18/18 at 72 B | 144 B capacity-refused on 7/18 |
+| Window 15 ms | 0.500–0.514 at 18 B; 0.508–0.525 at 144 B | 0.495–0.550 at 18 B; 0.522–0.622 at 144 B | 2,174 bits; 543.8 slot bits/min; 308.2 framed bits/min at 144 B | 144 B filled tolerably | 18/18 | Cleanest small-window frontier point; ABX unmeasured |
 
 Chaff sweep detail: `CHAFF-SWEEP-2026-12-17.md`. Parameter and
 window detail: `PARAM-SWEEP-2026-12-17.md` and
 `WINDOW-BREAK-2026-12-17.md`. Smaller windows improve slot
-capacity, AUC, and null at fixed 18 B; whether filling that slot
-capacity stays stealthy is a separate payload-fill measurement.
+capacity, AUC, and null at fixed 18 B. Payload fill was then
+measured directly (`PAYLOAD-FILL-2026-12-17.md`): segment
+stealth did not break in the tested grid (max AUC 0.544);
+album aggregation was the break. Tolerable here means segment
+max-classifier AUC ≤0.60 and album-5 unpaired AUC ≤0.75,
+known geometry, 18 carriers, median duration 238.3 s,
+fresh payload+key/track, density 2, matrix+balance+chaff.
+Wrong-key decodes were 0 in every payload-fill cell.
+
+| Payload-fill variant | Embed/decode | Framed bits/min | Fill | Segment AUC | Album-5 AUC | Null median | Verdict |
+|---|---:|---:|---:|---:|---:|---:|---|
+| win7.5, 18 B | 18/18 | 54.4 | 0.05 | 0.504–0.518 | 0.522–0.605 | −45.1 dB | Tolerable |
+| win7.5, 36 B | 18/18 | 90.7 | 0.09 | 0.506–0.529 | 0.525–0.759 | −41.8 dB | Album break |
+| win10, 72 B | 18/18 | 163.2 | 0.21 | 0.503–0.515 | 0.523–0.605 | −37.8 dB | Tolerable |
+| win10, 144 B | 18/18 | 308.2 | 0.39 | 0.522–0.543 | 0.583–0.733 | −35.3 dB | Tolerable, album nearer threshold |
+| win15, 72 B | 18/18 | 163.2 | 0.30 | 0.513–0.518 | 0.539–0.607 | −37.0 dB | Tolerable |
+| win15, 144 B | 18/18 | 308.2 | 0.56 | 0.508–0.525 | 0.522–0.622 | −34.1 dB | Tolerable; cleanest frontier point |
+| win25, 72 B | 18/18 | 163.2 | 0.50 | 0.507–0.529 | 0.551–0.637 | −34.9 dB | Tolerable |
+| win25, 144 B | 11/18 | 287.2 on embedded subset | 0.90 | 0.511–0.522 | 0.539–0.602 | −32.4 dB | Capacity refusal, not AUC break |
+| win35, 72 B | 17/18 | 161.8 | 0.74 | 0.493–0.513 | 0.498–0.594 | −33.5 dB | Tolerable on embedded subset |
+
+Capacity/min in the full report is slot capacity; framed
+bits/min and fill are the filled payload. Null is an
+audibility proxy only, not ABX. AUCs are embedded-subset,
+leave-one-track-out, fixed-hyperparameter, adversary-scoped
+lower bounds; album confidence intervals overlap and no CNN
+adversary was measured. Graph:
+`graphs/payload-fill-small-windows.png` / `.svg`.
 
 #### Multiband width/FFT
 
@@ -606,9 +637,12 @@ against this suite. Pick two still holds: stealth, capacity,
 robustness.
 
 Graphs and nonlinear fits for the parameter interactions are in
-`GRAPHS-2026-12-17.md` and `graphs/`. Slot capacity and framed
-payload are distinguished there; filled stealth capacity is not
-inferred from slot capacity.
+`GRAPHS-2026-12-17.md` and `graphs/`, including
+`graphs/payload-fill-small-windows.png` / `.svg` from the
+completed payload-fill table. Slot capacity and framed payload
+are distinguished there; filled stealth capacity is measured
+in `PAYLOAD-FILL-2026-12-17.md`, not inferred from slot
+capacity.
 
 
 ### Audibility
@@ -806,7 +840,8 @@ applied. Reasoning and statistics behind the 2026-12-17 results:
   multi-model audit note (audit-only) for the research arm
 - `CHAFF-SWEEP-2026-12-17.md`, `OTHER-METHODS-BENCHMARK-2026-12-17.md`,
   `PARAM-SWEEP-2026-12-17.md`, `WINDOW-BREAK-2026-12-17.md`,
-  `sith-multiband-report-2026-12-17.md`, `GRAPHS-2026-12-17.md`
+  `sith-multiband-report-2026-12-17.md`, `PAYLOAD-FILL-2026-12-17.md`,
+  `GRAPHS-2026-12-17.md`
   — late 2026-12-17 adversary/capacity reports, with harnesses,
   raw results JSON, and `graphs/` frontier figures
 - `spec-2026-12-14.md`, `references.md`
