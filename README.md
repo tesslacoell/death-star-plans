@@ -215,6 +215,11 @@ This is research, not marketing: failures are recorded with the same
 care as successes, and every claim below names its adversary and its
 bound. Reports are dated; numbers are from the report named.
 
+How the inquiry was conducted, beginning to end — origin,
+hypotheses, adversary design, measurement protocols, sweeps,
+scoring, interpretation rules, and bounds:
+[`METHODOLOGY-OF-INQUIRY-2026-12-18.md`](METHODOLOGY-OF-INQUIRY-2026-12-18.md).
+
 ### Corpus decode
 
 - 8-track own corpus (3 premasters, 5 masters) + 6 other-artist
@@ -974,6 +979,8 @@ applied. Reasoning and statistics behind the 2026-12-17 results:
   `GRAPHS-2026-12-17.md`, `WINDOW-RETEST-2026-12-17.md`
   — late 2026-12-17 adversary/capacity reports, with harnesses,
   raw results JSON, and frontier figures
+- `METHODOLOGY-OF-INQUIRY-2026-12-18.md` — methodology of inquiry,
+  beginning to end
 - `spec-2026-12-14.md`, `references.md`
 - Reports: robustness matrix, differential, MP3 hardening, chaff
   variants, other-artists corpus, steganalysis classifier, detection
