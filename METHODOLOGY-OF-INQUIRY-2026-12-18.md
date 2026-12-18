@@ -537,6 +537,22 @@ could have misled, during the inquiry:
     68.0%/95.9% within 1/2 SD. Aggregate precision does not
     transfer to a single file.
 
+14. **Square-root-law shape, measured coefficients.** The
+    AUC-vs-framed-rate equations are read against prior theory,
+    not as isolated curve fits: Ker (2006) on batch steganography
+    and pooled steganalysis, Filler/Ker/Fridrich (2009) on Markov
+    covers, Filler/Fridrich (2009) on Fisher information and root
+    rate, Ker et al. (2013) for the `n*beta^2*I` fixed-detectability
+    form, Ker (2017) on theory closer to practice, and
+    Dworetzky/Fridrich (2023) on bag gain; full citations in
+    `references.md`. Literature beta is embedding rate; our fitted
+    beta is an exponent. Single-lane dynamics beta ~= 0.48-0.49,
+    album-first break, and dilution gains are consistent with that
+    family. Alpha/coefficient variation across schemes and files
+    is treated as Fisher/root-rate-like variation: real, measured,
+    and not transferable as a universal constant. Equations screen
+    within their measured domain; album measurement certifies.
+
 ## 10. Bounds and unmeasured cells
 
 The honest list, as of 2026-12-18:
@@ -636,3 +652,4 @@ of the result.
 | Sweeps | `CHAFF-SWEEP-2026-12-17.md`, `PARAM-SWEEP-2026-12-17.md`, `WINDOW-BREAK-2026-12-17.md`, `PAYLOAD-FILL-2026-12-17.md`, `RANDOMIZED-INTERACTIONS-2026-12-17.md`, `FILTER-ORDER-2026-12-17.md`, `WINDOW-RETEST-2026-12-17.md` |
 | Combination and benchmark | `sith-multiband-report-2026-12-17.md`, `OTHER-METHODS-BENCHMARK-2026-12-17.md` |
 | Scoring and figures | `STEALTH-SCORING-2026-12-17.md`, `GRAPHS-2026-12-17.md` |
+| Equations and prior theory | `PARABOLIC-EQUATIONS-2026-12-18.md`, `references.md` (square root law / pooled steganalysis / bag gain) |

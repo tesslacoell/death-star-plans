@@ -180,6 +180,78 @@ Hypothesized SD law `sigma(x)=sqrt(0.021^2+(0.0032*sqrt(x))^2)`, x=framed bits/m
 **Bottom line per file:** `AUC_new(x) ≈ 0.5 + a_scheme*(x/x0)^beta_scheme + 0.013 ± sigma(x)`, a≈0.09–0.13 excess at x0, beta≈0.5–0.68, sigma(x) as above — a tolerance band, not a point prediction. Certifying a specific file still requires measuring it; the equation tells you the band it should land in and flags files outside ±2 SD as genuinely different dynamics.
 
 
+## Relation to the square root law literature
+
+The near-1/2 exponents above are not floating free of prior theory.
+They sit in the square-root-law family documented in
+`references.md`: Ker's batch steganography / pooled steganalysis
+(2006), Filler/Ker/Fridrich's Markov-cover square root law (2009),
+Filler/Fridrich's Fisher-information capacity result (2009),
+Ker et al.'s laboratory-to-real-world synthesis (2013), Ker's
+theory-to-practice extension (2017), and Dworetzky/Fridrich's bag
+gain explanation (2023).
+
+Notation must be kept separate. In the literature, beta usually
+means embedding/change rate. In our per-file equation,
+`AUC_i(x) = 0.495 + exp(alpha_i)*(x/x0)^beta_i`, beta_i is a fitted
+exponent and x is framed bits/min. Same Greek letter, different
+variable.
+
+The theorem form is: for cover size n, embedding rate beta_lit,
+total payload m = n*beta_lit, and Fisher information rate I,
+detectability is governed to leading order by
+
+```text
+D_KL ~ (1/2) * n * beta_lit^2 * I
+deflection d^2 ~ n * beta_lit^2 * I = I * m^2 / n
+```
+
+Fixed detectability therefore requires `n*beta_lit^2*I` constant,
+so secure total payload scales as `m ~ sqrt(n/I)`: the square root
+law, with root rate approximately `1/sqrt(I)`. Album aggregation is
+the pooled version: pooling B tracks multiplies the evidence term
+by roughly B at fixed per-track rate, so a segment-level signal too
+weak to call can become album-detectable; equivalently, secure
+payload across a bag grows only as sqrt(B) in the ideal model, not
+linearly with the number of tracks. Bag gain is the finite,
+detector-dependent non-monotonicity before that asymptotic pooling
+term dominates: spreading a fixed rate over more covers can first
+reduce pooled detectability, then aggregation wins.
+
+Our measured mapping is empirical and local:
+
+- Single-lane dynamics beta ~= 0.48-0.49 (darthvader 0.49, fix32
+  0.48), width ~= 0.61, per-channel ~= 0.64-0.68. The dynamics
+  exponent is near 1/2; the others are sublinear but steeper,
+  consistent with less effective dilution / stronger pooled leak.
+- Album AUC breaking before segment AUC is the pooled-steganalysis
+  prediction, not an anomaly.
+- Smaller windows at fixed payload improving stealth is dilution:
+  more decisions n for the same payload m lowers beta_lit = m/n
+  and therefore lowers `I*m^2/n`, until window geometry, repair
+  coupling, or aggregation changes I_eff.
+- Coefficients are Fisher/root-rate-like, not universal. Alpha/a
+  absorbs scheme geometry, sign-preservation fixes, adversary
+  feature/classifier efficiency, and carrier dynamics. Per-file
+  alpha SD ~0.26-0.39 log units (excess AUC x/div ~1.4 at 1 SD) is
+  the measured carrier-to-carrier variation in that effective
+  coefficient.
+- Residual SD following `sigma(x)=sqrt(0.021^2+(0.0032*sqrt(x))^2)`
+  is a tolerance law for our measurement protocol, calibrated
+  68.0% within +/-1 SD and 95.9% within +/-2 SD on held-out
+  carriers. It should not be conflated with the capacity theorem;
+  it is the empirical scatter around the local equation.
+
+Bound on the claim: the fitted beta ~= 0.48-0.49 is an AUC-response
+exponent versus framed rate at fixed window/carrier set/adversary
+suite. It is consistent with square-root-law shape and mechanism,
+but it is not by itself a proof of the asymptotic theorem, whose
+scaling variable is payload versus cover size. The reproducible
+statement is narrower and stronger for being narrower: shape and
+aggregation behavior match prior theory; coefficients and tolerance
+are measured here and remain scheme-, adversary-, and
+carrier-scoped.
+
 ## Bottom line
 
 The math is reproducible as *shape + local equation*: within-scheme framed-rate curves predict segment AUC to ±0.01 and album to ±0.03–0.06. It is not reproducible as a universal profile predictor: across randomized parameters, album PI90 ≈ ±0.17 and exact-class accuracy ≤51%. Screen with equations, certify by measurement.
