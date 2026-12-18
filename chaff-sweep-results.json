@@ -1,0 +1,5750 @@
+{
+ "generated": "2026-12-17",
+ "sith": {
+  "tracks": {
+   "catch-master": {
+    "set": "confirm",
+    "slug": "catch-master",
+    "sr": 44100,
+    "duration_s": 296.91877551020406,
+    "variants": {
+     "inf": {
+      "lambda": "inf",
+      "capacity_bits": 430,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 76,
+      "chaff_flips": 0,
+      "chaff_targets": 0,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -39.374512388230364,
+      "sign_emb": {
+       "sign_mean": [
+        0.06199460916442048,
+        0.0660377358490566
+       ],
+       "agreement": 0.704177897574124
+      }
+     },
+     "100": {
+      "lambda": "100",
+      "capacity_bits": 430,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 76,
+      "chaff_flips": 3,
+      "chaff_targets": 3,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -39.372265950352244,
+      "sign_emb": {
+       "sign_mean": [
+        0.0660377358490566,
+        0.07008086253369272
+       ],
+       "agreement": 0.704177897574124
+      }
+     },
+     "30": {
+      "lambda": "30",
+      "capacity_bits": 430,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 76,
+      "chaff_flips": 10,
+      "chaff_targets": 10,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -39.005284364904455,
+      "sign_emb": {
+       "sign_mean": [
+        0.0673854447439353,
+        0.0673854447439353
+       ],
+       "agreement": 0.7048517520215634
+      }
+     },
+     "10": {
+      "lambda": "10",
+      "capacity_bits": 430,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 76,
+      "chaff_flips": 14,
+      "chaff_targets": 14,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -38.39918184200498,
+      "sign_emb": {
+       "sign_mean": [
+        0.0660377358490566,
+        0.0646900269541779
+       ],
+       "agreement": 0.7055256064690026
+      }
+     },
+     "1": {
+      "lambda": "1",
+      "capacity_bits": 430,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 76,
+      "chaff_flips": 17,
+      "chaff_targets": 17,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -38.3605085742295,
+      "sign_emb": {
+       "sign_mean": [
+        0.0660377358490566,
+        0.0660377358490566
+       ],
+       "agreement": 0.706199460916442
+      }
+     },
+     "0": {
+      "lambda": "0",
+      "capacity_bits": 430,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 76,
+      "chaff_flips": 17,
+      "chaff_targets": 17,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -37.80258933399725,
+      "sign_emb": {
+       "sign_mean": [
+        0.0660377358490566,
+        0.0673854447439353
+       ],
+       "agreement": 0.7055256064690026
+      }
+     }
+    }
+   },
+   "male-tears-talk-to-me": {
+    "set": "repro",
+    "slug": "male-tears-talk-to-me",
+    "sr": 44100,
+    "duration_s": 255.74666666666667,
+    "variants": {
+     "inf": {
+      "lambda": "inf",
+      "capacity_bits": 250,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 75,
+      "chaff_flips": 0,
+      "chaff_targets": 0,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -34.28155259917846,
+      "sign_emb": {
+       "sign_mean": [
+        0.051643192488262914,
+        0.081377151799687
+       ],
+       "agreement": 0.8192488262910798
+      }
+     },
+     "100": {
+      "lambda": "100",
+      "capacity_bits": 250,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 75,
+      "chaff_flips": 1,
+      "chaff_targets": 1,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -34.281399734935775,
+      "sign_emb": {
+       "sign_mean": [
+        0.050078247261345854,
+        0.07981220657276995
+       ],
+       "agreement": 0.8192488262910798
+      }
+     },
+     "30": {
+      "lambda": "30",
+      "capacity_bits": 250,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 75,
+      "chaff_flips": 12,
+      "chaff_targets": 12,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -34.23775820414479,
+      "sign_emb": {
+       "sign_mean": [
+        0.053208137715179966,
+        0.081377151799687
+       ],
+       "agreement": 0.8184663536776213
+      }
+     },
+     "10": {
+      "lambda": "10",
+      "capacity_bits": 250,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 75,
+      "chaff_flips": 18,
+      "chaff_targets": 18,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -33.89493273108538,
+      "sign_emb": {
+       "sign_mean": [
+        0.050078247261345854,
+        0.07981220657276995
+       ],
+       "agreement": 0.8176838810641628
+      }
+     },
+     "1": {
+      "lambda": "1",
+      "capacity_bits": 250,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 75,
+      "chaff_flips": 19,
+      "chaff_targets": 19,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -33.57517039946372,
+      "sign_emb": {
+       "sign_mean": [
+        0.051643192488262914,
+        0.07981220657276995
+       ],
+       "agreement": 0.8200312989045383
+      }
+     },
+     "0": {
+      "lambda": "0",
+      "capacity_bits": 250,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 75,
+      "chaff_flips": 21,
+      "chaff_targets": 21,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -33.26127677338495,
+      "sign_emb": {
+       "sign_mean": [
+        0.051643192488262914,
+        0.081377151799687
+       ],
+       "agreement": 0.8208137715179968
+      }
+     }
+    }
+   },
+   "neon-funeral-avolition": {
+    "set": "repro",
+    "slug": "neon-funeral-avolition",
+    "sr": 48000,
+    "duration_s": 129.29066666666668,
+    "variants": {
+     "inf": {
+      "lambda": "inf",
+      "capacity_bits": 206,
+      "framed_bits": 216,
+      "embed_ok": false,
+      "error": "ValueError: payload needs 216 bits, capacity 206"
+     },
+     "100": {
+      "lambda": "100",
+      "capacity_bits": 206,
+      "framed_bits": 216,
+      "embed_ok": false,
+      "error": "ValueError: payload needs 216 bits, capacity 206"
+     },
+     "30": {
+      "lambda": "30",
+      "capacity_bits": 206,
+      "framed_bits": 216,
+      "embed_ok": false,
+      "error": "ValueError: payload needs 216 bits, capacity 206"
+     },
+     "10": {
+      "lambda": "10",
+      "capacity_bits": 206,
+      "framed_bits": 216,
+      "embed_ok": false,
+      "error": "ValueError: payload needs 216 bits, capacity 206"
+     },
+     "1": {
+      "lambda": "1",
+      "capacity_bits": 206,
+      "framed_bits": 216,
+      "embed_ok": false,
+      "error": "ValueError: payload needs 216 bits, capacity 206"
+     },
+     "0": {
+      "lambda": "0",
+      "capacity_bits": 206,
+      "framed_bits": 216,
+      "embed_ok": false,
+      "error": "ValueError: payload needs 216 bits, capacity 206"
+     }
+    }
+   },
+   "hyperestis-o-diva": {
+    "set": "repro",
+    "slug": "hyperestis-o-diva",
+    "sr": 44100,
+    "duration_s": 210.97965986394559,
+    "variants": {
+     "inf": {
+      "lambda": "inf",
+      "capacity_bits": 228,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 80,
+      "chaff_flips": 0,
+      "chaff_targets": 0,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -33.27881452269372,
+      "sign_emb": {
+       "sign_mean": [
+        0.08349146110056926,
+        0.11005692599620494
+       ],
+       "agreement": 0.8083491461100569
+      }
+     },
+     "100": {
+      "lambda": "100",
+      "capacity_bits": 228,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 80,
+      "chaff_flips": 1,
+      "chaff_targets": 1,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -33.27878821160279,
+      "sign_emb": {
+       "sign_mean": [
+        0.08538899430740038,
+        0.11195445920303605
+       ],
+       "agreement": 0.8083491461100569
+      }
+     },
+     "30": {
+      "lambda": "30",
+      "capacity_bits": 228,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 80,
+      "chaff_flips": 9,
+      "chaff_targets": 9,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -33.233059569144764,
+      "sign_emb": {
+       "sign_mean": [
+        0.08349146110056926,
+        0.11195445920303605
+       ],
+       "agreement": 0.8111954459203036
+      }
+     },
+     "10": {
+      "lambda": "10",
+      "capacity_bits": 228,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 80,
+      "chaff_flips": 19,
+      "chaff_targets": 19,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -32.92292258777814,
+      "sign_emb": {
+       "sign_mean": [
+        0.07969639468690702,
+        0.1157495256166983
+       ],
+       "agreement": 0.8130929791271347
+      }
+     },
+     "1": {
+      "lambda": "1",
+      "capacity_bits": 228,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 80,
+      "chaff_flips": 23,
+      "chaff_targets": 23,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -32.494533109586065,
+      "sign_emb": {
+       "sign_mean": [
+        0.07969639468690702,
+        0.11954459203036052
+       ],
+       "agreement": 0.8130929791271347
+      }
+     },
+     "0": {
+      "lambda": "0",
+      "capacity_bits": 228,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 80,
+      "chaff_flips": 23,
+      "chaff_targets": 23,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -32.12747843755655,
+      "sign_emb": {
+       "sign_mean": [
+        0.07969639468690702,
+        0.11954459203036052
+       ],
+       "agreement": 0.8130929791271347
+      }
+     }
+    }
+   },
+   "matt-hart-decimate": {
+    "set": "repro",
+    "slug": "matt-hart-decimate",
+    "sr": 44100,
+    "duration_s": 263.30850340136055,
+    "variants": {
+     "inf": {
+      "lambda": "inf",
+      "capacity_bits": 362,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 86,
+      "chaff_flips": 0,
+      "chaff_targets": 0,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -34.65450214578009,
+      "sign_emb": {
+       "sign_mean": [
+        0.04559270516717325,
+        0.041033434650455926
+       ],
+       "agreement": 0.7743161094224924
+      }
+     },
+     "100": {
+      "lambda": "100",
+      "capacity_bits": 362,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 86,
+      "chaff_flips": 2,
+      "chaff_targets": 2,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -34.65400071403719,
+      "sign_emb": {
+       "sign_mean": [
+        0.044072948328267476,
+        0.041033434650455926
+       ],
+       "agreement": 0.7750759878419453
+      }
+     },
+     "30": {
+      "lambda": "30",
+      "capacity_bits": 362,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 86,
+      "chaff_flips": 10,
+      "chaff_targets": 10,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -34.428599549562094,
+      "sign_emb": {
+       "sign_mean": [
+        0.04559270516717325,
+        0.044072948328267476
+       ],
+       "agreement": 0.7758358662613982
+      }
+     },
+     "10": {
+      "lambda": "10",
+      "capacity_bits": 362,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 86,
+      "chaff_flips": 18,
+      "chaff_targets": 18,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -34.27762897633219,
+      "sign_emb": {
+       "sign_mean": [
+        0.04711246200607903,
+        0.04711246200607903
+       ],
+       "agreement": 0.7796352583586627
+      }
+     },
+     "1": {
+      "lambda": "1",
+      "capacity_bits": 362,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 86,
+      "chaff_flips": 24,
+      "chaff_targets": 24,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -34.0185897659344,
+      "sign_emb": {
+       "sign_mean": [
+        0.05015197568389058,
+        0.04559270516717325
+       ],
+       "agreement": 0.7819148936170213
+      }
+     },
+     "0": {
+      "lambda": "0",
+      "capacity_bits": 362,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 86,
+      "chaff_flips": 24,
+      "chaff_targets": 24,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -33.498441381436784,
+      "sign_emb": {
+       "sign_mean": [
+        0.0486322188449848,
+        0.044072948328267476
+       ],
+       "agreement": 0.7819148936170213
+      }
+     }
+    }
+   },
+   "caustic-hold-that-tiger": {
+    "set": "repro",
+    "slug": "caustic-hold-that-tiger",
+    "sr": 48000,
+    "duration_s": 213.00639583333333,
+    "variants": {
+     "inf": {
+      "lambda": "inf",
+      "capacity_bits": 262,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 78,
+      "chaff_flips": 0,
+      "chaff_targets": 0,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -32.21863971338968,
+      "sign_emb": {
+       "sign_mean": [
+        0.0892018779342723,
+        0.09295774647887324
+       ],
+       "agreement": 0.7915492957746478
+      }
+     },
+     "100": {
+      "lambda": "100",
+      "capacity_bits": 262,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 78,
+      "chaff_flips": 4,
+      "chaff_targets": 4,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -32.06129522117108,
+      "sign_emb": {
+       "sign_mean": [
+        0.0892018779342723,
+        0.09295774647887324
+       ],
+       "agreement": 0.7915492957746478
+      }
+     },
+     "30": {
+      "lambda": "30",
+      "capacity_bits": 262,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 78,
+      "chaff_flips": 8,
+      "chaff_targets": 8,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -31.706334214773758,
+      "sign_emb": {
+       "sign_mean": [
+        0.0892018779342723,
+        0.09483568075117371
+       ],
+       "agreement": 0.7924882629107981
+      }
+     },
+     "10": {
+      "lambda": "10",
+      "capacity_bits": 262,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 78,
+      "chaff_flips": 14,
+      "chaff_targets": 14,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -31.48361877376232,
+      "sign_emb": {
+       "sign_mean": [
+        0.08544600938967137,
+        0.09295774647887324
+       ],
+       "agreement": 0.7934272300469484
+      }
+     },
+     "1": {
+      "lambda": "1",
+      "capacity_bits": 262,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 78,
+      "chaff_flips": 22,
+      "chaff_targets": 22,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -30.731836729295857,
+      "sign_emb": {
+       "sign_mean": [
+        0.0892018779342723,
+        0.09483568075117371
+       ],
+       "agreement": 0.7943661971830986
+      }
+     },
+     "0": {
+      "lambda": "0",
+      "capacity_bits": 262,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 78,
+      "chaff_flips": 22,
+      "chaff_targets": 22,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -30.559295814956737,
+      "sign_emb": {
+       "sign_mean": [
+        0.0892018779342723,
+        0.09483568075117371
+       ],
+       "agreement": 0.7943661971830986
+      }
+     }
+    }
+   },
+   "heatsync-far-beyond": {
+    "set": "repro",
+    "slug": "heatsync-far-beyond",
+    "sr": 44100,
+    "duration_s": 208.48256235827665,
+    "variants": {
+     "inf": {
+      "lambda": "inf",
+      "capacity_bits": 298,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 73,
+      "chaff_flips": 0,
+      "chaff_targets": 0,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -39.88728663740705,
+      "sign_emb": {
+       "sign_mean": [
+        0.07677543186180422,
+        0.023032629558541268
+       ],
+       "agreement": 0.5892514395393474
+      }
+     },
+     "100": {
+      "lambda": "100",
+      "capacity_bits": 298,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 73,
+      "chaff_flips": 0,
+      "chaff_targets": 0,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -39.88728663740705,
+      "sign_emb": {
+       "sign_mean": [
+        0.07677543186180422,
+        0.023032629558541268
+       ],
+       "agreement": 0.5892514395393474
+      }
+     },
+     "30": {
+      "lambda": "30",
+      "capacity_bits": 298,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 73,
+      "chaff_flips": 8,
+      "chaff_targets": 8,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -39.87647629810546,
+      "sign_emb": {
+       "sign_mean": [
+        0.08061420345489444,
+        0.01727447216890595
+       ],
+       "agreement": 0.5882917466410749
+      }
+     },
+     "10": {
+      "lambda": "10",
+      "capacity_bits": 298,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 73,
+      "chaff_flips": 15,
+      "chaff_targets": 15,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -38.8344075013027,
+      "sign_emb": {
+       "sign_mean": [
+        0.07677543186180422,
+        0.011516314779270634
+       ],
+       "agreement": 0.5911708253358925
+      }
+     },
+     "1": {
+      "lambda": "1",
+      "capacity_bits": 298,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 73,
+      "chaff_flips": 22,
+      "chaff_targets": 22,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -38.80696543442666,
+      "sign_emb": {
+       "sign_mean": [
+        0.07677543186180422,
+        0.009596928982725527
+       ],
+       "agreement": 0.5921305182341651
+      }
+     },
+     "0": {
+      "lambda": "0",
+      "capacity_bits": 298,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 73,
+      "chaff_flips": 22,
+      "chaff_targets": 22,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -39.26827802892558,
+      "sign_emb": {
+       "sign_mean": [
+        0.07677543186180422,
+        0.009596928982725527
+       ],
+       "agreement": 0.5921305182341651
+      }
+     }
+    }
+   },
+   "male-tears-leave-it-alone": {
+    "set": "repro",
+    "slug": "male-tears-leave-it-alone",
+    "sr": 44100,
+    "duration_s": 260.36,
+    "variants": {
+     "inf": {
+      "lambda": "inf",
+      "capacity_bits": 262,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 87,
+      "chaff_flips": 0,
+      "chaff_targets": 0,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -34.66294051285908,
+      "sign_emb": {
+       "sign_mean": [
+        0.11145272867025365,
+        0.12221368178324366
+       ],
+       "agreement": 0.8239815526518063
+      }
+     },
+     "100": {
+      "lambda": "100",
+      "capacity_bits": 262,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 87,
+      "chaff_flips": 2,
+      "chaff_targets": 2,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -34.662922394147316,
+      "sign_emb": {
+       "sign_mean": [
+        0.11299000768639508,
+        0.12221368178324366
+       ],
+       "agreement": 0.824750192159877
+      }
+     },
+     "30": {
+      "lambda": "30",
+      "capacity_bits": 262,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 87,
+      "chaff_flips": 10,
+      "chaff_targets": 10,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -34.65388089456352,
+      "sign_emb": {
+       "sign_mean": [
+        0.11299000768639508,
+        0.11606456571867795
+       ],
+       "agreement": 0.8262874711760184
+      }
+     },
+     "10": {
+      "lambda": "10",
+      "capacity_bits": 262,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 87,
+      "chaff_flips": 17,
+      "chaff_targets": 17,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -34.44890805489172,
+      "sign_emb": {
+       "sign_mean": [
+        0.11606456571867795,
+        0.11606456571867795
+       ],
+       "agreement": 0.8278247501921598
+      }
+     },
+     "1": {
+      "lambda": "1",
+      "capacity_bits": 262,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 87,
+      "chaff_flips": 20,
+      "chaff_targets": 20,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -34.38299295029757,
+      "sign_emb": {
+       "sign_mean": [
+        0.11760184473481937,
+        0.11606456571867795
+       ],
+       "agreement": 0.8285933897002306
+      }
+     },
+     "0": {
+      "lambda": "0",
+      "capacity_bits": 262,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 87,
+      "chaff_flips": 21,
+      "chaff_targets": 21,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -33.50906593551992,
+      "sign_emb": {
+       "sign_mean": [
+        0.1191391237509608,
+        0.11760184473481937
+       ],
+       "agreement": 0.8270561106840891
+      }
+     }
+    }
+   },
+   "neon-funeral-high-tech-low-life": {
+    "set": "repro",
+    "slug": "neon-funeral-high-tech-low-life",
+    "sr": 48000,
+    "duration_s": 170.34666666666666,
+    "variants": {
+     "inf": {
+      "lambda": "inf",
+      "capacity_bits": 270,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 76,
+      "chaff_flips": 0,
+      "chaff_targets": 0,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -40.15910326970834,
+      "sign_emb": {
+       "sign_mean": [
+        0.08343125734430082,
+        0.041128084606345476
+       ],
+       "agreement": 0.6897767332549941
+      }
+     },
+     "100": {
+      "lambda": "100",
+      "capacity_bits": 270,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 76,
+      "chaff_flips": 2,
+      "chaff_targets": 2,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -40.15645426726044,
+      "sign_emb": {
+       "sign_mean": [
+        0.08343125734430082,
+        0.041128084606345476
+       ],
+       "agreement": 0.6897767332549941
+      }
+     },
+     "30": {
+      "lambda": "30",
+      "capacity_bits": 270,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 76,
+      "chaff_flips": 10,
+      "chaff_targets": 10,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -40.14954725047242,
+      "sign_emb": {
+       "sign_mean": [
+        0.09048178613396005,
+        0.038777908343125736
+       ],
+       "agreement": 0.6921269095182139
+      }
+     },
+     "10": {
+      "lambda": "10",
+      "capacity_bits": 270,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 76,
+      "chaff_flips": 20,
+      "chaff_targets": 20,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -39.595796829143495,
+      "sign_emb": {
+       "sign_mean": [
+        0.09048178613396005,
+        0.036427732079905996
+       ],
+       "agreement": 0.6956521739130435
+      }
+     },
+     "1": {
+      "lambda": "1",
+      "capacity_bits": 270,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 76,
+      "chaff_flips": 27,
+      "chaff_targets": 27,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -39.112191774645176,
+      "sign_emb": {
+       "sign_mean": [
+        0.09518213866039953,
+        0.036427732079905996
+       ],
+       "agreement": 0.700352526439483
+      }
+     },
+     "0": {
+      "lambda": "0",
+      "capacity_bits": 270,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 76,
+      "chaff_flips": 27,
+      "chaff_targets": 27,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -38.82090474337837,
+      "sign_emb": {
+       "sign_mean": [
+        0.09518213866039953,
+        0.036427732079905996
+       ],
+       "agreement": 0.700352526439483
+      }
+     }
+    }
+   },
+   "hyperestis-safe-house": {
+    "set": "repro",
+    "slug": "hyperestis-safe-house",
+    "sr": 44100,
+    "duration_s": 240.33433106575964,
+    "variants": {
+     "inf": {
+      "lambda": "inf",
+      "capacity_bits": 322,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 86,
+      "chaff_flips": 0,
+      "chaff_targets": 0,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -34.290538064245354,
+      "sign_emb": {
+       "sign_mean": [
+        0.15903413821815154,
+        0.13905079100749376
+       ],
+       "agreement": 0.720233139050791
+      }
+     },
+     "100": {
+      "lambda": "100",
+      "capacity_bits": 322,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 86,
+      "chaff_flips": 2,
+      "chaff_targets": 2,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -34.2896335655803,
+      "sign_emb": {
+       "sign_mean": [
+        0.15903413821815154,
+        0.13905079100749376
+       ],
+       "agreement": 0.720233139050791
+      }
+     },
+     "30": {
+      "lambda": "30",
+      "capacity_bits": 322,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 86,
+      "chaff_flips": 11,
+      "chaff_targets": 11,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -33.96883933211945,
+      "sign_emb": {
+       "sign_mean": [
+        0.1623646960865945,
+        0.13905079100749376
+       ],
+       "agreement": 0.7218984179850125
+      }
+     },
+     "10": {
+      "lambda": "10",
+      "capacity_bits": 322,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 86,
+      "chaff_flips": 20,
+      "chaff_targets": 20,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -33.4261390154134,
+      "sign_emb": {
+       "sign_mean": [
+        0.15736885928393005,
+        0.13905079100749376
+       ],
+       "agreement": 0.7210657785179018
+      }
+     },
+     "1": {
+      "lambda": "1",
+      "capacity_bits": 322,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 86,
+      "chaff_flips": 23,
+      "chaff_targets": 23,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -33.03565517259674,
+      "sign_emb": {
+       "sign_mean": [
+        0.15903413821815154,
+        0.14071606994171523
+       ],
+       "agreement": 0.7194004995836802
+      }
+     },
+     "0": {
+      "lambda": "0",
+      "capacity_bits": 322,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 86,
+      "chaff_flips": 23,
+      "chaff_targets": 23,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -32.3310855422231,
+      "sign_emb": {
+       "sign_mean": [
+        0.15903413821815154,
+        0.14071606994171523
+       ],
+       "agreement": 0.7194004995836802
+      }
+     }
+    }
+   },
+   "matt-hart-i-am-overlord": {
+    "set": "repro",
+    "slug": "matt-hart-i-am-overlord",
+    "sr": 44100,
+    "duration_s": 250.31249433106575,
+    "variants": {
+     "inf": {
+      "lambda": "inf",
+      "capacity_bits": 290,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 86,
+      "chaff_flips": 0,
+      "chaff_targets": 0,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -31.08828564607031,
+      "sign_emb": {
+       "sign_mean": [
+        0.045563549160671464,
+        0.045563549160671464
+       ],
+       "agreement": 0.7825739408473221
+      }
+     },
+     "100": {
+      "lambda": "100",
+      "capacity_bits": 290,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 86,
+      "chaff_flips": 3,
+      "chaff_targets": 3,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -31.046864331416252,
+      "sign_emb": {
+       "sign_mean": [
+        0.04716227018385292,
+        0.04716227018385292
+       ],
+       "agreement": 0.7825739408473221
+      }
+     },
+     "30": {
+      "lambda": "30",
+      "capacity_bits": 290,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 86,
+      "chaff_flips": 11,
+      "chaff_targets": 11,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -30.66952421276786,
+      "sign_emb": {
+       "sign_mean": [
+        0.04396482813749001,
+        0.04396482813749001
+       ],
+       "agreement": 0.7841726618705036
+      }
+     },
+     "10": {
+      "lambda": "10",
+      "capacity_bits": 290,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 86,
+      "chaff_flips": 17,
+      "chaff_targets": 17,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -30.199815250368584,
+      "sign_emb": {
+       "sign_mean": [
+        0.04396482813749001,
+        0.04716227018385292
+       ],
+       "agreement": 0.7841726618705036
+      }
+     },
+     "1": {
+      "lambda": "1",
+      "capacity_bits": 290,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 86,
+      "chaff_flips": 26,
+      "chaff_targets": 26,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -29.816995257285377,
+      "sign_emb": {
+       "sign_mean": [
+        0.042366107114308556,
+        0.045563549160671464
+       ],
+       "agreement": 0.7825739408473221
+      }
+     },
+     "0": {
+      "lambda": "0",
+      "capacity_bits": 290,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 86,
+      "chaff_flips": 26,
+      "chaff_targets": 26,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -29.467393281940563,
+      "sign_emb": {
+       "sign_mean": [
+        0.042366107114308556,
+        0.045563549160671464
+       ],
+       "agreement": 0.7825739408473221
+      }
+     }
+    }
+   },
+   "caustic-buggy": {
+    "set": "repro",
+    "slug": "caustic-buggy",
+    "sr": 48000,
+    "duration_s": 213.00639583333333,
+    "variants": {
+     "inf": {
+      "lambda": "inf",
+      "capacity_bits": 280,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 90,
+      "chaff_flips": 0,
+      "chaff_targets": 0,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -33.258908996860214,
+      "sign_emb": {
+       "sign_mean": [
+        0.05727699530516432,
+        0.05539906103286385
+       ],
+       "agreement": 0.7680751173708921
+      }
+     },
+     "100": {
+      "lambda": "100",
+      "capacity_bits": 280,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 90,
+      "chaff_flips": 2,
+      "chaff_targets": 2,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -33.25505507811664,
+      "sign_emb": {
+       "sign_mean": [
+        0.06103286384976526,
+        0.059154929577464786
+       ],
+       "agreement": 0.7680751173708921
+      }
+     },
+     "30": {
+      "lambda": "30",
+      "capacity_bits": 280,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 90,
+      "chaff_flips": 14,
+      "chaff_targets": 14,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -33.06000943661609,
+      "sign_emb": {
+       "sign_mean": [
+        0.05539906103286385,
+        0.059154929577464786
+       ],
+       "agreement": 0.7671361502347418
+      }
+     },
+     "10": {
+      "lambda": "10",
+      "capacity_bits": 280,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 90,
+      "chaff_flips": 20,
+      "chaff_targets": 20,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -32.85657467961328,
+      "sign_emb": {
+       "sign_mean": [
+        0.05727699530516432,
+        0.05539906103286385
+       ],
+       "agreement": 0.7680751173708921
+      }
+     },
+     "1": {
+      "lambda": "1",
+      "capacity_bits": 280,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 90,
+      "chaff_flips": 23,
+      "chaff_targets": 23,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -32.33703498796337,
+      "sign_emb": {
+       "sign_mean": [
+        0.05539906103286385,
+        0.05539906103286385
+       ],
+       "agreement": 0.7671361502347418
+      }
+     },
+     "0": {
+      "lambda": "0",
+      "capacity_bits": 280,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 90,
+      "chaff_flips": 23,
+      "chaff_targets": 23,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -32.05653430219315,
+      "sign_emb": {
+       "sign_mean": [
+        0.05539906103286385,
+        0.05539906103286385
+       ],
+       "agreement": 0.7690140845070422
+      }
+     }
+    }
+   },
+   "hearts-master": {
+    "set": "confirm",
+    "slug": "hearts-master",
+    "sr": 44100,
+    "duration_s": 278.21907029478456,
+    "variants": {
+     "inf": {
+      "lambda": "inf",
+      "capacity_bits": 366,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 90,
+      "chaff_flips": 0,
+      "chaff_targets": 0,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -39.37474527396965,
+      "sign_emb": {
+       "sign_mean": [
+        0.05966930265995687,
+        0.055355859094176854
+       ],
+       "agreement": 0.7318475916606758
+      }
+     },
+     "100": {
+      "lambda": "100",
+      "capacity_bits": 366,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 90,
+      "chaff_flips": 3,
+      "chaff_targets": 3,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -39.37473137068394,
+      "sign_emb": {
+       "sign_mean": [
+        0.06110711718188354,
+        0.056793673616103525
+       ],
+       "agreement": 0.7318475916606758
+      }
+     },
+     "30": {
+      "lambda": "30",
+      "capacity_bits": 366,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 90,
+      "chaff_flips": 16,
+      "chaff_targets": 16,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -39.26957320875851,
+      "sign_emb": {
+       "sign_mean": [
+        0.06542056074766354,
+        0.05966930265995687
+       ],
+       "agreement": 0.7340043134435658
+      }
+     },
+     "10": {
+      "lambda": "10",
+      "capacity_bits": 366,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 90,
+      "chaff_flips": 24,
+      "chaff_targets": 24,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -39.033867078761176,
+      "sign_emb": {
+       "sign_mean": [
+        0.05966930265995687,
+        0.056793673616103525
+       ],
+       "agreement": 0.7354421279654925
+      }
+     },
+     "1": {
+      "lambda": "1",
+      "capacity_bits": 366,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 90,
+      "chaff_flips": 35,
+      "chaff_targets": 35,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -39.028791594190075,
+      "sign_emb": {
+       "sign_mean": [
+        0.06398274622573688,
+        0.05966930265995687
+       ],
+       "agreement": 0.7361610352264558
+      }
+     },
+     "0": {
+      "lambda": "0",
+      "capacity_bits": 366,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 90,
+      "chaff_flips": 35,
+      "chaff_targets": 35,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -38.66523350201946,
+      "sign_emb": {
+       "sign_mean": [
+        0.06398274622573688,
+        0.058231488138030196
+       ],
+       "agreement": 0.7354421279654925
+      }
+     }
+    }
+   },
+   "psyop-master": {
+    "set": "confirm",
+    "slug": "psyop-master",
+    "sr": 44100,
+    "duration_s": 236.25,
+    "variants": {
+     "inf": {
+      "lambda": "inf",
+      "capacity_bits": 342,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 84,
+      "chaff_flips": 0,
+      "chaff_targets": 0,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -37.8617541380388,
+      "sign_emb": {
+       "sign_mean": [
+        0.021168501270110076,
+        0.0855207451312447
+       ],
+       "agreement": 0.7408975444538527
+      }
+     },
+     "100": {
+      "lambda": "100",
+      "capacity_bits": 342,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 84,
+      "chaff_flips": 3,
+      "chaff_targets": 3,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -37.86167081196311,
+      "sign_emb": {
+       "sign_mean": [
+        0.026248941574936496,
+        0.08890770533446232
+       ],
+       "agreement": 0.7417442845046571
+      }
+     },
+     "30": {
+      "lambda": "30",
+      "capacity_bits": 342,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 84,
+      "chaff_flips": 10,
+      "chaff_targets": 10,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -37.86135035972031,
+      "sign_emb": {
+       "sign_mean": [
+        0.03302286198137172,
+        0.09060118543607112
+       ],
+       "agreement": 0.745977984758679
+      }
+     },
+     "10": {
+      "lambda": "10",
+      "capacity_bits": 342,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 84,
+      "chaff_flips": 17,
+      "chaff_targets": 17,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -37.58262159914342,
+      "sign_emb": {
+       "sign_mean": [
+        0.03132938187976291,
+        0.08890770533446232
+       ],
+       "agreement": 0.7476714648602879
+      }
+     },
+     "1": {
+      "lambda": "1",
+      "capacity_bits": 342,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 84,
+      "chaff_flips": 20,
+      "chaff_targets": 20,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -37.43110865524018,
+      "sign_emb": {
+       "sign_mean": [
+        0.029635901778154106,
+        0.09060118543607112
+       ],
+       "agreement": 0.7476714648602879
+      }
+     },
+     "0": {
+      "lambda": "0",
+      "capacity_bits": 342,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 84,
+      "chaff_flips": 20,
+      "chaff_targets": 20,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -37.35064990349815,
+      "sign_emb": {
+       "sign_mean": [
+        0.029635901778154106,
+        0.08890770533446232
+       ],
+       "agreement": 0.7468247248094835
+      }
+     }
+    }
+   },
+   "velvetmind": {
+    "set": "confirm",
+    "slug": "velvetmind",
+    "sr": 44100,
+    "duration_s": 172.23528344671203,
+    "variants": {
+     "inf": {
+      "lambda": "inf",
+      "capacity_bits": 236,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 80,
+      "chaff_flips": 0,
+      "chaff_targets": 0,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -30.130385223832445,
+      "sign_emb": {
+       "sign_mean": [
+        0.019744483159117306,
+        0.03832752613240418
+       ],
+       "agreement": 0.7142857142857143
+      }
+     },
+     "100": {
+      "lambda": "100",
+      "capacity_bits": 236,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 80,
+      "chaff_flips": 2,
+      "chaff_targets": 2,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -30.126609264442763,
+      "sign_emb": {
+       "sign_mean": [
+        0.022067363530778164,
+        0.0429732868757259
+       ],
+       "agreement": 0.7131242740998839
+      }
+     },
+     "30": {
+      "lambda": "30",
+      "capacity_bits": 236,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 80,
+      "chaff_flips": 6,
+      "chaff_targets": 6,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -29.871218376887736,
+      "sign_emb": {
+       "sign_mean": [
+        0.022067363530778164,
+        0.0429732868757259
+       ],
+       "agreement": 0.7131242740998839
+      }
+     },
+     "10": {
+      "lambda": "10",
+      "capacity_bits": 236,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 80,
+      "chaff_flips": 12,
+      "chaff_targets": 12,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -29.603135843177213,
+      "sign_emb": {
+       "sign_mean": [
+        0.024390243902439025,
+        0.0429732868757259
+       ],
+       "agreement": 0.7119628339140535
+      }
+     },
+     "1": {
+      "lambda": "1",
+      "capacity_bits": 236,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 80,
+      "chaff_flips": 20,
+      "chaff_targets": 20,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -29.52229923672467,
+      "sign_emb": {
+       "sign_mean": [
+        0.026713124274099883,
+        0.04065040650406504
+       ],
+       "agreement": 0.7096399535423926
+      }
+     },
+     "0": {
+      "lambda": "0",
+      "capacity_bits": 236,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 80,
+      "chaff_flips": 18,
+      "chaff_targets": 18,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -28.974289309172182,
+      "sign_emb": {
+       "sign_mean": [
+        0.024390243902439025,
+        0.04065040650406504
+       ],
+       "agreement": 0.710801393728223
+      }
+     }
+    }
+   },
+   "heatsync-continuum": {
+    "set": "repro",
+    "slug": "heatsync-continuum",
+    "sr": 44100,
+    "duration_s": 268.83496598639454,
+    "variants": {
+     "inf": {
+      "lambda": "inf",
+      "capacity_bits": 394,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 76,
+      "chaff_flips": 0,
+      "chaff_targets": 0,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -41.39758930485482,
+      "sign_emb": {
+       "sign_mean": [
+        0.13988095238095238,
+        0.09672619047619048
+       ],
+       "agreement": 0.6644345238095238
+      }
+     },
+     "100": {
+      "lambda": "100",
+      "capacity_bits": 394,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 76,
+      "chaff_flips": 2,
+      "chaff_targets": 2,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -41.39757245518025,
+      "sign_emb": {
+       "sign_mean": [
+        0.14285714285714285,
+        0.09970238095238096
+       ],
+       "agreement": 0.6644345238095238
+      }
+     },
+     "30": {
+      "lambda": "30",
+      "capacity_bits": 394,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 76,
+      "chaff_flips": 10,
+      "chaff_targets": 10,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -41.33402413448281,
+      "sign_emb": {
+       "sign_mean": [
+        0.14434523809523808,
+        0.10119047619047619
+       ],
+       "agreement": 0.6659226190476191
+      }
+     },
+     "10": {
+      "lambda": "10",
+      "capacity_bits": 394,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 76,
+      "chaff_flips": 15,
+      "chaff_targets": 15,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -40.12904912954005,
+      "sign_emb": {
+       "sign_mean": [
+        0.14285714285714285,
+        0.10119047619047619
+       ],
+       "agreement": 0.6681547619047619
+      }
+     },
+     "1": {
+      "lambda": "1",
+      "capacity_bits": 394,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 76,
+      "chaff_flips": 21,
+      "chaff_targets": 21,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -40.02595850547655,
+      "sign_emb": {
+       "sign_mean": [
+        0.14285714285714285,
+        0.10267857142857142
+       ],
+       "agreement": 0.6674107142857143
+      }
+     },
+     "0": {
+      "lambda": "0",
+      "capacity_bits": 394,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 76,
+      "chaff_flips": 20,
+      "chaff_targets": 20,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -39.483014036362725,
+      "sign_emb": {
+       "sign_mean": [
+        0.14434523809523808,
+        0.10119047619047619
+       ],
+       "agreement": 0.6674107142857143
+      }
+     }
+    }
+   },
+   "whatitsounds-master": {
+    "set": "confirm",
+    "slug": "whatitsounds-master",
+    "sr": 44100,
+    "duration_s": 222.72,
+    "variants": {
+     "inf": {
+      "lambda": "inf",
+      "capacity_bits": 334,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 84,
+      "chaff_flips": 0,
+      "chaff_targets": 0,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -36.26115723490183,
+      "sign_emb": {
+       "sign_mean": [
+        0.0440251572327044,
+        0.09254267744833783
+       ],
+       "agreement": 0.6756513926325247
+      }
+     },
+     "100": {
+      "lambda": "100",
+      "capacity_bits": 334,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 84,
+      "chaff_flips": 1,
+      "chaff_targets": 1,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -36.244681633642855,
+      "sign_emb": {
+       "sign_mean": [
+        0.042228212039532795,
+        0.09074573225516622
+       ],
+       "agreement": 0.6756513926325247
+      }
+     },
+     "30": {
+      "lambda": "30",
+      "capacity_bits": 334,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 84,
+      "chaff_flips": 8,
+      "chaff_targets": 8,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -36.243370293034204,
+      "sign_emb": {
+       "sign_mean": [
+        0.04043126684636118,
+        0.09433962264150944
+       ],
+       "agreement": 0.6783468104222821
+      }
+     },
+     "10": {
+      "lambda": "10",
+      "capacity_bits": 334,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 84,
+      "chaff_flips": 15,
+      "chaff_targets": 15,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -35.97880461275846,
+      "sign_emb": {
+       "sign_mean": [
+        0.042228212039532795,
+        0.09254267744833783
+       ],
+       "agreement": 0.6783468104222821
+      }
+     },
+     "1": {
+      "lambda": "1",
+      "capacity_bits": 334,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 84,
+      "chaff_flips": 19,
+      "chaff_targets": 19,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -35.95582511061073,
+      "sign_emb": {
+       "sign_mean": [
+        0.04582210242587601,
+        0.09254267744833783
+       ],
+       "agreement": 0.6819407008086253
+      }
+     },
+     "0": {
+      "lambda": "0",
+      "capacity_bits": 334,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 84,
+      "chaff_flips": 17,
+      "chaff_targets": 17,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -35.70167615162383,
+      "sign_emb": {
+       "sign_mean": [
+        0.04582210242587601,
+        0.09254267744833783
+       ],
+       "agreement": 0.6801437556154537
+      }
+     }
+    }
+   },
+   "midnightride-master": {
+    "set": "confirm",
+    "slug": "midnightride-master",
+    "sr": 44100,
+    "duration_s": 248.44433106575963,
+    "variants": {
+     "inf": {
+      "lambda": "inf",
+      "capacity_bits": 380,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 83,
+      "chaff_flips": 0,
+      "chaff_targets": 0,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -47.85287068102852,
+      "sign_emb": {
+       "sign_mean": [
+        0.04830917874396135,
+        0.02254428341384863
+       ],
+       "agreement": 0.6231884057971014
+      }
+     },
+     "100": {
+      "lambda": "100",
+      "capacity_bits": 380,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 83,
+      "chaff_flips": 4,
+      "chaff_targets": 4,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -47.84448014098987,
+      "sign_emb": {
+       "sign_mean": [
+        0.04830917874396135,
+        0.02254428341384863
+       ],
+       "agreement": 0.6231884057971014
+      }
+     },
+     "30": {
+      "lambda": "30",
+      "capacity_bits": 380,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 83,
+      "chaff_flips": 13,
+      "chaff_targets": 13,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -44.99414907095252,
+      "sign_emb": {
+       "sign_mean": [
+        0.043478260869565216,
+        0.01932367149758454
+       ],
+       "agreement": 0.6239935587761675
+      }
+     },
+     "10": {
+      "lambda": "10",
+      "capacity_bits": 380,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 83,
+      "chaff_flips": 20,
+      "chaff_targets": 20,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -44.94941383196097,
+      "sign_emb": {
+       "sign_mean": [
+        0.040257648953301126,
+        0.01932367149758454
+       ],
+       "agreement": 0.6256038647342995
+      }
+     },
+     "1": {
+      "lambda": "1",
+      "capacity_bits": 380,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 83,
+      "chaff_flips": 25,
+      "chaff_targets": 25,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -44.660484443028345,
+      "sign_emb": {
+       "sign_mean": [
+        0.040257648953301126,
+        0.020933977455716585
+       ],
+       "agreement": 0.6231884057971014
+      }
+     },
+     "0": {
+      "lambda": "0",
+      "capacity_bits": 380,
+      "framed_bits": 216,
+      "embed_ok": true,
+      "payload_flips": 83,
+      "chaff_flips": 25,
+      "chaff_targets": 25,
+      "decode_exact": true,
+      "wrong_key_decode": false,
+      "null_db": -44.65553427981369,
+      "sign_emb": {
+       "sign_mean": [
+        0.040257648953301126,
+        0.020933977455716585
+       ],
+       "agreement": 0.6231884057971014
+      }
+     }
+    }
+   }
+  },
+  "summary": {
+   "inf": {
+    "n_embed": 17,
+    "n_tracks": 18,
+    "decode_exact": 17,
+    "wrong_key_decode": 0,
+    "capacity_bits_median": 298.0,
+    "capacity_bits_per_min_median": 82.21311984765867,
+    "framed_bits_per_min_median": 53.924880155610886,
+    "duration_s_median": 240.33433106575964,
+    "null_db_median": -34.66294051285908,
+    "payload_flips_median": 83.0,
+    "chaff_flips_median": 0.0,
+    "chaff_frac_of_current_median": 0.0,
+    "chaff_per_payload_flip_median": 0.0
+   },
+   "100": {
+    "n_embed": 17,
+    "n_tracks": 18,
+    "decode_exact": 17,
+    "wrong_key_decode": 0,
+    "capacity_bits_median": 298.0,
+    "capacity_bits_per_min_median": 82.21311984765867,
+    "framed_bits_per_min_median": 53.924880155610886,
+    "duration_s_median": 240.33433106575964,
+    "null_db_median": -34.662922394147316,
+    "payload_flips_median": 83.0,
+    "chaff_flips_median": 2.0,
+    "chaff_frac_of_current_median": 0.08695652173913043,
+    "chaff_per_payload_flip_median": 0.025
+   },
+   "30": {
+    "n_embed": 17,
+    "n_tracks": 18,
+    "decode_exact": 17,
+    "wrong_key_decode": 0,
+    "capacity_bits_median": 298.0,
+    "capacity_bits_per_min_median": 82.21311984765867,
+    "framed_bits_per_min_median": 53.924880155610886,
+    "duration_s_median": 240.33433106575964,
+    "null_db_median": -34.65388089456352,
+    "payload_flips_median": 83.0,
+    "chaff_flips_median": 10.0,
+    "chaff_frac_of_current_median": 0.45714285714285713,
+    "chaff_per_payload_flip_median": 0.12790697674418605
+   },
+   "10": {
+    "n_embed": 17,
+    "n_tracks": 18,
+    "decode_exact": 17,
+    "wrong_key_decode": 0,
+    "capacity_bits_median": 298.0,
+    "capacity_bits_per_min_median": 82.21311984765867,
+    "framed_bits_per_min_median": 53.924880155610886,
+    "duration_s_median": 240.33433106575964,
+    "null_db_median": -34.44890805489172,
+    "payload_flips_median": 83.0,
+    "chaff_flips_median": 17.0,
+    "chaff_frac_of_current_median": 0.7894736842105263,
+    "chaff_per_payload_flip_median": 0.2054794520547945
+   },
+   "1": {
+    "n_embed": 17,
+    "n_tracks": 18,
+    "decode_exact": 17,
+    "wrong_key_decode": 0,
+    "capacity_bits_median": 298.0,
+    "capacity_bits_per_min_median": 82.21311984765867,
+    "framed_bits_per_min_median": 53.924880155610886,
+    "duration_s_median": 240.33433106575964,
+    "null_db_median": -34.38299295029757,
+    "payload_flips_median": 83.0,
+    "chaff_flips_median": 22.0,
+    "chaff_frac_of_current_median": 1.0,
+    "chaff_per_payload_flip_median": 0.27631578947368424
+   },
+   "0": {
+    "n_embed": 17,
+    "n_tracks": 18,
+    "decode_exact": 17,
+    "wrong_key_decode": 0,
+    "capacity_bits_median": 298.0,
+    "capacity_bits_per_min_median": 82.21311984765867,
+    "framed_bits_per_min_median": 53.924880155610886,
+    "duration_s_median": 240.33433106575964,
+    "null_db_median": -33.50906593551992,
+    "payload_flips_median": 83.0,
+    "chaff_flips_median": 22.0,
+    "chaff_frac_of_current_median": 1.0,
+    "chaff_per_payload_flip_median": 0.27906976744186046
+   }
+  },
+  "auc": {
+   "inf": {
+    "seg30": {
+     "logreg": {
+      "auc_pooled": 0.5161279999999999,
+      "auc_per_track_mean": 0.5288141691861931,
+      "per_track": {
+       "catch-master": 0.5432098765432098,
+       "hearts-master": 0.537037037037037,
+       "midnightride-master": 0.515625,
+       "psyop-master": 0.5510204081632653,
+       "whatitsounds-master": 0.5204081632653061,
+       "velvetmind": 0.64,
+       "caustic-buggy": 0.6326530612244898,
+       "heatsync-continuum": 0.53125,
+       "male-tears-talk-to-me": 0.4921875,
+       "hyperestis-o-diva": 0.4897959183673469,
+       "matt-hart-decimate": 0.5,
+       "caustic-hold-that-tiger": 0.5306122448979592,
+       "heatsync-far-beyond": 0.41666666666666674,
+       "male-tears-leave-it-alone": 0.578125,
+       "neon-funeral-high-tech-low-life": 0.48000000000000004,
+       "hyperestis-safe-house": 0.515625,
+       "matt-hart-i-am-overlord": 0.515625
+      },
+      "ci95_cluster": [
+       0.5005120218167566,
+       0.5335766224119253
+      ],
+      "n_tracks": 17
+     },
+     "rf": {
+      "auc_pooled": 0.54992,
+      "auc_per_track_mean": 0.5620663682139523,
+      "per_track": {
+       "catch-master": 0.6234567901234568,
+       "hearts-master": 0.5987654320987654,
+       "midnightride-master": 0.6015625,
+       "psyop-master": 0.5306122448979592,
+       "whatitsounds-master": 0.5714285714285714,
+       "velvetmind": 0.44000000000000006,
+       "caustic-buggy": 0.6020408163265306,
+       "heatsync-continuum": 0.5390625,
+       "male-tears-talk-to-me": 0.734375,
+       "hyperestis-o-diva": 0.5714285714285714,
+       "matt-hart-decimate": 0.609375,
+       "caustic-hold-that-tiger": 0.5,
+       "heatsync-far-beyond": 0.4583333333333333,
+       "male-tears-leave-it-alone": 0.53125,
+       "neon-funeral-high-tech-low-life": 0.62,
+       "hyperestis-safe-house": 0.4375,
+       "matt-hart-i-am-overlord": 0.5859375
+      },
+      "ci95_cluster": [
+       0.5298779927054164,
+       0.5710229803551323
+      ],
+      "n_tracks": 17
+     },
+     "extratrees": {
+      "auc_pooled": 0.541952,
+      "auc_per_track_mean": 0.5437982183614186,
+      "per_track": {
+       "catch-master": 0.6604938271604939,
+       "hearts-master": 0.5493827160493827,
+       "midnightride-master": 0.5078125,
+       "psyop-master": 0.5306122448979592,
+       "whatitsounds-master": 0.5102040816326531,
+       "velvetmind": 0.44,
+       "caustic-buggy": 0.5,
+       "heatsync-continuum": 0.5546875,
+       "male-tears-talk-to-me": 0.453125,
+       "hyperestis-o-diva": 0.5102040816326531,
+       "matt-hart-decimate": 0.546875,
+       "caustic-hold-that-tiger": 0.6020408163265306,
+       "heatsync-far-beyond": 0.5694444444444445,
+       "male-tears-leave-it-alone": 0.5,
+       "neon-funeral-high-tech-low-life": 0.88,
+       "hyperestis-safe-house": 0.484375,
+       "matt-hart-i-am-overlord": 0.4453125
+      },
+      "ci95_cluster": [
+       0.5121844891219892,
+       0.5738712711636655
+      ],
+      "n_tracks": 17
+     },
+     "hgb": {
+      "auc_pooled": 0.548128,
+      "auc_per_track_mean": 0.5470002121218859,
+      "per_track": {
+       "catch-master": 0.5864197530864197,
+       "hearts-master": 0.5740740740740741,
+       "midnightride-master": 0.4921875,
+       "psyop-master": 0.6734693877551021,
+       "whatitsounds-master": 0.5510204081632654,
+       "velvetmind": 0.4,
+       "caustic-buggy": 0.5408163265306123,
+       "heatsync-continuum": 0.6484375,
+       "male-tears-talk-to-me": 0.5625,
+       "hyperestis-o-diva": 0.5408163265306122,
+       "matt-hart-decimate": 0.640625,
+       "caustic-hold-that-tiger": 0.5204081632653061,
+       "heatsync-far-beyond": 0.5416666666666667,
+       "male-tears-leave-it-alone": 0.453125,
+       "neon-funeral-high-tech-low-life": 0.8,
+       "hyperestis-safe-house": 0.296875,
+       "matt-hart-i-am-overlord": 0.4765625
+      },
+      "ci95_cluster": [
+       0.5097190751428637,
+       0.5818133774017631
+      ],
+      "n_tracks": 17
+     }
+    },
+    "whole": {
+     "logreg": {
+      "auc_pooled": 0.5380622837370241,
+      "auc_per_track_mean": 0.6764705882352942,
+      "per_track": {
+       "catch-master": 1.0,
+       "hearts-master": 1.0,
+       "midnightride-master": 0.0,
+       "psyop-master": 1.0,
+       "whatitsounds-master": 1.0,
+       "velvetmind": 0.0,
+       "caustic-buggy": 1.0,
+       "heatsync-continuum": 1.0,
+       "male-tears-talk-to-me": 0.5,
+       "hyperestis-o-diva": 0.0,
+       "matt-hart-decimate": 1.0,
+       "caustic-hold-that-tiger": 1.0,
+       "heatsync-far-beyond": 1.0,
+       "male-tears-leave-it-alone": 1.0,
+       "neon-funeral-high-tech-low-life": 1.0,
+       "hyperestis-safe-house": 0.0,
+       "matt-hart-i-am-overlord": 0.0
+      },
+      "ci95_cluster": [
+       0.489576124567474,
+       0.607309688581315
+      ],
+      "n_tracks": 17
+     },
+     "rf": {
+      "auc_pooled": 0.5536332179930796,
+      "auc_per_track_mean": 0.7647058823529411,
+      "per_track": {
+       "catch-master": 1.0,
+       "hearts-master": 1.0,
+       "midnightride-master": 1.0,
+       "psyop-master": 1.0,
+       "whatitsounds-master": 1.0,
+       "velvetmind": 0.0,
+       "caustic-buggy": 1.0,
+       "heatsync-continuum": 1.0,
+       "male-tears-talk-to-me": 1.0,
+       "hyperestis-o-diva": 0.0,
+       "matt-hart-decimate": 1.0,
+       "caustic-hold-that-tiger": 0.0,
+       "heatsync-far-beyond": 0.0,
+       "male-tears-leave-it-alone": 1.0,
+       "neon-funeral-high-tech-low-life": 1.0,
+       "hyperestis-safe-house": 1.0,
+       "matt-hart-i-am-overlord": 1.0
+      },
+      "ci95_cluster": [
+       0.5120242214532872,
+       0.6332179930795847
+      ],
+      "n_tracks": 17
+     },
+     "extratrees": {
+      "auc_pooled": 0.5017301038062283,
+      "auc_per_track_mean": 0.5882352941176471,
+      "per_track": {
+       "catch-master": 1.0,
+       "hearts-master": 1.0,
+       "midnightride-master": 0.0,
+       "psyop-master": 0.0,
+       "whatitsounds-master": 0.0,
+       "velvetmind": 0.0,
+       "caustic-buggy": 1.0,
+       "heatsync-continuum": 1.0,
+       "male-tears-talk-to-me": 0.0,
+       "hyperestis-o-diva": 1.0,
+       "matt-hart-decimate": 1.0,
+       "caustic-hold-that-tiger": 1.0,
+       "heatsync-far-beyond": 0.0,
+       "male-tears-leave-it-alone": 1.0,
+       "neon-funeral-high-tech-low-life": 0.0,
+       "hyperestis-safe-house": 1.0,
+       "matt-hart-i-am-overlord": 1.0
+      },
+      "ci95_cluster": [
+       0.4290657439446367,
+       0.5778546712802768
+      ],
+      "n_tracks": 17
+     },
+     "hgb": {
+      "auc_pooled": 0.4602076124567474,
+      "auc_per_track_mean": 0.35294117647058826,
+      "per_track": {
+       "catch-master": 0.5,
+       "hearts-master": 1.0,
+       "midnightride-master": 0.0,
+       "psyop-master": 0.0,
+       "whatitsounds-master": 1.0,
+       "velvetmind": 0.0,
+       "caustic-buggy": 0.0,
+       "heatsync-continuum": 0.5,
+       "male-tears-talk-to-me": 0.0,
+       "hyperestis-o-diva": 0.0,
+       "matt-hart-decimate": 0.0,
+       "caustic-hold-that-tiger": 0.0,
+       "heatsync-far-beyond": 0.0,
+       "male-tears-leave-it-alone": 0.5,
+       "neon-funeral-high-tech-low-life": 1.0,
+       "hyperestis-safe-house": 0.5,
+       "matt-hart-i-am-overlord": 1.0
+      },
+      "ci95_cluster": [
+       0.39619377162629765,
+       0.5121107266435986
+      ],
+      "n_tracks": 17
+     }
+    }
+   },
+   "100": {
+    "seg30": {
+     "logreg": {
+      "auc_pooled": 0.5138879999999999,
+      "auc_per_track_mean": 0.529110352474323,
+      "per_track": {
+       "catch-master": 0.5432098765432098,
+       "hearts-master": 0.5679012345679012,
+       "midnightride-master": 0.5,
+       "psyop-master": 0.6122448979591837,
+       "whatitsounds-master": 0.5,
+       "velvetmind": 0.64,
+       "caustic-buggy": 0.6326530612244898,
+       "heatsync-continuum": 0.515625,
+       "male-tears-talk-to-me": 0.5390625,
+       "hyperestis-o-diva": 0.42857142857142855,
+       "matt-hart-decimate": 0.515625,
+       "caustic-hold-that-tiger": 0.5408163265306123,
+       "heatsync-far-beyond": 0.41666666666666674,
+       "male-tears-leave-it-alone": 0.5625,
+       "neon-funeral-high-tech-low-life": 0.48000000000000004,
+       "hyperestis-safe-house": 0.53125,
+       "matt-hart-i-am-overlord": 0.46875
+      },
+      "ci95_cluster": [
+       0.5000972936659039,
+       0.5300730268898047
+      ],
+      "n_tracks": 17
+     },
+     "rf": {
+      "auc_pooled": 0.536576,
+      "auc_per_track_mean": 0.5596437602818906,
+      "per_track": {
+       "catch-master": 0.5617283950617284,
+       "hearts-master": 0.47530864197530864,
+       "midnightride-master": 0.5703125,
+       "psyop-master": 0.5306122448979592,
+       "whatitsounds-master": 0.4693877551020408,
+       "velvetmind": 0.6799999999999999,
+       "caustic-buggy": 0.6020408163265306,
+       "heatsync-continuum": 0.5546875,
+       "male-tears-talk-to-me": 0.8125,
+       "hyperestis-o-diva": 0.489795918367347,
+       "matt-hart-decimate": 0.65625,
+       "caustic-hold-that-tiger": 0.5816326530612245,
+       "heatsync-far-beyond": 0.375,
+       "male-tears-leave-it-alone": 0.453125,
+       "neon-funeral-high-tech-low-life": 0.6000000000000001,
+       "hyperestis-safe-house": 0.453125,
+       "matt-hart-i-am-overlord": 0.6484375
+      },
+      "ci95_cluster": [
+       0.5105970192917264,
+       0.5710148424349831
+      ],
+      "n_tracks": 17
+     },
+     "extratrees": {
+      "auc_pooled": 0.52944,
+      "auc_per_track_mean": 0.527697023253746,
+      "per_track": {
+       "catch-master": 0.5802469135802469,
+       "hearts-master": 0.4012345679012345,
+       "midnightride-master": 0.5390625,
+       "psyop-master": 0.4897959183673469,
+       "whatitsounds-master": 0.5306122448979592,
+       "velvetmind": 0.4,
+       "caustic-buggy": 0.5918367346938775,
+       "heatsync-continuum": 0.5390625,
+       "male-tears-talk-to-me": 0.5,
+       "hyperestis-o-diva": 0.5102040816326531,
+       "matt-hart-decimate": 0.5859375,
+       "caustic-hold-that-tiger": 0.5612244897959183,
+       "heatsync-far-beyond": 0.5694444444444444,
+       "male-tears-leave-it-alone": 0.421875,
+       "neon-funeral-high-tech-low-life": 0.6799999999999999,
+       "hyperestis-safe-house": 0.53125,
+       "matt-hart-i-am-overlord": 0.5390625
+      },
+      "ci95_cluster": [
+       0.5051835682596305,
+       0.5495809520291235
+      ],
+      "n_tracks": 17
+     },
+     "hgb": {
+      "auc_pooled": 0.523456,
+      "auc_per_track_mean": 0.5354716933069523,
+      "per_track": {
+       "catch-master": 0.6111111111111112,
+       "hearts-master": 0.4506172839506173,
+       "midnightride-master": 0.4453125,
+       "psyop-master": 0.5102040816326531,
+       "whatitsounds-master": 0.5510204081632653,
+       "velvetmind": 0.4,
+       "caustic-buggy": 0.5,
+       "heatsync-continuum": 0.6796875,
+       "male-tears-talk-to-me": 0.640625,
+       "hyperestis-o-diva": 0.5306122448979592,
+       "matt-hart-decimate": 0.5,
+       "caustic-hold-that-tiger": 0.5612244897959183,
+       "heatsync-far-beyond": 0.5416666666666666,
+       "male-tears-leave-it-alone": 0.5625,
+       "neon-funeral-high-tech-low-life": 0.72,
+       "hyperestis-safe-house": 0.4375,
+       "matt-hart-i-am-overlord": 0.4609375
+      },
+      "ci95_cluster": [
+       0.4930596134465182,
+       0.5548856294560597
+      ],
+      "n_tracks": 17
+     }
+    },
+    "whole": {
+     "logreg": {
+      "auc_pooled": 0.5207612456747405,
+      "auc_per_track_mean": 0.6764705882352942,
+      "per_track": {
+       "catch-master": 1.0,
+       "hearts-master": 1.0,
+       "midnightride-master": 0.0,
+       "psyop-master": 1.0,
+       "whatitsounds-master": 1.0,
+       "velvetmind": 0.0,
+       "caustic-buggy": 1.0,
+       "heatsync-continuum": 1.0,
+       "male-tears-talk-to-me": 0.5,
+       "hyperestis-o-diva": 0.0,
+       "matt-hart-decimate": 1.0,
+       "caustic-hold-that-tiger": 1.0,
+       "heatsync-far-beyond": 1.0,
+       "male-tears-leave-it-alone": 1.0,
+       "neon-funeral-high-tech-low-life": 1.0,
+       "hyperestis-safe-house": 0.0,
+       "matt-hart-i-am-overlord": 0.0
+      },
+      "ci95_cluster": [
+       0.47923875432525953,
+       0.5813581314878893
+      ],
+      "n_tracks": 17
+     },
+     "rf": {
+      "auc_pooled": 0.5640138408304497,
+      "auc_per_track_mean": 0.7647058823529411,
+      "per_track": {
+       "catch-master": 1.0,
+       "hearts-master": 1.0,
+       "midnightride-master": 1.0,
+       "psyop-master": 1.0,
+       "whatitsounds-master": 1.0,
+       "velvetmind": 0.0,
+       "caustic-buggy": 1.0,
+       "heatsync-continuum": 1.0,
+       "male-tears-talk-to-me": 0.0,
+       "hyperestis-o-diva": 0.0,
+       "matt-hart-decimate": 1.0,
+       "caustic-hold-that-tiger": 1.0,
+       "heatsync-far-beyond": 0.0,
+       "male-tears-leave-it-alone": 1.0,
+       "neon-funeral-high-tech-low-life": 1.0,
+       "hyperestis-safe-house": 1.0,
+       "matt-hart-i-am-overlord": 1.0
+      },
+      "ci95_cluster": [
+       0.5017301038062284,
+       0.6608996539792388
+      ],
+      "n_tracks": 17
+     },
+     "extratrees": {
+      "auc_pooled": 0.47058823529411764,
+      "auc_per_track_mean": 0.47058823529411764,
+      "per_track": {
+       "catch-master": 1.0,
+       "hearts-master": 1.0,
+       "midnightride-master": 0.0,
+       "psyop-master": 0.0,
+       "whatitsounds-master": 0.0,
+       "velvetmind": 0.0,
+       "caustic-buggy": 1.0,
+       "heatsync-continuum": 0.0,
+       "male-tears-talk-to-me": 0.0,
+       "hyperestis-o-diva": 1.0,
+       "matt-hart-decimate": 1.0,
+       "caustic-hold-that-tiger": 1.0,
+       "heatsync-far-beyond": 0.0,
+       "male-tears-leave-it-alone": 0.0,
+       "neon-funeral-high-tech-low-life": 0.0,
+       "hyperestis-safe-house": 1.0,
+       "matt-hart-i-am-overlord": 1.0
+      },
+      "ci95_cluster": [
+       0.3806228373702422,
+       0.5501730103806228
+      ],
+      "n_tracks": 17
+     },
+     "hgb": {
+      "auc_pooled": 0.45501730103806226,
+      "auc_per_track_mean": 0.38235294117647056,
+      "per_track": {
+       "catch-master": 0.0,
+       "hearts-master": 0.5,
+       "midnightride-master": 0.5,
+       "psyop-master": 0.0,
+       "whatitsounds-master": 0.5,
+       "velvetmind": 0.0,
+       "caustic-buggy": 1.0,
+       "heatsync-continuum": 0.5,
+       "male-tears-talk-to-me": 0.0,
+       "hyperestis-o-diva": 0.0,
+       "matt-hart-decimate": 0.0,
+       "caustic-hold-that-tiger": 0.0,
+       "heatsync-far-beyond": 1.0,
+       "male-tears-leave-it-alone": 1.0,
+       "neon-funeral-high-tech-low-life": 1.0,
+       "hyperestis-safe-house": 0.5,
+       "matt-hart-i-am-overlord": 0.0
+      },
+      "ci95_cluster": [
+       0.3805795847750865,
+       0.5224913494809689
+      ],
+      "n_tracks": 17
+     }
+    }
+   },
+   "30": {
+    "seg30": {
+     "logreg": {
+      "auc_pooled": 0.515488,
+      "auc_per_track_mean": 0.525286484964356,
+      "per_track": {
+       "catch-master": 0.5308641975308642,
+       "hearts-master": 0.5185185185185185,
+       "midnightride-master": 0.4375,
+       "psyop-master": 0.5510204081632653,
+       "whatitsounds-master": 0.47959183673469385,
+       "velvetmind": 0.68,
+       "caustic-buggy": 0.5918367346938775,
+       "heatsync-continuum": 0.5,
+       "male-tears-talk-to-me": 0.5546875,
+       "hyperestis-o-diva": 0.4693877551020408,
+       "matt-hart-decimate": 0.4921875,
+       "caustic-hold-that-tiger": 0.5714285714285714,
+       "heatsync-far-beyond": 0.4722222222222222,
+       "male-tears-leave-it-alone": 0.625,
+       "neon-funeral-high-tech-low-life": 0.44000000000000006,
+       "hyperestis-safe-house": 0.5,
+       "matt-hart-i-am-overlord": 0.515625
+      },
+      "ci95_cluster": [
+       0.5003877809326361,
+       0.5322943284054397
+      ],
+      "n_tracks": 17
+     },
+     "rf": {
+      "auc_pooled": 0.571136,
+      "auc_per_track_mean": 0.5820989090080476,
+      "per_track": {
+       "catch-master": 0.5864197530864198,
+       "hearts-master": 0.6728395061728395,
+       "midnightride-master": 0.5703125,
+       "psyop-master": 0.6122448979591837,
+       "whatitsounds-master": 0.4897959183673469,
+       "velvetmind": 0.56,
+       "caustic-buggy": 0.6428571428571429,
+       "heatsync-continuum": 0.5703125,
+       "male-tears-talk-to-me": 0.671875,
+       "hyperestis-o-diva": 0.6122448979591837,
+       "matt-hart-decimate": 0.640625,
+       "caustic-hold-that-tiger": 0.47959183673469385,
+       "heatsync-far-beyond": 0.625,
+       "male-tears-leave-it-alone": 0.609375,
+       "neon-funeral-high-tech-low-life": 0.5599999999999999,
+       "hyperestis-safe-house": 0.4375,
+       "matt-hart-i-am-overlord": 0.5546875
+      },
+      "ci95_cluster": [
+       0.5439307179564237,
+       0.5968309978300639
+      ],
+      "n_tracks": 17
+     },
+     "extratrees": {
+      "auc_pooled": 0.568576,
+      "auc_per_track_mean": 0.5758940289078595,
+      "per_track": {
+       "catch-master": 0.5740740740740741,
+       "hearts-master": 0.5987654320987654,
+       "midnightride-master": 0.6015625,
+       "psyop-master": 0.5102040816326531,
+       "whatitsounds-master": 0.6326530612244898,
+       "velvetmind": 0.44,
+       "caustic-buggy": 0.5612244897959183,
+       "heatsync-continuum": 0.5703125,
+       "male-tears-talk-to-me": 0.640625,
+       "hyperestis-o-diva": 0.5510204081632653,
+       "matt-hart-decimate": 0.640625,
+       "caustic-hold-that-tiger": 0.5,
+       "heatsync-far-beyond": 0.5694444444444444,
+       "male-tears-leave-it-alone": 0.390625,
+       "neon-funeral-high-tech-low-life": 0.7200000000000002,
+       "hyperestis-safe-house": 0.65625,
+       "matt-hart-i-am-overlord": 0.6328125
+      },
+      "ci95_cluster": [
+       0.5430959781371372,
+       0.5942979969765684
+      ],
+      "n_tracks": 17
+     },
+     "hgb": {
+      "auc_pooled": 0.5850879999999999,
+      "auc_per_track_mean": 0.5947280810472337,
+      "per_track": {
+       "catch-master": 0.47530864197530864,
+       "hearts-master": 0.5,
+       "midnightride-master": 0.5390625,
+       "psyop-master": 0.6938775510204082,
+       "whatitsounds-master": 0.6326530612244897,
+       "velvetmind": 0.52,
+       "caustic-buggy": 0.6020408163265306,
+       "heatsync-continuum": 0.6640625,
+       "male-tears-talk-to-me": 0.5625,
+       "hyperestis-o-diva": 0.5510204081632653,
+       "matt-hart-decimate": 0.734375,
+       "caustic-hold-that-tiger": 0.4387755102040816,
+       "heatsync-far-beyond": 0.5138888888888888,
+       "male-tears-leave-it-alone": 0.59375,
+       "neon-funeral-high-tech-low-life": 0.8,
+       "hyperestis-safe-house": 0.5,
+       "matt-hart-i-am-overlord": 0.7890625
+      },
+      "ci95_cluster": [
+       0.5440844687178259,
+       0.6302104001322751
+      ],
+      "n_tracks": 17
+     }
+    },
+    "whole": {
+     "logreg": {
+      "auc_pooled": 0.5449826989619377,
+      "auc_per_track_mean": 0.7941176470588235,
+      "per_track": {
+       "catch-master": 1.0,
+       "hearts-master": 1.0,
+       "midnightride-master": 0.0,
+       "psyop-master": 1.0,
+       "whatitsounds-master": 1.0,
+       "velvetmind": 0.0,
+       "caustic-buggy": 1.0,
+       "heatsync-continuum": 1.0,
+       "male-tears-talk-to-me": 0.5,
+       "hyperestis-o-diva": 0.0,
+       "matt-hart-decimate": 1.0,
+       "caustic-hold-that-tiger": 1.0,
+       "heatsync-far-beyond": 1.0,
+       "male-tears-leave-it-alone": 1.0,
+       "neon-funeral-high-tech-low-life": 1.0,
+       "hyperestis-safe-house": 1.0,
+       "matt-hart-i-am-overlord": 1.0
+      },
+      "ci95_cluster": [
+       0.503416955017301,
+       0.6160034602076124
+      ],
+      "n_tracks": 17
+     },
+     "rf": {
+      "auc_pooled": 0.5155709342560553,
+      "auc_per_track_mean": 0.7647058823529411,
+      "per_track": {
+       "catch-master": 1.0,
+       "hearts-master": 1.0,
+       "midnightride-master": 1.0,
+       "psyop-master": 1.0,
+       "whatitsounds-master": 1.0,
+       "velvetmind": 0.0,
+       "caustic-buggy": 1.0,
+       "heatsync-continuum": 1.0,
+       "male-tears-talk-to-me": 1.0,
+       "hyperestis-o-diva": 0.0,
+       "matt-hart-decimate": 1.0,
+       "caustic-hold-that-tiger": 0.0,
+       "heatsync-far-beyond": 0.0,
+       "male-tears-leave-it-alone": 1.0,
+       "neon-funeral-high-tech-low-life": 1.0,
+       "hyperestis-safe-house": 1.0,
+       "matt-hart-i-am-overlord": 1.0
+      },
+      "ci95_cluster": [
+       0.45674740484429066,
+       0.5917820069204153
+      ],
+      "n_tracks": 17
+     },
+     "extratrees": {
+      "auc_pooled": 0.4878892733564014,
+      "auc_per_track_mean": 0.4117647058823529,
+      "per_track": {
+       "catch-master": 1.0,
+       "hearts-master": 1.0,
+       "midnightride-master": 0.0,
+       "psyop-master": 0.0,
+       "whatitsounds-master": 0.0,
+       "velvetmind": 0.0,
+       "caustic-buggy": 1.0,
+       "heatsync-continuum": 0.0,
+       "male-tears-talk-to-me": 0.0,
+       "hyperestis-o-diva": 0.0,
+       "matt-hart-decimate": 1.0,
+       "caustic-hold-that-tiger": 0.0,
+       "heatsync-far-beyond": 1.0,
+       "male-tears-leave-it-alone": 0.0,
+       "neon-funeral-high-tech-low-life": 0.0,
+       "hyperestis-safe-house": 1.0,
+       "matt-hart-i-am-overlord": 1.0
+      },
+      "ci95_cluster": [
+       0.418598615916955,
+       0.5537197231833909
+      ],
+      "n_tracks": 17
+     },
+     "hgb": {
+      "auc_pooled": 0.5397923875432526,
+      "auc_per_track_mean": 0.5294117647058824,
+      "per_track": {
+       "catch-master": 0.0,
+       "hearts-master": 1.0,
+       "midnightride-master": 0.0,
+       "psyop-master": 1.0,
+       "whatitsounds-master": 0.0,
+       "velvetmind": 0.0,
+       "caustic-buggy": 1.0,
+       "heatsync-continuum": 0.5,
+       "male-tears-talk-to-me": 0.5,
+       "hyperestis-o-diva": 1.0,
+       "matt-hart-decimate": 0.0,
+       "caustic-hold-that-tiger": 1.0,
+       "heatsync-far-beyond": 0.0,
+       "male-tears-leave-it-alone": 1.0,
+       "neon-funeral-high-tech-low-life": 1.0,
+       "hyperestis-safe-house": 0.5,
+       "matt-hart-i-am-overlord": 0.5
+      },
+      "ci95_cluster": [
+       0.4722750865051903,
+       0.6124567474048443
+      ],
+      "n_tracks": 17
+     }
+    }
+   },
+   "10": {
+    "seg30": {
+     "logreg": {
+      "auc_pooled": 0.520224,
+      "auc_per_track_mean": 0.5481830602611415,
+      "per_track": {
+       "catch-master": 0.5308641975308642,
+       "hearts-master": 0.5740740740740741,
+       "midnightride-master": 0.375,
+       "psyop-master": 0.5306122448979592,
+       "whatitsounds-master": 0.4591836734693877,
+       "velvetmind": 0.72,
+       "caustic-buggy": 0.7346938775510203,
+       "heatsync-continuum": 0.53125,
+       "male-tears-talk-to-me": 0.5234375,
+       "hyperestis-o-diva": 0.5306122448979592,
+       "matt-hart-decimate": 0.5390625,
+       "caustic-hold-that-tiger": 0.5612244897959184,
+       "heatsync-far-beyond": 0.47222222222222227,
+       "male-tears-leave-it-alone": 0.671875,
+       "neon-funeral-high-tech-low-life": 0.43999999999999995,
+       "hyperestis-safe-house": 0.5625,
+       "matt-hart-i-am-overlord": 0.5625
+      },
+      "ci95_cluster": [
+       0.5016019364614144,
+       0.5437931428199433
+      ],
+      "n_tracks": 17
+     },
+     "rf": {
+      "auc_pooled": 0.540928,
+      "auc_per_track_mean": 0.5456164919671572,
+      "per_track": {
+       "catch-master": 0.5246913580246914,
+       "hearts-master": 0.5246913580246914,
+       "midnightride-master": 0.6171875,
+       "psyop-master": 0.5306122448979592,
+       "whatitsounds-master": 0.44897959183673475,
+       "velvetmind": 0.52,
+       "caustic-buggy": 0.5612244897959183,
+       "heatsync-continuum": 0.6015625,
+       "male-tears-talk-to-me": 0.546875,
+       "hyperestis-o-diva": 0.4897959183673469,
+       "matt-hart-decimate": 0.59375,
+       "caustic-hold-that-tiger": 0.41836734693877553,
+       "heatsync-far-beyond": 0.6805555555555556,
+       "male-tears-leave-it-alone": 0.625,
+       "neon-funeral-high-tech-low-life": 0.6000000000000001,
+       "hyperestis-safe-house": 0.4375,
+       "matt-hart-i-am-overlord": 0.5546875
+      },
+      "ci95_cluster": [
+       0.511020972297338,
+       0.5692244696889087
+      ],
+      "n_tracks": 17
+     },
+     "extratrees": {
+      "auc_pooled": 0.539296,
+      "auc_per_track_mean": 0.5620354113867769,
+      "per_track": {
+       "catch-master": 0.5123456790123456,
+       "hearts-master": 0.5617283950617284,
+       "midnightride-master": 0.4765625,
+       "psyop-master": 0.5918367346938775,
+       "whatitsounds-master": 0.5306122448979592,
+       "velvetmind": 0.52,
+       "caustic-buggy": 0.7040816326530612,
+       "heatsync-continuum": 0.5390625,
+       "male-tears-talk-to-me": 0.640625,
+       "hyperestis-o-diva": 0.4693877551020408,
+       "matt-hart-decimate": 0.6015625,
+       "caustic-hold-that-tiger": 0.5204081632653061,
+       "heatsync-far-beyond": 0.6388888888888888,
+       "male-tears-leave-it-alone": 0.5,
+       "neon-funeral-high-tech-low-life": 0.56,
+       "hyperestis-safe-house": 0.5625,
+       "matt-hart-i-am-overlord": 0.625
+      },
+      "ci95_cluster": [
+       0.5200027378380868,
+       0.5627088611167763
+      ],
+      "n_tracks": 17
+     },
+     "hgb": {
+      "auc_pooled": 0.5616000000000001,
+      "auc_per_track_mean": 0.5783406557067272,
+      "per_track": {
+       "catch-master": 0.5246913580246914,
+       "hearts-master": 0.5123456790123457,
+       "midnightride-master": 0.6015625,
+       "psyop-master": 0.5306122448979592,
+       "whatitsounds-master": 0.510204081632653,
+       "velvetmind": 0.68,
+       "caustic-buggy": 0.4591836734693877,
+       "heatsync-continuum": 0.6796875,
+       "male-tears-talk-to-me": 0.65625,
+       "hyperestis-o-diva": 0.5714285714285715,
+       "matt-hart-decimate": 0.546875,
+       "caustic-hold-that-tiger": 0.6020408163265306,
+       "heatsync-far-beyond": 0.5972222222222221,
+       "male-tears-leave-it-alone": 0.5,
+       "neon-funeral-high-tech-low-life": 0.68,
+       "hyperestis-safe-house": 0.53125,
+       "matt-hart-i-am-overlord": 0.6484375
+      },
+      "ci95_cluster": [
+       0.5370143575528081,
+       0.5932176135772936
+      ],
+      "n_tracks": 17
+     }
+    },
+    "whole": {
+     "logreg": {
+      "auc_pooled": 0.5415224913494809,
+      "auc_per_track_mean": 0.7941176470588235,
+      "per_track": {
+       "catch-master": 1.0,
+       "hearts-master": 1.0,
+       "midnightride-master": 0.0,
+       "psyop-master": 1.0,
+       "whatitsounds-master": 1.0,
+       "velvetmind": 0.0,
+       "caustic-buggy": 1.0,
+       "heatsync-continuum": 1.0,
+       "male-tears-talk-to-me": 0.5,
+       "hyperestis-o-diva": 0.0,
+       "matt-hart-decimate": 1.0,
+       "caustic-hold-that-tiger": 1.0,
+       "heatsync-far-beyond": 1.0,
+       "male-tears-leave-it-alone": 1.0,
+       "neon-funeral-high-tech-low-life": 1.0,
+       "hyperestis-safe-house": 1.0,
+       "matt-hart-i-am-overlord": 1.0
+      },
+      "ci95_cluster": [
+       0.5,
+       0.6072664359861591
+      ],
+      "n_tracks": 17
+     },
+     "rf": {
+      "auc_pooled": 0.5397923875432526,
+      "auc_per_track_mean": 0.5882352941176471,
+      "per_track": {
+       "catch-master": 0.0,
+       "hearts-master": 1.0,
+       "midnightride-master": 1.0,
+       "psyop-master": 1.0,
+       "whatitsounds-master": 1.0,
+       "velvetmind": 0.0,
+       "caustic-buggy": 1.0,
+       "heatsync-continuum": 1.0,
+       "male-tears-talk-to-me": 0.0,
+       "hyperestis-o-diva": 0.0,
+       "matt-hart-decimate": 1.0,
+       "caustic-hold-that-tiger": 0.0,
+       "heatsync-far-beyond": 0.0,
+       "male-tears-leave-it-alone": 1.0,
+       "neon-funeral-high-tech-low-life": 0.0,
+       "hyperestis-safe-house": 1.0,
+       "matt-hart-i-am-overlord": 1.0
+      },
+      "ci95_cluster": [
+       0.47750865051903113,
+       0.6193771626297577
+      ],
+      "n_tracks": 17
+     },
+     "extratrees": {
+      "auc_pooled": 0.5570934256055363,
+      "auc_per_track_mean": 0.6470588235294118,
+      "per_track": {
+       "catch-master": 1.0,
+       "hearts-master": 1.0,
+       "midnightride-master": 0.0,
+       "psyop-master": 0.0,
+       "whatitsounds-master": 0.0,
+       "velvetmind": 0.0,
+       "caustic-buggy": 1.0,
+       "heatsync-continuum": 0.0,
+       "male-tears-talk-to-me": 1.0,
+       "hyperestis-o-diva": 1.0,
+       "matt-hart-decimate": 1.0,
+       "caustic-hold-that-tiger": 0.0,
+       "heatsync-far-beyond": 1.0,
+       "male-tears-leave-it-alone": 1.0,
+       "neon-funeral-high-tech-low-life": 1.0,
+       "hyperestis-safe-house": 1.0,
+       "matt-hart-i-am-overlord": 1.0
+      },
+      "ci95_cluster": [
+       0.48096885813148793,
+       0.6436851211072664
+      ],
+      "n_tracks": 17
+     },
+     "hgb": {
+      "auc_pooled": 0.5778546712802768,
+      "auc_per_track_mean": 0.6470588235294118,
+      "per_track": {
+       "catch-master": 1.0,
+       "hearts-master": 0.5,
+       "midnightride-master": 0.5,
+       "psyop-master": 1.0,
+       "whatitsounds-master": 0.0,
+       "velvetmind": 1.0,
+       "caustic-buggy": 1.0,
+       "heatsync-continuum": 0.5,
+       "male-tears-talk-to-me": 1.0,
+       "hyperestis-o-diva": 0.0,
+       "matt-hart-decimate": 1.0,
+       "caustic-hold-that-tiger": 1.0,
+       "heatsync-far-beyond": 0.0,
+       "male-tears-leave-it-alone": 0.5,
+       "neon-funeral-high-tech-low-life": 1.0,
+       "hyperestis-safe-house": 0.0,
+       "matt-hart-i-am-overlord": 1.0
+      },
+      "ci95_cluster": [
+       0.44459342560553633,
+       0.7093425605536331
+      ],
+      "n_tracks": 17
+     }
+    }
+   },
+   "1": {
+    "seg30": {
+     "logreg": {
+      "auc_pooled": 0.5098560000000001,
+      "auc_per_track_mean": 0.5156658218843093,
+      "per_track": {
+       "catch-master": 0.5308641975308641,
+       "hearts-master": 0.5987654320987654,
+       "midnightride-master": 0.3671875,
+       "psyop-master": 0.5510204081632653,
+       "whatitsounds-master": 0.4387755102040817,
+       "velvetmind": 0.6399999999999999,
+       "caustic-buggy": 0.6020408163265306,
+       "heatsync-continuum": 0.53125,
+       "male-tears-talk-to-me": 0.5078125,
+       "hyperestis-o-diva": 0.4897959183673469,
+       "matt-hart-decimate": 0.515625,
+       "caustic-hold-that-tiger": 0.5306122448979592,
+       "heatsync-far-beyond": 0.44444444444444453,
+       "male-tears-leave-it-alone": 0.578125,
+       "neon-funeral-high-tech-low-life": 0.43999999999999995,
+       "hyperestis-safe-house": 0.4375,
+       "matt-hart-i-am-overlord": 0.5625
+      },
+      "ci95_cluster": [
+       0.48788186772642933,
+       0.5311401788751715
+      ],
+      "n_tracks": 17
+     },
+     "rf": {
+      "auc_pooled": 0.555072,
+      "auc_per_track_mean": 0.5874876663628413,
+      "per_track": {
+       "catch-master": 0.4876543209876544,
+       "hearts-master": 0.574074074074074,
+       "midnightride-master": 0.5703125,
+       "psyop-master": 0.5306122448979592,
+       "whatitsounds-master": 0.42857142857142855,
+       "velvetmind": 0.8400000000000001,
+       "caustic-buggy": 0.7040816326530612,
+       "heatsync-continuum": 0.5859375,
+       "male-tears-talk-to-me": 0.546875,
+       "hyperestis-o-diva": 0.4489795918367347,
+       "matt-hart-decimate": 0.71875,
+       "caustic-hold-that-tiger": 0.6224489795918366,
+       "heatsync-far-beyond": 0.6805555555555555,
+       "male-tears-leave-it-alone": 0.59375,
+       "neon-funeral-high-tech-low-life": 0.6,
+       "hyperestis-safe-house": 0.53125,
+       "matt-hart-i-am-overlord": 0.5234375
+      },
+      "ci95_cluster": [
+       0.531536730913797,
+       0.5841185238621361
+      ],
+      "n_tracks": 17
+     },
+     "extratrees": {
+      "auc_pooled": 0.5359999999999999,
+      "auc_per_track_mean": 0.5540511482370727,
+      "per_track": {
+       "catch-master": 0.4876543209876544,
+       "hearts-master": 0.5493827160493827,
+       "midnightride-master": 0.5625,
+       "psyop-master": 0.5918367346938775,
+       "whatitsounds-master": 0.5408163265306123,
+       "velvetmind": 0.44,
+       "caustic-buggy": 0.5816326530612246,
+       "heatsync-continuum": 0.5859375,
+       "male-tears-talk-to-me": 0.6875,
+       "hyperestis-o-diva": 0.4285714285714286,
+       "matt-hart-decimate": 0.609375,
+       "caustic-hold-that-tiger": 0.4591836734693877,
+       "heatsync-far-beyond": 0.5416666666666666,
+       "male-tears-leave-it-alone": 0.5,
+       "neon-funeral-high-tech-low-life": 0.72,
+       "hyperestis-safe-house": 0.578125,
+       "matt-hart-i-am-overlord": 0.5546875
+      },
+      "ci95_cluster": [
+       0.5160787949967154,
+       0.5578208652881623
+      ],
+      "n_tracks": 17
+     },
+     "hgb": {
+      "auc_pooled": 0.530016,
+      "auc_per_track_mean": 0.5473978109762423,
+      "per_track": {
+       "catch-master": 0.537037037037037,
+       "hearts-master": 0.4876543209876543,
+       "midnightride-master": 0.5390625,
+       "psyop-master": 0.40816326530612246,
+       "whatitsounds-master": 0.4489795918367347,
+       "velvetmind": 0.32,
+       "caustic-buggy": 0.6020408163265306,
+       "heatsync-continuum": 0.7109375,
+       "male-tears-talk-to-me": 0.6484375,
+       "hyperestis-o-diva": 0.4489795918367347,
+       "matt-hart-decimate": 0.625,
+       "caustic-hold-that-tiger": 0.520408163265306,
+       "heatsync-far-beyond": 0.625,
+       "male-tears-leave-it-alone": 0.609375,
+       "neon-funeral-high-tech-low-life": 0.72,
+       "hyperestis-safe-house": 0.453125,
+       "matt-hart-i-am-overlord": 0.6015625
+      },
+      "ci95_cluster": [
+       0.4982131808877101,
+       0.5692321150096306
+      ],
+      "n_tracks": 17
+     }
+    },
+    "whole": {
+     "logreg": {
+      "auc_pooled": 0.527681660899654,
+      "auc_per_track_mean": 0.6764705882352942,
+      "per_track": {
+       "catch-master": 1.0,
+       "hearts-master": 1.0,
+       "midnightride-master": 0.0,
+       "psyop-master": 1.0,
+       "whatitsounds-master": 1.0,
+       "velvetmind": 0.0,
+       "caustic-buggy": 1.0,
+       "heatsync-continuum": 1.0,
+       "male-tears-talk-to-me": 0.5,
+       "hyperestis-o-diva": 0.0,
+       "matt-hart-decimate": 1.0,
+       "caustic-hold-that-tiger": 1.0,
+       "heatsync-far-beyond": 1.0,
+       "male-tears-leave-it-alone": 1.0,
+       "neon-funeral-high-tech-low-life": 0.0,
+       "hyperestis-safe-house": 0.0,
+       "matt-hart-i-am-overlord": 1.0
+      },
+      "ci95_cluster": [
+       0.48096885813148793,
+       0.5883217993079585
+      ],
+      "n_tracks": 17
+     },
+     "rf": {
+      "auc_pooled": 0.5086505190311419,
+      "auc_per_track_mean": 0.5882352941176471,
+      "per_track": {
+       "catch-master": 1.0,
+       "hearts-master": 0.0,
+       "midnightride-master": 0.0,
+       "psyop-master": 0.0,
+       "whatitsounds-master": 1.0,
+       "velvetmind": 1.0,
+       "caustic-buggy": 1.0,
+       "heatsync-continuum": 1.0,
+       "male-tears-talk-to-me": 0.0,
+       "hyperestis-o-diva": 0.0,
+       "matt-hart-decimate": 1.0,
+       "caustic-hold-that-tiger": 0.0,
+       "heatsync-far-beyond": 1.0,
+       "male-tears-leave-it-alone": 1.0,
+       "neon-funeral-high-tech-low-life": 0.0,
+       "hyperestis-safe-house": 1.0,
+       "matt-hart-i-am-overlord": 1.0
+      },
+      "ci95_cluster": [
+       0.4463667820069204,
+       0.57439446366782
+      ],
+      "n_tracks": 17
+     },
+     "extratrees": {
+      "auc_pooled": 0.5657439446366782,
+      "auc_per_track_mean": 0.6764705882352942,
+      "per_track": {
+       "catch-master": 0.0,
+       "hearts-master": 1.0,
+       "midnightride-master": 1.0,
+       "psyop-master": 0.0,
+       "whatitsounds-master": 1.0,
+       "velvetmind": 1.0,
+       "caustic-buggy": 1.0,
+       "heatsync-continuum": 0.0,
+       "male-tears-talk-to-me": 1.0,
+       "hyperestis-o-diva": 1.0,
+       "matt-hart-decimate": 1.0,
+       "caustic-hold-that-tiger": 0.0,
+       "heatsync-far-beyond": 0.0,
+       "male-tears-leave-it-alone": 1.0,
+       "neon-funeral-high-tech-low-life": 0.5,
+       "hyperestis-safe-house": 1.0,
+       "matt-hart-i-am-overlord": 1.0
+      },
+      "ci95_cluster": [
+       0.48788927335640137,
+       0.6730103806228374
+      ],
+      "n_tracks": 17
+     },
+     "hgb": {
+      "auc_pooled": 0.5086505190311418,
+      "auc_per_track_mean": 0.35294117647058826,
+      "per_track": {
+       "catch-master": 1.0,
+       "hearts-master": 0.0,
+       "midnightride-master": 0.5,
+       "psyop-master": 1.0,
+       "whatitsounds-master": 0.0,
+       "velvetmind": 0.0,
+       "caustic-buggy": 1.0,
+       "heatsync-continuum": 0.5,
+       "male-tears-talk-to-me": 0.5,
+       "hyperestis-o-diva": 0.0,
+       "matt-hart-decimate": 0.0,
+       "caustic-hold-that-tiger": 0.0,
+       "heatsync-far-beyond": 0.0,
+       "male-tears-leave-it-alone": 0.0,
+       "neon-funeral-high-tech-low-life": 0.0,
+       "hyperestis-safe-house": 0.5,
+       "matt-hart-i-am-overlord": 1.0
+      },
+      "ci95_cluster": [
+       0.4169550173010381,
+       0.5900086505190312
+      ],
+      "n_tracks": 17
+     }
+    }
+   },
+   "0": {
+    "seg30": {
+     "logreg": {
+      "auc_pooled": 0.5113920000000001,
+      "auc_per_track_mean": 0.5062184920264402,
+      "per_track": {
+       "catch-master": 0.5308641975308642,
+       "hearts-master": 0.5864197530864197,
+       "midnightride-master": 0.359375,
+       "psyop-master": 0.5510204081632653,
+       "whatitsounds-master": 0.5,
+       "velvetmind": 0.6000000000000001,
+       "caustic-buggy": 0.5918367346938775,
+       "heatsync-continuum": 0.546875,
+       "male-tears-talk-to-me": 0.5234375,
+       "hyperestis-o-diva": 0.46938775510204084,
+       "matt-hart-decimate": 0.46875,
+       "caustic-hold-that-tiger": 0.5714285714285714,
+       "heatsync-far-beyond": 0.4444444444444445,
+       "male-tears-leave-it-alone": 0.46875,
+       "neon-funeral-high-tech-low-life": 0.43999999999999995,
+       "hyperestis-safe-house": 0.4375,
+       "matt-hart-i-am-overlord": 0.515625
+      },
+      "ci95_cluster": [
+       0.48999352370561694,
+       0.5297661484938402
+      ],
+      "n_tracks": 17
+     },
+     "rf": {
+      "auc_pooled": 0.5527679999999999,
+      "auc_per_track_mean": 0.5904586140011561,
+      "per_track": {
+       "catch-master": 0.5370370370370371,
+       "hearts-master": 0.6481481481481481,
+       "midnightride-master": 0.5390625,
+       "psyop-master": 0.5714285714285714,
+       "whatitsounds-master": 0.4693877551020408,
+       "velvetmind": 0.64,
+       "caustic-buggy": 0.6428571428571428,
+       "heatsync-continuum": 0.5703125,
+       "male-tears-talk-to-me": 0.625,
+       "hyperestis-o-diva": 0.5306122448979591,
+       "matt-hart-decimate": 0.75,
+       "caustic-hold-that-tiger": 0.6020408163265306,
+       "heatsync-far-beyond": 0.5972222222222223,
+       "male-tears-leave-it-alone": 0.53125,
+       "neon-funeral-high-tech-low-life": 0.76,
+       "hyperestis-safe-house": 0.46875,
+       "matt-hart-i-am-overlord": 0.5546875
+      },
+      "ci95_cluster": [
+       0.5289942365835223,
+       0.5803839304370112
+      ],
+      "n_tracks": 17
+     },
+     "extratrees": {
+      "auc_pooled": 0.566592,
+      "auc_per_track_mean": 0.591068316215375,
+      "per_track": {
+       "catch-master": 0.5987654320987654,
+       "hearts-master": 0.5864197530864197,
+       "midnightride-master": 0.5234375,
+       "psyop-master": 0.5714285714285714,
+       "whatitsounds-master": 0.5306122448979591,
+       "velvetmind": 0.6,
+       "caustic-buggy": 0.5408163265306123,
+       "heatsync-continuum": 0.7265625,
+       "male-tears-talk-to-me": 0.515625,
+       "hyperestis-o-diva": 0.5918367346938775,
+       "matt-hart-decimate": 0.5625,
+       "caustic-hold-that-tiger": 0.6224489795918368,
+       "heatsync-far-beyond": 0.7083333333333334,
+       "male-tears-leave-it-alone": 0.53125,
+       "neon-funeral-high-tech-low-life": 0.76,
+       "hyperestis-safe-house": 0.484375,
+       "matt-hart-i-am-overlord": 0.59375
+      },
+      "ci95_cluster": [
+       0.5410131416159824,
+       0.5976218445048227
+      ],
+      "n_tracks": 17
+     },
+     "hgb": {
+      "auc_pooled": 0.5590080000000001,
+      "auc_per_track_mean": 0.5726707164347221,
+      "per_track": {
+       "catch-master": 0.611111111111111,
+       "hearts-master": 0.47530864197530864,
+       "midnightride-master": 0.5546875,
+       "psyop-master": 0.6326530612244897,
+       "whatitsounds-master": 0.5510204081632653,
+       "velvetmind": 0.31999999999999995,
+       "caustic-buggy": 0.5408163265306123,
+       "heatsync-continuum": 0.6484375,
+       "male-tears-talk-to-me": 0.734375,
+       "hyperestis-o-diva": 0.5510204081632653,
+       "matt-hart-decimate": 0.53125,
+       "caustic-hold-that-tiger": 0.5,
+       "heatsync-far-beyond": 0.5972222222222221,
+       "male-tears-leave-it-alone": 0.5078125,
+       "neon-funeral-high-tech-low-life": 0.8,
+       "hyperestis-safe-house": 0.453125,
+       "matt-hart-i-am-overlord": 0.7265625
+      },
+      "ci95_cluster": [
+       0.5261098740584255,
+       0.5979956597222222
+      ],
+      "n_tracks": 17
+     }
+    },
+    "whole": {
+     "logreg": {
+      "auc_pooled": 0.5311418685121108,
+      "auc_per_track_mean": 0.6764705882352942,
+      "per_track": {
+       "catch-master": 1.0,
+       "hearts-master": 1.0,
+       "midnightride-master": 0.0,
+       "psyop-master": 1.0,
+       "whatitsounds-master": 1.0,
+       "velvetmind": 0.0,
+       "caustic-buggy": 1.0,
+       "heatsync-continuum": 1.0,
+       "male-tears-talk-to-me": 0.5,
+       "hyperestis-o-diva": 0.0,
+       "matt-hart-decimate": 1.0,
+       "caustic-hold-that-tiger": 1.0,
+       "heatsync-far-beyond": 1.0,
+       "male-tears-leave-it-alone": 0.0,
+       "neon-funeral-high-tech-low-life": 1.0,
+       "hyperestis-safe-house": 0.0,
+       "matt-hart-i-am-overlord": 1.0
+      },
+      "ci95_cluster": [
+       0.4809688581314879,
+       0.5916955017301038
+      ],
+      "n_tracks": 17
+     },
+     "rf": {
+      "auc_pooled": 0.532871972318339,
+      "auc_per_track_mean": 0.7647058823529411,
+      "per_track": {
+       "catch-master": 1.0,
+       "hearts-master": 1.0,
+       "midnightride-master": 1.0,
+       "psyop-master": 1.0,
+       "whatitsounds-master": 1.0,
+       "velvetmind": 1.0,
+       "caustic-buggy": 1.0,
+       "heatsync-continuum": 0.0,
+       "male-tears-talk-to-me": 1.0,
+       "hyperestis-o-diva": 0.0,
+       "matt-hart-decimate": 1.0,
+       "caustic-hold-that-tiger": 0.0,
+       "heatsync-far-beyond": 1.0,
+       "male-tears-leave-it-alone": 0.0,
+       "neon-funeral-high-tech-low-life": 1.0,
+       "hyperestis-safe-house": 1.0,
+       "matt-hart-i-am-overlord": 1.0
+      },
+      "ci95_cluster": [
+       0.48780276816609,
+       0.6020761245674741
+      ],
+      "n_tracks": 17
+     },
+     "extratrees": {
+      "auc_pooled": 0.5501730103806228,
+      "auc_per_track_mean": 0.5588235294117647,
+      "per_track": {
+       "catch-master": 0.0,
+       "hearts-master": 1.0,
+       "midnightride-master": 0.0,
+       "psyop-master": 1.0,
+       "whatitsounds-master": 1.0,
+       "velvetmind": 0.0,
+       "caustic-buggy": 1.0,
+       "heatsync-continuum": 0.0,
+       "male-tears-talk-to-me": 1.0,
+       "hyperestis-o-diva": 1.0,
+       "matt-hart-decimate": 1.0,
+       "caustic-hold-that-tiger": 0.5,
+       "heatsync-far-beyond": 0.0,
+       "male-tears-leave-it-alone": 0.0,
+       "neon-funeral-high-tech-low-life": 1.0,
+       "hyperestis-safe-house": 1.0,
+       "matt-hart-i-am-overlord": 0.0
+      },
+      "ci95_cluster": [
+       0.47750865051903113,
+       0.6488321799307959
+      ],
+      "n_tracks": 17
+     },
+     "hgb": {
+      "auc_pooled": 0.4429065743944637,
+      "auc_per_track_mean": 0.5294117647058824,
+      "per_track": {
+       "catch-master": 0.0,
+       "hearts-master": 0.0,
+       "midnightride-master": 1.0,
+       "psyop-master": 0.0,
+       "whatitsounds-master": 0.5,
+       "velvetmind": 0.0,
+       "caustic-buggy": 1.0,
+       "heatsync-continuum": 0.5,
+       "male-tears-talk-to-me": 0.5,
+       "hyperestis-o-diva": 0.5,
+       "matt-hart-decimate": 0.0,
+       "caustic-hold-that-tiger": 1.0,
+       "heatsync-far-beyond": 1.0,
+       "male-tears-leave-it-alone": 1.0,
+       "neon-funeral-high-tech-low-life": 1.0,
+       "hyperestis-safe-house": 0.5,
+       "matt-hart-i-am-overlord": 0.5
+      },
+      "ci95_cluster": [
+       0.32698961937716264,
+       0.5363321799307958
+      ],
+      "n_tracks": 17
+     }
+    }
+   }
+  },
+  "aggregation": {
+   "inf": {
+    "logreg": {
+     "seg_1": {
+      "auc_median": 0.5155709342560554
+     },
+     "seg_2": {
+      "auc_median": 0.5155709342560554
+     },
+     "seg_4": {
+      "auc_median": 0.5190311418685121
+     },
+     "seg_all": {
+      "auc": 0.5536332179930796
+     },
+     "album_3": {
+      "auc_paired": 0.6771,
+      "auc_unpaired": 0.55145
+     },
+     "album_5": {
+      "auc_paired": 0.76945,
+      "auc_unpaired": 0.57385
+     },
+     "album_9": {
+      "auc_paired": 0.87985,
+      "auc_unpaired": 0.6168
+     }
+    },
+    "rf": {
+     "seg_1": {
+      "auc_median": 0.5501730103806228
+     },
+     "seg_2": {
+      "auc_median": 0.5605536332179931
+     },
+     "seg_4": {
+      "auc_median": 0.57439446366782
+     },
+     "seg_all": {
+      "auc": 0.6055363321799309
+     },
+     "album_3": {
+      "auc_paired": 0.9662,
+      "auc_unpaired": 0.6595
+     },
+     "album_5": {
+      "auc_paired": 0.99665,
+      "auc_unpaired": 0.72285
+     },
+     "album_9": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.8343
+     }
+    },
+    "extratrees": {
+     "seg_1": {
+      "auc_median": 0.5449826989619377
+     },
+     "seg_2": {
+      "auc_median": 0.560553633217993
+     },
+     "seg_4": {
+      "auc_median": 0.5709342560553634
+     },
+     "seg_all": {
+      "auc": 0.6055363321799307
+     },
+     "album_3": {
+      "auc_paired": 0.87075,
+      "auc_unpaired": 0.61875
+     },
+     "album_5": {
+      "auc_paired": 0.95745,
+      "auc_unpaired": 0.6596
+     },
+     "album_9": {
+      "auc_paired": 0.99835,
+      "auc_unpaired": 0.7396
+     }
+    },
+    "hgb": {
+     "seg_1": {
+      "auc_median": 0.5501730103806228
+     },
+     "seg_2": {
+      "auc_median": 0.57439446366782
+     },
+     "seg_4": {
+      "auc_median": 0.5882352941176471
+     },
+     "seg_all": {
+      "auc": 0.6228373702422145
+     },
+     "album_3": {
+      "auc_paired": 0.89565,
+      "auc_unpaired": 0.70675
+     },
+     "album_5": {
+      "auc_paired": 0.96335,
+      "auc_unpaired": 0.77475
+     },
+     "album_9": {
+      "auc_paired": 0.9996,
+      "auc_unpaired": 0.8988
+     }
+    }
+   },
+   "100": {
+    "logreg": {
+     "seg_1": {
+      "auc_median": 0.5121107266435987
+     },
+     "seg_2": {
+      "auc_median": 0.5190311418685121
+     },
+     "seg_4": {
+      "auc_median": 0.5190311418685121
+     },
+     "seg_all": {
+      "auc": 0.5259515570934257
+     },
+     "album_3": {
+      "auc_paired": 0.72115,
+      "auc_unpaired": 0.5491
+     },
+     "album_5": {
+      "auc_paired": 0.81205,
+      "auc_unpaired": 0.56765
+     },
+     "album_9": {
+      "auc_paired": 0.92345,
+      "auc_unpaired": 0.61315
+     }
+    },
+    "rf": {
+     "seg_1": {
+      "auc_median": 0.5363321799307958
+     },
+     "seg_2": {
+      "auc_median": 0.5501730103806228
+     },
+     "seg_4": {
+      "auc_median": 0.5674740484429066
+     },
+     "seg_all": {
+      "auc": 0.5709342560553633
+     },
+     "album_3": {
+      "auc_paired": 0.942,
+      "auc_unpaired": 0.6436
+     },
+     "album_5": {
+      "auc_paired": 0.9889,
+      "auc_unpaired": 0.703
+     },
+     "album_9": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.80595
+     }
+    },
+    "extratrees": {
+     "seg_1": {
+      "auc_median": 0.5311418685121108
+     },
+     "seg_2": {
+      "auc_median": 0.5406574394463668
+     },
+     "seg_4": {
+      "auc_median": 0.5467128027681661
+     },
+     "seg_all": {
+      "auc": 0.5847750865051903
+     },
+     "album_3": {
+      "auc_paired": 0.82025,
+      "auc_unpaired": 0.58825
+     },
+     "album_5": {
+      "auc_paired": 0.91875,
+      "auc_unpaired": 0.6199
+     },
+     "album_9": {
+      "auc_paired": 0.9948,
+      "auc_unpaired": 0.6934
+     }
+    },
+    "hgb": {
+     "seg_1": {
+      "auc_median": 0.527681660899654
+     },
+     "seg_2": {
+      "auc_median": 0.5397923875432526
+     },
+     "seg_4": {
+      "auc_median": 0.560553633217993
+     },
+     "seg_all": {
+      "auc": 0.5813148788927336
+     },
+     "album_3": {
+      "auc_paired": 0.77325,
+      "auc_unpaired": 0.64005
+     },
+     "album_5": {
+      "auc_paired": 0.86055,
+      "auc_unpaired": 0.6894
+     },
+     "album_9": {
+      "auc_paired": 0.9662,
+      "auc_unpaired": 0.7851
+     }
+    }
+   },
+   "30": {
+    "logreg": {
+     "seg_1": {
+      "auc_median": 0.5190311418685121
+     },
+     "seg_2": {
+      "auc_median": 0.5190311418685122
+     },
+     "seg_4": {
+      "auc_median": 0.5294117647058824
+     },
+     "seg_all": {
+      "auc": 0.560553633217993
+     },
+     "album_3": {
+      "auc_paired": 0.74395,
+      "auc_unpaired": 0.5733
+     },
+     "album_5": {
+      "auc_paired": 0.82985,
+      "auc_unpaired": 0.59615
+     },
+     "album_9": {
+      "auc_paired": 0.94285,
+      "auc_unpaired": 0.6575
+     }
+    },
+    "rf": {
+     "seg_1": {
+      "auc_median": 0.5709342560553633
+     },
+     "seg_2": {
+      "auc_median": 0.5916955017301038
+     },
+     "seg_4": {
+      "auc_median": 0.6089965397923875
+     },
+     "seg_all": {
+      "auc": 0.6228373702422145
+     },
+     "album_3": {
+      "auc_paired": 0.9925,
+      "auc_unpaired": 0.7227
+     },
+     "album_5": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.8006
+     },
+     "album_9": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.9203
+     }
+    },
+    "extratrees": {
+     "seg_1": {
+      "auc_median": 0.5692041522491349
+     },
+     "seg_2": {
+      "auc_median": 0.5813148788927336
+     },
+     "seg_4": {
+      "auc_median": 0.6055363321799307
+     },
+     "seg_all": {
+      "auc": 0.629757785467128
+     },
+     "album_3": {
+      "auc_paired": 0.98025,
+      "auc_unpaired": 0.70245
+     },
+     "album_5": {
+      "auc_paired": 0.9991,
+      "auc_unpaired": 0.7724
+     },
+     "album_9": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.8936
+     }
+    },
+    "hgb": {
+     "seg_1": {
+      "auc_median": 0.5882352941176471
+     },
+     "seg_2": {
+      "auc_median": 0.6228373702422145
+     },
+     "seg_4": {
+      "auc_median": 0.6643598615916955
+     },
+     "seg_all": {
+      "auc": 0.6816608996539792
+     },
+     "album_3": {
+      "auc_paired": 0.9958,
+      "auc_unpaired": 0.8122
+     },
+     "album_5": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.89735
+     },
+     "album_9": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.98045
+     }
+    }
+   },
+   "10": {
+    "logreg": {
+     "seg_1": {
+      "auc_median": 0.5216262975778547
+     },
+     "seg_2": {
+      "auc_median": 0.5294117647058824
+     },
+     "seg_4": {
+      "auc_median": 0.532871972318339
+     },
+     "seg_all": {
+      "auc": 0.5363321799307958
+     },
+     "album_3": {
+      "auc_paired": 0.7544,
+      "auc_unpaired": 0.57675
+     },
+     "album_5": {
+      "auc_paired": 0.82495,
+      "auc_unpaired": 0.59705
+     },
+     "album_9": {
+      "auc_paired": 0.93815,
+      "auc_unpaired": 0.65805
+     }
+    },
+    "rf": {
+     "seg_1": {
+      "auc_median": 0.5449826989619377
+     },
+     "seg_2": {
+      "auc_median": 0.5501730103806228
+     },
+     "seg_4": {
+      "auc_median": 0.5605536332179931
+     },
+     "seg_all": {
+      "auc": 0.5570934256055363
+     },
+     "album_3": {
+      "auc_paired": 0.88055,
+      "auc_unpaired": 0.6293
+     },
+     "album_5": {
+      "auc_paired": 0.95175,
+      "auc_unpaired": 0.6807
+     },
+     "album_9": {
+      "auc_paired": 0.99985,
+      "auc_unpaired": 0.7854
+     }
+    },
+    "extratrees": {
+     "seg_1": {
+      "auc_median": 0.5397923875432526
+     },
+     "seg_2": {
+      "auc_median": 0.5501730103806228
+     },
+     "seg_4": {
+      "auc_median": 0.5570934256055362
+     },
+     "seg_all": {
+      "auc": 0.5709342560553633
+     },
+     "album_3": {
+      "auc_paired": 0.92795,
+      "auc_unpaired": 0.61175
+     },
+     "album_5": {
+      "auc_paired": 0.981,
+      "auc_unpaired": 0.65585
+     },
+     "album_9": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.7393
+     }
+    },
+    "hgb": {
+     "seg_1": {
+      "auc_median": 0.5640138408304498
+     },
+     "seg_2": {
+      "auc_median": 0.5847750865051904
+     },
+     "seg_4": {
+      "auc_median": 0.6124567474048442
+     },
+     "seg_all": {
+      "auc": 0.6401384083044982
+     },
+     "album_3": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.7121
+     },
+     "album_5": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.77735
+     },
+     "album_9": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.9
+     }
+    }
+   },
+   "1": {
+    "logreg": {
+     "seg_1": {
+      "auc_median": 0.5121107266435987
+     },
+     "seg_2": {
+      "auc_median": 0.5086505190311419
+     },
+     "seg_4": {
+      "auc_median": 0.5086505190311419
+     },
+     "seg_all": {
+      "auc": 0.5121107266435987
+     },
+     "album_3": {
+      "auc_paired": 0.56285,
+      "auc_unpaired": 0.5219
+     },
+     "album_5": {
+      "auc_paired": 0.593,
+      "auc_unpaired": 0.52505
+     },
+     "album_9": {
+      "auc_paired": 0.65255,
+      "auc_unpaired": 0.5379
+     }
+    },
+    "rf": {
+     "seg_1": {
+      "auc_median": 0.5570934256055363
+     },
+     "seg_2": {
+      "auc_median": 0.5743944636678201
+     },
+     "seg_4": {
+      "auc_median": 0.5847750865051904
+     },
+     "seg_all": {
+      "auc": 0.5882352941176471
+     },
+     "album_3": {
+      "auc_paired": 0.979,
+      "auc_unpaired": 0.6665
+     },
+     "album_5": {
+      "auc_paired": 0.99945,
+      "auc_unpaired": 0.7318
+     },
+     "album_9": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.846
+     }
+    },
+    "extratrees": {
+     "seg_1": {
+      "auc_median": 0.5346020761245676
+     },
+     "seg_2": {
+      "auc_median": 0.5467128027681661
+     },
+     "seg_4": {
+      "auc_median": 0.560553633217993
+     },
+     "seg_all": {
+      "auc": 0.560553633217993
+     },
+     "album_3": {
+      "auc_paired": 0.91145,
+      "auc_unpaired": 0.58585
+     },
+     "album_5": {
+      "auc_paired": 0.9755,
+      "auc_unpaired": 0.62035
+     },
+     "album_9": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.6846
+     }
+    },
+    "hgb": {
+     "seg_1": {
+      "auc_median": 0.5311418685121108
+     },
+     "seg_2": {
+      "auc_median": 0.546712802768166
+     },
+     "seg_4": {
+      "auc_median": 0.5570934256055362
+     },
+     "seg_all": {
+      "auc": 0.5640138408304498
+     },
+     "album_3": {
+      "auc_paired": 0.7724,
+      "auc_unpaired": 0.60425
+     },
+     "album_5": {
+      "auc_paired": 0.85945,
+      "auc_unpaired": 0.6369
+     },
+     "album_9": {
+      "auc_paired": 0.966,
+      "auc_unpaired": 0.7168
+     }
+    }
+   },
+   "0": {
+    "logreg": {
+     "seg_1": {
+      "auc_median": 0.5155709342560553
+     },
+     "seg_2": {
+      "auc_median": 0.5017301038062284
+     },
+     "seg_4": {
+      "auc_median": 0.4982698961937716
+     },
+     "seg_all": {
+      "auc": 0.5155709342560554
+     },
+     "album_3": {
+      "auc_paired": 0.5342,
+      "auc_unpaired": 0.50795
+     },
+     "album_5": {
+      "auc_paired": 0.55655,
+      "auc_unpaired": 0.5119
+     },
+     "album_9": {
+      "auc_paired": 0.6012,
+      "auc_unpaired": 0.5209
+     }
+    },
+    "rf": {
+     "seg_1": {
+      "auc_median": 0.5588235294117647
+     },
+     "seg_2": {
+      "auc_median": 0.5778546712802768
+     },
+     "seg_4": {
+      "auc_median": 0.5951557093425606
+     },
+     "seg_all": {
+      "auc": 0.6193771626297577
+     },
+     "album_3": {
+      "auc_paired": 0.98685,
+      "auc_unpaired": 0.6979
+     },
+     "album_5": {
+      "auc_paired": 0.9998,
+      "auc_unpaired": 0.77615
+     },
+     "album_9": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.8961
+     }
+    },
+    "extratrees": {
+     "seg_1": {
+      "auc_median": 0.5674740484429066
+     },
+     "seg_2": {
+      "auc_median": 0.5813148788927336
+     },
+     "seg_4": {
+      "auc_median": 0.5916955017301038
+     },
+     "seg_all": {
+      "auc": 0.5986159169550173
+     },
+     "album_3": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.6803
+     },
+     "album_5": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.7423
+     },
+     "album_9": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.85965
+     }
+    },
+    "hgb": {
+     "seg_1": {
+      "auc_median": 0.5674740484429065
+     },
+     "seg_2": {
+      "auc_median": 0.5813148788927336
+     },
+     "seg_4": {
+      "auc_median": 0.5986159169550173
+     },
+     "seg_all": {
+      "auc": 0.6262975778546713
+     },
+     "album_3": {
+      "auc_paired": 0.9168,
+      "auc_unpaired": 0.6891
+     },
+     "album_5": {
+      "auc_paired": 0.97705,
+      "auc_unpaired": 0.7557
+     },
+     "album_9": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.8734
+     }
+    }
+   }
+  }
+ },
+ "runtime_s": 1149.1,
+ "multiband": {
+  "width12_f0.0": {
+   "rows": [
+    {
+     "track": "digitalghost-master",
+     "duration_s": 145.8,
+     "capacity_bits": 1392,
+     "framed_bits": 216,
+     "payload_flips": 93,
+     "chaff_cap": 0,
+     "chaff_flips": 0,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -46.71911252101903,
+     "real_decode_ok_f0": true
+    },
+    {
+     "track": "golden-master",
+     "duration_s": 202.4,
+     "capacity_bits": 2288,
+     "framed_bits": 216,
+     "payload_flips": 110,
+     "chaff_cap": 0,
+     "chaff_flips": 0,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -46.930308016769715,
+     "real_decode_ok_f0": true
+    },
+    {
+     "track": "innocente-master",
+     "duration_s": 389.20000000000005,
+     "capacity_bits": 3545,
+     "framed_bits": 216,
+     "payload_flips": 104,
+     "chaff_cap": 0,
+     "chaff_flips": 0,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -54.32656373710123,
+     "real_decode_ok_f0": true
+    },
+    {
+     "track": "more-master",
+     "duration_s": 176.4,
+     "capacity_bits": 1914,
+     "framed_bits": 216,
+     "payload_flips": 108,
+     "chaff_cap": 0,
+     "chaff_flips": 0,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -42.84304455775266,
+     "real_decode_ok_f0": true
+    },
+    {
+     "track": "nightclub-premaster",
+     "duration_s": 215.4,
+     "capacity_bits": 2718,
+     "framed_bits": 216,
+     "payload_flips": 96,
+     "chaff_cap": 0,
+     "chaff_flips": 0,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -51.653653926769756,
+     "real_decode_ok_f0": true
+    },
+    {
+     "track": "sabrina-premaster",
+     "duration_s": 248.20000000000002,
+     "capacity_bits": 2987,
+     "framed_bits": 216,
+     "payload_flips": 121,
+     "chaff_cap": 0,
+     "chaff_flips": 0,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -51.709670650996856,
+     "real_decode_ok_f0": true
+    }
+   ],
+   "auc_seg30": {
+    "signbal_logreg": {
+     "auc": 0.5073696145124716,
+     "mean_per_track": 0.5423256802721088,
+     "n_seg_per_class": 42,
+     "bootstrap_ci95": [
+      0.4767011834319526,
+      0.5683391003460208
+     ]
+    },
+    "signbal_rf": {
+     "auc": 0.4580498866213152,
+     "mean_per_track": 0.4675847978080121,
+     "n_seg_per_class": 42
+    },
+    "signbal_extratrees": {
+     "auc": 0.4733560090702948,
+     "mean_per_track": 0.438212396069539,
+     "n_seg_per_class": 42
+    },
+    "signbal_hgb": {
+     "auc": 0.4305555555555555,
+     "mean_per_track": 0.44203054138321995,
+     "n_seg_per_class": 42
+    },
+    "signaware_logreg": {
+     "auc": 0.49716553287981863,
+     "mean_per_track": 0.47762944066515495,
+     "n_seg_per_class": 42,
+     "bootstrap_ci95": [
+      0.4537037037037037,
+      0.5247933884297521
+     ]
+    },
+    "signaware_rf": {
+     "auc": 0.4863945578231293,
+     "mean_per_track": 0.4840948601662887,
+     "n_seg_per_class": 42
+    },
+    "signaware_extratrees": {
+     "auc": 0.5249433106575965,
+     "mean_per_track": 0.5126873110355253,
+     "n_seg_per_class": 42
+    },
+    "signaware_hgb": {
+     "auc": 0.5272108843537415,
+     "mean_per_track": 0.5122512755102041,
+     "n_seg_per_class": 42
+    },
+    "full_logreg": {
+     "auc": 0.49603174603174605,
+     "mean_per_track": 0.48116095049130764,
+     "n_seg_per_class": 42,
+     "bootstrap_ci95": [
+      0.45138888888888884,
+      0.523156899810964
+     ]
+    },
+    "full_rf": {
+     "auc": 0.4846938775510204,
+     "mean_per_track": 0.47304610733182156,
+     "n_seg_per_class": 42
+    },
+    "full_extratrees": {
+     "auc": 0.5535714285714286,
+     "mean_per_track": 0.5738751889644748,
+     "n_seg_per_class": 42
+    },
+    "full_hgb": {
+     "auc": 0.5331632653061225,
+     "mean_per_track": 0.5346138038548753,
+     "n_seg_per_class": 42
+    }
+   },
+   "auc_whole": {
+    "signbal_logreg": {
+     "auc": 0.5555555555555556,
+     "mean_per_track": 0.6666666666666666
+    },
+    "signaware_logreg": {
+     "auc": 0.4166666666666667,
+     "mean_per_track": 0.3333333333333333
+    },
+    "full_logreg": {
+     "auc": 0.4166666666666667,
+     "mean_per_track": 0.3333333333333333
+    }
+   },
+   "album": {
+    "signaware": {
+     "album_3": {
+      "auc_paired": 0.50105,
+      "auc_unpaired": 0.4985
+     },
+     "album_5": {
+      "auc_paired": 0.16785,
+      "auc_unpaired": 0.3616
+     },
+     "track_mean_auc": 0.5833333333333334
+    },
+    "full": {
+     "album_3": {
+      "auc_paired": 0.2987,
+      "auc_unpaired": 0.4385
+     },
+     "album_5": {
+      "auc_paired": 0.16785,
+      "auc_unpaired": 0.33205
+     },
+     "track_mean_auc": 0.5
+    }
+   }
+  },
+  "width12_f0.25": {
+   "rows": [
+    {
+     "track": "digitalghost-master",
+     "duration_s": 145.8,
+     "capacity_bits": 1392,
+     "framed_bits": 216,
+     "payload_flips": 93,
+     "chaff_cap": 23,
+     "chaff_flips": 23,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -46.71911252101903,
+     "real_decode_ok_f0": true
+    },
+    {
+     "track": "golden-master",
+     "duration_s": 202.4,
+     "capacity_bits": 2288,
+     "framed_bits": 216,
+     "payload_flips": 110,
+     "chaff_cap": 28,
+     "chaff_flips": 28,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -46.930308016769715,
+     "real_decode_ok_f0": true
+    },
+    {
+     "track": "innocente-master",
+     "duration_s": 389.20000000000005,
+     "capacity_bits": 3545,
+     "framed_bits": 216,
+     "payload_flips": 104,
+     "chaff_cap": 26,
+     "chaff_flips": 26,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -54.32656373710123,
+     "real_decode_ok_f0": true
+    },
+    {
+     "track": "more-master",
+     "duration_s": 176.4,
+     "capacity_bits": 1914,
+     "framed_bits": 216,
+     "payload_flips": 108,
+     "chaff_cap": 27,
+     "chaff_flips": 27,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -42.84304455775266,
+     "real_decode_ok_f0": true
+    },
+    {
+     "track": "nightclub-premaster",
+     "duration_s": 215.4,
+     "capacity_bits": 2718,
+     "framed_bits": 216,
+     "payload_flips": 96,
+     "chaff_cap": 24,
+     "chaff_flips": 24,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -51.653653926769756,
+     "real_decode_ok_f0": true
+    },
+    {
+     "track": "sabrina-premaster",
+     "duration_s": 248.20000000000002,
+     "capacity_bits": 2987,
+     "framed_bits": 216,
+     "payload_flips": 121,
+     "chaff_cap": 30,
+     "chaff_flips": 30,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -51.709670650996856,
+     "real_decode_ok_f0": true
+    }
+   ],
+   "auc_seg30": {
+    "signbal_logreg": {
+     "auc": 0.5036848072562358,
+     "mean_per_track": 0.5131272439531368,
+     "n_seg_per_class": 42,
+     "bootstrap_ci95": [
+      0.48212928571428565,
+      0.546530612244898
+     ]
+    },
+    "signbal_rf": {
+     "auc": 0.5201247165532881,
+     "mean_per_track": 0.5382472363945578,
+     "n_seg_per_class": 42
+    },
+    "signbal_extratrees": {
+     "auc": 0.5433673469387755,
+     "mean_per_track": 0.5591573365457294,
+     "n_seg_per_class": 42
+    },
+    "signbal_hgb": {
+     "auc": 0.5175736961451247,
+     "mean_per_track": 0.5421862008692365,
+     "n_seg_per_class": 42
+    },
+    "signaware_logreg": {
+     "auc": 0.5090702947845805,
+     "mean_per_track": 0.5275151171579743,
+     "n_seg_per_class": 42,
+     "bootstrap_ci95": [
+      0.4888888888888889,
+      0.5454545454545454
+     ]
+    },
+    "signaware_rf": {
+     "auc": 0.5198412698412698,
+     "mean_per_track": 0.5019883786848073,
+     "n_seg_per_class": 42
+    },
+    "signaware_extratrees": {
+     "auc": 0.5155895691609977,
+     "mean_per_track": 0.5216601710128496,
+     "n_seg_per_class": 42
+    },
+    "signaware_hgb": {
+     "auc": 0.5422335600907029,
+     "mean_per_track": 0.5413722363945578,
+     "n_seg_per_class": 42
+    },
+    "full_logreg": {
+     "auc": 0.506235827664399,
+     "mean_per_track": 0.5167382369614513,
+     "n_seg_per_class": 42,
+     "bootstrap_ci95": [
+      0.49,
+      0.5288763078980755
+     ]
+    },
+    "full_rf": {
+     "auc": 0.5396825396825398,
+     "mean_per_track": 0.5491151738473167,
+     "n_seg_per_class": 42
+    },
+    "full_extratrees": {
+     "auc": 0.5351473922902494,
+     "mean_per_track": 0.5511118197278913,
+     "n_seg_per_class": 42
+    },
+    "full_hgb": {
+     "auc": 0.5433673469387754,
+     "mean_per_track": 0.5294502314814814,
+     "n_seg_per_class": 42
+    }
+   },
+   "auc_whole": {
+    "signbal_logreg": {
+     "auc": 0.4722222222222222,
+     "mean_per_track": 0.5
+    },
+    "signaware_logreg": {
+     "auc": 0.5000000000000001,
+     "mean_per_track": 0.5
+    },
+    "full_logreg": {
+     "auc": 0.5000000000000001,
+     "mean_per_track": 0.5
+    }
+   },
+   "album": {
+    "signaware": {
+     "album_3": {
+      "auc_paired": 0.8497,
+      "auc_unpaired": 0.55075
+     },
+     "album_5": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.61235
+     },
+     "track_mean_auc": 0.5555555555555556
+    },
+    "full": {
+     "album_3": {
+      "auc_paired": 0.8472,
+      "auc_unpaired": 0.54465
+     },
+     "album_5": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.6101
+     },
+     "track_mean_auc": 0.5277777777777778
+    }
+   }
+  },
+  "width12_f0.5": {
+   "rows": [
+    {
+     "track": "digitalghost-master",
+     "duration_s": 145.8,
+     "capacity_bits": 1392,
+     "framed_bits": 216,
+     "payload_flips": 93,
+     "chaff_cap": 46,
+     "chaff_flips": 46,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -46.71911252101903,
+     "real_decode_ok_f0": true
+    },
+    {
+     "track": "golden-master",
+     "duration_s": 202.4,
+     "capacity_bits": 2288,
+     "framed_bits": 216,
+     "payload_flips": 110,
+     "chaff_cap": 55,
+     "chaff_flips": 55,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -46.930308016769715,
+     "real_decode_ok_f0": true
+    },
+    {
+     "track": "innocente-master",
+     "duration_s": 389.20000000000005,
+     "capacity_bits": 3545,
+     "framed_bits": 216,
+     "payload_flips": 104,
+     "chaff_cap": 52,
+     "chaff_flips": 52,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -54.32656373710123,
+     "real_decode_ok_f0": true
+    },
+    {
+     "track": "more-master",
+     "duration_s": 176.4,
+     "capacity_bits": 1914,
+     "framed_bits": 216,
+     "payload_flips": 108,
+     "chaff_cap": 54,
+     "chaff_flips": 54,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -42.84304455775266,
+     "real_decode_ok_f0": true
+    },
+    {
+     "track": "nightclub-premaster",
+     "duration_s": 215.4,
+     "capacity_bits": 2718,
+     "framed_bits": 216,
+     "payload_flips": 96,
+     "chaff_cap": 48,
+     "chaff_flips": 48,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -51.653653926769756,
+     "real_decode_ok_f0": true
+    },
+    {
+     "track": "sabrina-premaster",
+     "duration_s": 248.20000000000002,
+     "capacity_bits": 2987,
+     "framed_bits": 216,
+     "payload_flips": 121,
+     "chaff_cap": 60,
+     "chaff_flips": 60,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -51.709670650996856,
+     "real_decode_ok_f0": true
+    }
+   ],
+   "auc_seg30": {
+    "signbal_logreg": {
+     "auc": 0.5079365079365079,
+     "mean_per_track": 0.5110663501511715,
+     "n_seg_per_class": 42,
+     "bootstrap_ci95": [
+      0.5,
+      0.5266709276844411
+     ]
+    },
+    "signbal_rf": {
+     "auc": 0.4931972789115646,
+     "mean_per_track": 0.48594045256991686,
+     "n_seg_per_class": 42
+    },
+    "signbal_extratrees": {
+     "auc": 0.5,
+     "mean_per_track": 0.4939293981481481,
+     "n_seg_per_class": 42
+    },
+    "signbal_hgb": {
+     "auc": 0.5048185941043083,
+     "mean_per_track": 0.4932769982993197,
+     "n_seg_per_class": 42
+    },
+    "signaware_logreg": {
+     "auc": 0.5255102040816326,
+     "mean_per_track": 0.5407603458049887,
+     "n_seg_per_class": 42,
+     "bootstrap_ci95": [
+      0.5074856301939059,
+      0.5639017443930224
+     ]
+    },
+    "signaware_rf": {
+     "auc": 0.5708616780045351,
+     "mean_per_track": 0.5869973544973545,
+     "n_seg_per_class": 42
+    },
+    "signaware_extratrees": {
+     "auc": 0.5090702947845804,
+     "mean_per_track": 0.5034108087679516,
+     "n_seg_per_class": 42
+    },
+    "signaware_hgb": {
+     "auc": 0.5598072562358276,
+     "mean_per_track": 0.5608803382464097,
+     "n_seg_per_class": 42
+    },
+    "full_logreg": {
+     "auc": 0.5345804988662132,
+     "mean_per_track": 0.5925659013605442,
+     "n_seg_per_class": 42,
+     "bootstrap_ci95": [
+      0.5264723378941106,
+      0.5710069444444444
+     ]
+    },
+    "full_rf": {
+     "auc": 0.5328798185941043,
+     "mean_per_track": 0.55369708994709,
+     "n_seg_per_class": 42
+    },
+    "full_extratrees": {
+     "auc": 0.4776077097505669,
+     "mean_per_track": 0.4678507653061224,
+     "n_seg_per_class": 42
+    },
+    "full_hgb": {
+     "auc": 0.5632086167800454,
+     "mean_per_track": 0.5571419123204838,
+     "n_seg_per_class": 42
+    }
+   },
+   "auc_whole": {
+    "signbal_logreg": {
+     "auc": 0.5555555555555556,
+     "mean_per_track": 0.8333333333333334
+    },
+    "signaware_logreg": {
+     "auc": 0.6111111111111112,
+     "mean_per_track": 0.8333333333333334
+    },
+    "full_logreg": {
+     "auc": 0.5555555555555556,
+     "mean_per_track": 0.8333333333333334
+    }
+   },
+   "album": {
+    "signaware": {
+     "album_3": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.61125
+     },
+     "album_5": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.69675
+     },
+     "track_mean_auc": 0.5833333333333334
+    },
+    "full": {
+     "album_3": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.625
+     },
+     "album_5": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.8051
+     },
+     "track_mean_auc": 0.6111111111111112
+    }
+   }
+  },
+  "width12_f1.0": {
+   "rows": [
+    {
+     "track": "digitalghost-master",
+     "duration_s": 145.8,
+     "capacity_bits": 1392,
+     "framed_bits": 216,
+     "payload_flips": 93,
+     "chaff_cap": 93,
+     "chaff_flips": 55,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -46.71911252101903,
+     "real_decode_ok_f0": true
+    },
+    {
+     "track": "golden-master",
+     "duration_s": 202.4,
+     "capacity_bits": 2288,
+     "framed_bits": 216,
+     "payload_flips": 110,
+     "chaff_cap": 110,
+     "chaff_flips": 68,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -46.930308016769715,
+     "real_decode_ok_f0": true
+    },
+    {
+     "track": "innocente-master",
+     "duration_s": 389.20000000000005,
+     "capacity_bits": 3545,
+     "framed_bits": 216,
+     "payload_flips": 104,
+     "chaff_cap": 104,
+     "chaff_flips": 66,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -54.32656373710123,
+     "real_decode_ok_f0": true
+    },
+    {
+     "track": "more-master",
+     "duration_s": 176.4,
+     "capacity_bits": 1914,
+     "framed_bits": 216,
+     "payload_flips": 108,
+     "chaff_cap": 108,
+     "chaff_flips": 70,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -42.84304455775266,
+     "real_decode_ok_f0": true
+    },
+    {
+     "track": "nightclub-premaster",
+     "duration_s": 215.4,
+     "capacity_bits": 2718,
+     "framed_bits": 216,
+     "payload_flips": 96,
+     "chaff_cap": 96,
+     "chaff_flips": 72,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -51.653653926769756,
+     "real_decode_ok_f0": true
+    },
+    {
+     "track": "sabrina-premaster",
+     "duration_s": 248.20000000000002,
+     "capacity_bits": 2987,
+     "framed_bits": 216,
+     "payload_flips": 121,
+     "chaff_cap": 121,
+     "chaff_flips": 75,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -51.709670650996856,
+     "real_decode_ok_f0": true
+    }
+   ],
+   "auc_seg30": {
+    "signbal_logreg": {
+     "auc": 0.5,
+     "mean_per_track": 0.5,
+     "n_seg_per_class": 42,
+     "bootstrap_ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "signbal_rf": {
+     "auc": 0.49999999999999994,
+     "mean_per_track": 0.5,
+     "n_seg_per_class": 42
+    },
+    "signbal_extratrees": {
+     "auc": 0.5,
+     "mean_per_track": 0.5,
+     "n_seg_per_class": 42
+    },
+    "signbal_hgb": {
+     "auc": 0.5,
+     "mean_per_track": 0.5,
+     "n_seg_per_class": 42
+    },
+    "signaware_logreg": {
+     "auc": 0.5277777777777778,
+     "mean_per_track": 0.5457501889644747,
+     "n_seg_per_class": 42,
+     "bootstrap_ci95": [
+      0.513469387755102,
+      0.5574778931180315
+     ]
+    },
+    "signaware_rf": {
+     "auc": 0.5589569160997733,
+     "mean_per_track": 0.5705390211640212,
+     "n_seg_per_class": 42
+    },
+    "signaware_extratrees": {
+     "auc": 0.5252267573696145,
+     "mean_per_track": 0.5111160714285714,
+     "n_seg_per_class": 42
+    },
+    "signaware_hgb": {
+     "auc": 0.5328798185941044,
+     "mean_per_track": 0.5530432728647015,
+     "n_seg_per_class": 42
+    },
+    "full_logreg": {
+     "auc": 0.5340136054421769,
+     "mean_per_track": 0.566896022297808,
+     "n_seg_per_class": 42,
+     "bootstrap_ci95": [
+      0.5249999999999999,
+      0.5609756097560976
+     ]
+    },
+    "full_rf": {
+     "auc": 0.5589569160997733,
+     "mean_per_track": 0.5830099678760393,
+     "n_seg_per_class": 42
+    },
+    "full_extratrees": {
+     "auc": 0.4625850340136054,
+     "mean_per_track": 0.4368667328042328,
+     "n_seg_per_class": 42
+    },
+    "full_hgb": {
+     "auc": 0.522108843537415,
+     "mean_per_track": 0.5334209656084656,
+     "n_seg_per_class": 42
+    }
+   },
+   "auc_whole": {
+    "signbal_logreg": {
+     "auc": 0.5,
+     "mean_per_track": 0.5
+    },
+    "signaware_logreg": {
+     "auc": 0.5555555555555556,
+     "mean_per_track": 0.6666666666666666
+    },
+    "full_logreg": {
+     "auc": 0.5555555555555556,
+     "mean_per_track": 0.6666666666666666
+    }
+   },
+   "album": {
+    "signaware": {
+     "album_3": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.6447
+     },
+     "album_5": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.8051
+     },
+     "track_mean_auc": 0.6388888888888888
+    },
+    "full": {
+     "album_3": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.69015
+     },
+     "album_5": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.86175
+     },
+     "track_mean_auc": 0.638888888888889
+    }
+   }
+  },
+  "fft12_f0.0": {
+   "rows": [
+    {
+     "track": "digitalghost-master",
+     "duration_s": 145.8,
+     "capacity_bits": 1603,
+     "framed_bits": 216,
+     "payload_flips": 107,
+     "chaff_cap": 0,
+     "chaff_flips": 0,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -40.85933298724189,
+     "real_decode_ok_f0": true
+    },
+    {
+     "track": "golden-master",
+     "duration_s": 202.4,
+     "capacity_bits": 2842,
+     "framed_bits": 216,
+     "payload_flips": 111,
+     "chaff_cap": 0,
+     "chaff_flips": 0,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -40.49452238215544,
+     "real_decode_ok_f0": true
+    },
+    {
+     "track": "innocente-master",
+     "duration_s": 389.20000000000005,
+     "capacity_bits": 4370,
+     "framed_bits": 216,
+     "payload_flips": 106,
+     "chaff_cap": 0,
+     "chaff_flips": 0,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -45.90779787790385,
+     "real_decode_ok_f0": true
+    },
+    {
+     "track": "more-master",
+     "duration_s": 176.4,
+     "capacity_bits": 2383,
+     "framed_bits": 216,
+     "payload_flips": 128,
+     "chaff_cap": 0,
+     "chaff_flips": 0,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -39.20594236649891,
+     "real_decode_ok_f0": true
+    },
+    {
+     "track": "nightclub-premaster",
+     "duration_s": 215.4,
+     "capacity_bits": 2414,
+     "framed_bits": 216,
+     "payload_flips": 105,
+     "chaff_cap": 0,
+     "chaff_flips": 0,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -45.22507899537751,
+     "real_decode_ok_f0": true
+    },
+    {
+     "track": "sabrina-premaster",
+     "duration_s": 248.20000000000002,
+     "capacity_bits": 2709,
+     "framed_bits": 216,
+     "payload_flips": 121,
+     "chaff_cap": 0,
+     "chaff_flips": 0,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -43.25629776891063,
+     "real_decode_ok_f0": true
+    }
+   ],
+   "auc_seg30": {
+    "signbal_logreg": {
+     "auc": 0.5068027210884354,
+     "mean_per_track": 0.5325992063492063,
+     "n_seg_per_class": 42,
+     "bootstrap_ci95": [
+      0.4895723010857957,
+      0.5487500000000001
+     ]
+    },
+    "signbal_rf": {
+     "auc": 0.5272108843537415,
+     "mean_per_track": 0.5391834372637944,
+     "n_seg_per_class": 42
+    },
+    "signbal_extratrees": {
+     "auc": 0.5096371882086168,
+     "mean_per_track": 0.4994336970899471,
+     "n_seg_per_class": 42
+    },
+    "signbal_hgb": {
+     "auc": 0.5070861678004535,
+     "mean_per_track": 0.5297811555177626,
+     "n_seg_per_class": 42
+    },
+    "signaware_logreg": {
+     "auc": 0.5470521541950113,
+     "mean_per_track": 0.5726714852607709,
+     "n_seg_per_class": 42,
+     "bootstrap_ci95": [
+      0.5269970414201184,
+      0.593864134404675
+     ]
+    },
+    "signaware_rf": {
+     "auc": 0.5187074829931972,
+     "mean_per_track": 0.5431632653061225,
+     "n_seg_per_class": 42
+    },
+    "signaware_extratrees": {
+     "auc": 0.4895124716553288,
+     "mean_per_track": 0.5119234221466363,
+     "n_seg_per_class": 42
+    },
+    "signaware_hgb": {
+     "auc": 0.503968253968254,
+     "mean_per_track": 0.46527269935752075,
+     "n_seg_per_class": 42
+    },
+    "full_logreg": {
+     "auc": 0.5408163265306123,
+     "mean_per_track": 0.5710770975056689,
+     "n_seg_per_class": 42,
+     "bootstrap_ci95": [
+      0.5121951219512195,
+      0.585
+     ]
+    },
+    "full_rf": {
+     "auc": 0.5068027210884354,
+     "mean_per_track": 0.5152971466364323,
+     "n_seg_per_class": 42
+    },
+    "full_extratrees": {
+     "auc": 0.5002834467120182,
+     "mean_per_track": 0.4896808862433863,
+     "n_seg_per_class": 42
+    },
+    "full_hgb": {
+     "auc": 0.5090702947845804,
+     "mean_per_track": 0.5151888463718821,
+     "n_seg_per_class": 42
+    }
+   },
+   "auc_whole": {
+    "signbal_logreg": {
+     "auc": 0.5555555555555556,
+     "mean_per_track": 0.8333333333333334
+    },
+    "signaware_logreg": {
+     "auc": 0.5277777777777777,
+     "mean_per_track": 0.6666666666666666
+    },
+    "full_logreg": {
+     "auc": 0.5277777777777777,
+     "mean_per_track": 0.6666666666666666
+    }
+   },
+   "album": {
+    "signaware": {
+     "album_3": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.6486
+     },
+     "album_5": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.81045
+     },
+     "track_mean_auc": 0.6388888888888888
+    },
+    "full": {
+     "album_3": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.63825
+     },
+     "album_5": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.80715
+     },
+     "track_mean_auc": 0.6111111111111112
+    }
+   }
+  },
+  "fft12_f0.25": {
+   "rows": [
+    {
+     "track": "digitalghost-master",
+     "duration_s": 145.8,
+     "capacity_bits": 1603,
+     "framed_bits": 216,
+     "payload_flips": 107,
+     "chaff_cap": 27,
+     "chaff_flips": 27,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -40.85933298724189,
+     "real_decode_ok_f0": true
+    },
+    {
+     "track": "golden-master",
+     "duration_s": 202.4,
+     "capacity_bits": 2842,
+     "framed_bits": 216,
+     "payload_flips": 111,
+     "chaff_cap": 28,
+     "chaff_flips": 28,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -40.49452238215544,
+     "real_decode_ok_f0": true
+    },
+    {
+     "track": "innocente-master",
+     "duration_s": 389.20000000000005,
+     "capacity_bits": 4370,
+     "framed_bits": 216,
+     "payload_flips": 106,
+     "chaff_cap": 26,
+     "chaff_flips": 26,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -45.90779787790385,
+     "real_decode_ok_f0": true
+    },
+    {
+     "track": "more-master",
+     "duration_s": 176.4,
+     "capacity_bits": 2383,
+     "framed_bits": 216,
+     "payload_flips": 128,
+     "chaff_cap": 32,
+     "chaff_flips": 32,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -39.20594236649891,
+     "real_decode_ok_f0": true
+    },
+    {
+     "track": "nightclub-premaster",
+     "duration_s": 215.4,
+     "capacity_bits": 2414,
+     "framed_bits": 216,
+     "payload_flips": 105,
+     "chaff_cap": 26,
+     "chaff_flips": 26,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -45.22507899537751,
+     "real_decode_ok_f0": true
+    },
+    {
+     "track": "sabrina-premaster",
+     "duration_s": 248.20000000000002,
+     "capacity_bits": 2709,
+     "framed_bits": 216,
+     "payload_flips": 121,
+     "chaff_cap": 30,
+     "chaff_flips": 30,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -43.25629776891063,
+     "real_decode_ok_f0": true
+    }
+   ],
+   "auc_seg30": {
+    "signbal_logreg": {
+     "auc": 0.503968253968254,
+     "mean_per_track": 0.49758467970521547,
+     "n_seg_per_class": 42,
+     "bootstrap_ci95": [
+      0.4849854570637119,
+      0.5273632271468144
+     ]
+    },
+    "signbal_rf": {
+     "auc": 0.503968253968254,
+     "mean_per_track": 0.5555606339758126,
+     "n_seg_per_class": 42
+    },
+    "signbal_extratrees": {
+     "auc": 0.522108843537415,
+     "mean_per_track": 0.546922123015873,
+     "n_seg_per_class": 42
+    },
+    "signbal_hgb": {
+     "auc": 0.5263605442176872,
+     "mean_per_track": 0.529238355064248,
+     "n_seg_per_class": 42
+    },
+    "signaware_logreg": {
+     "auc": 0.5345804988662132,
+     "mean_per_track": 0.5600165343915343,
+     "n_seg_per_class": 42,
+     "bootstrap_ci95": [
+      0.49546812799193757,
+      0.5695977216091135
+     ]
+    },
+    "signaware_rf": {
+     "auc": 0.5090702947845804,
+     "mean_per_track": 0.48803429705215423,
+     "n_seg_per_class": 42
+    },
+    "signaware_extratrees": {
+     "auc": 0.5218253968253969,
+     "mean_per_track": 0.5272734788359789,
+     "n_seg_per_class": 42
+    },
+    "signaware_hgb": {
+     "auc": 0.4886621315192744,
+     "mean_per_track": 0.4879265873015873,
+     "n_seg_per_class": 42
+    },
+    "full_logreg": {
+     "auc": 0.5396825396825398,
+     "mean_per_track": 0.5801525888133031,
+     "n_seg_per_class": 42,
+     "bootstrap_ci95": [
+      0.5155475530932595,
+      0.5711172839506173
+     ]
+    },
+    "full_rf": {
+     "auc": 0.4965986394557823,
+     "mean_per_track": 0.45968938964474676,
+     "n_seg_per_class": 42
+    },
+    "full_extratrees": {
+     "auc": 0.5079365079365079,
+     "mean_per_track": 0.5006356292517007,
+     "n_seg_per_class": 42
+    },
+    "full_hgb": {
+     "auc": 0.4903628117913832,
+     "mean_per_track": 0.48827522675736956,
+     "n_seg_per_class": 42
+    }
+   },
+   "auc_whole": {
+    "signbal_logreg": {
+     "auc": 0.5,
+     "mean_per_track": 0.5
+    },
+    "signaware_logreg": {
+     "auc": 0.5833333333333333,
+     "mean_per_track": 1.0
+    },
+    "full_logreg": {
+     "auc": 0.6111111111111112,
+     "mean_per_track": 1.0
+    }
+   },
+   "album": {
+    "signaware": {
+     "album_3": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.62735
+     },
+     "album_5": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.778
+     },
+     "track_mean_auc": 0.5833333333333334
+    },
+    "full": {
+     "album_3": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.62675
+     },
+     "album_5": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.7546
+     },
+     "track_mean_auc": 0.5833333333333334
+    }
+   }
+  },
+  "fft12_f0.5": {
+   "rows": [
+    {
+     "track": "digitalghost-master",
+     "duration_s": 145.8,
+     "capacity_bits": 1603,
+     "framed_bits": 216,
+     "payload_flips": 107,
+     "chaff_cap": 54,
+     "chaff_flips": 49,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -40.85933298724189,
+     "real_decode_ok_f0": true
+    },
+    {
+     "track": "golden-master",
+     "duration_s": 202.4,
+     "capacity_bits": 2842,
+     "framed_bits": 216,
+     "payload_flips": 111,
+     "chaff_cap": 56,
+     "chaff_flips": 56,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -40.49452238215544,
+     "real_decode_ok_f0": true
+    },
+    {
+     "track": "innocente-master",
+     "duration_s": 389.20000000000005,
+     "capacity_bits": 4370,
+     "framed_bits": 216,
+     "payload_flips": 106,
+     "chaff_cap": 53,
+     "chaff_flips": 53,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -45.90779787790385,
+     "real_decode_ok_f0": true
+    },
+    {
+     "track": "more-master",
+     "duration_s": 176.4,
+     "capacity_bits": 2383,
+     "framed_bits": 216,
+     "payload_flips": 128,
+     "chaff_cap": 64,
+     "chaff_flips": 64,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -39.20594236649891,
+     "real_decode_ok_f0": true
+    },
+    {
+     "track": "nightclub-premaster",
+     "duration_s": 215.4,
+     "capacity_bits": 2414,
+     "framed_bits": 216,
+     "payload_flips": 105,
+     "chaff_cap": 52,
+     "chaff_flips": 52,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -45.22507899537751,
+     "real_decode_ok_f0": true
+    },
+    {
+     "track": "sabrina-premaster",
+     "duration_s": 248.20000000000002,
+     "capacity_bits": 2709,
+     "framed_bits": 216,
+     "payload_flips": 121,
+     "chaff_cap": 60,
+     "chaff_flips": 60,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -43.25629776891063,
+     "real_decode_ok_f0": true
+    }
+   ],
+   "auc_seg30": {
+    "signbal_logreg": {
+     "auc": 0.5005668934240364,
+     "mean_per_track": 0.49113343253968256,
+     "n_seg_per_class": 42,
+     "bootstrap_ci95": [
+      0.4786341365703183,
+      0.5145735261889108
+     ]
+    },
+    "signbal_rf": {
+     "auc": 0.49716553287981863,
+     "mean_per_track": 0.508937429138322,
+     "n_seg_per_class": 42
+    },
+    "signbal_extratrees": {
+     "auc": 0.5079365079365079,
+     "mean_per_track": 0.5260091883975813,
+     "n_seg_per_class": 42
+    },
+    "signbal_hgb": {
+     "auc": 0.4999999999999999,
+     "mean_per_track": 0.5129883550642479,
+     "n_seg_per_class": 42
+    },
+    "signaware_logreg": {
+     "auc": 0.5345804988662131,
+     "mean_per_track": 0.5621187641723356,
+     "n_seg_per_class": 42,
+     "bootstrap_ci95": [
+      0.5101234567901234,
+      0.5660851267845728
+     ]
+    },
+    "signaware_rf": {
+     "auc": 0.5209750566893424,
+     "mean_per_track": 0.5211318972033258,
+     "n_seg_per_class": 42
+    },
+    "signaware_extratrees": {
+     "auc": 0.4931972789115646,
+     "mean_per_track": 0.4931198034769464,
+     "n_seg_per_class": 42
+    },
+    "signaware_hgb": {
+     "auc": 0.46853741496598644,
+     "mean_per_track": 0.4159263983371126,
+     "n_seg_per_class": 42
+    },
+    "full_logreg": {
+     "auc": 0.5351473922902494,
+     "mean_per_track": 0.5836363851095993,
+     "n_seg_per_class": 42,
+     "bootstrap_ci95": [
+      0.5076543209876543,
+      0.5787361111111111
+     ]
+    },
+    "full_rf": {
+     "auc": 0.5272108843537415,
+     "mean_per_track": 0.4954981575963719,
+     "n_seg_per_class": 42
+    },
+    "full_extratrees": {
+     "auc": 0.514172335600907,
+     "mean_per_track": 0.4963244047619047,
+     "n_seg_per_class": 42
+    },
+    "full_hgb": {
+     "auc": 0.4512471655328798,
+     "mean_per_track": 0.39798658352229777,
+     "n_seg_per_class": 42
+    }
+   },
+   "auc_whole": {
+    "signbal_logreg": {
+     "auc": 0.4305555555555556,
+     "mean_per_track": 0.08333333333333333
+    },
+    "signaware_logreg": {
+     "auc": 0.6111111111111112,
+     "mean_per_track": 1.0
+    },
+    "full_logreg": {
+     "auc": 0.5833333333333333,
+     "mean_per_track": 1.0
+    }
+   },
+   "album": {
+    "signaware": {
+     "album_3": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.6165
+     },
+     "album_5": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.7488
+     },
+     "track_mean_auc": 0.5833333333333334
+    },
+    "full": {
+     "album_3": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.6014
+     },
+     "album_5": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.75305
+     },
+     "track_mean_auc": 0.5555555555555556
+    }
+   }
+  },
+  "fft12_f1.0": {
+   "rows": [
+    {
+     "track": "digitalghost-master",
+     "duration_s": 145.8,
+     "capacity_bits": 1603,
+     "framed_bits": 216,
+     "payload_flips": 107,
+     "chaff_cap": 107,
+     "chaff_flips": 49,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -40.85933298724189,
+     "real_decode_ok_f0": true
+    },
+    {
+     "track": "golden-master",
+     "duration_s": 202.4,
+     "capacity_bits": 2842,
+     "framed_bits": 216,
+     "payload_flips": 111,
+     "chaff_cap": 111,
+     "chaff_flips": 83,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -40.49452238215544,
+     "real_decode_ok_f0": true
+    },
+    {
+     "track": "innocente-master",
+     "duration_s": 389.20000000000005,
+     "capacity_bits": 4370,
+     "framed_bits": 216,
+     "payload_flips": 106,
+     "chaff_cap": 106,
+     "chaff_flips": 88,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -45.90779787790385,
+     "real_decode_ok_f0": true
+    },
+    {
+     "track": "more-master",
+     "duration_s": 176.4,
+     "capacity_bits": 2383,
+     "framed_bits": 216,
+     "payload_flips": 128,
+     "chaff_cap": 128,
+     "chaff_flips": 78,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -39.20594236649891,
+     "real_decode_ok_f0": true
+    },
+    {
+     "track": "nightclub-premaster",
+     "duration_s": 215.4,
+     "capacity_bits": 2414,
+     "framed_bits": 216,
+     "payload_flips": 105,
+     "chaff_cap": 105,
+     "chaff_flips": 75,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -45.22507899537751,
+     "real_decode_ok_f0": true
+    },
+    {
+     "track": "sabrina-premaster",
+     "duration_s": 248.20000000000002,
+     "capacity_bits": 2709,
+     "framed_bits": 216,
+     "payload_flips": 121,
+     "chaff_cap": 121,
+     "chaff_flips": 77,
+     "sim_decode_ok": true,
+     "real_null_db_f0": -43.25629776891063,
+     "real_decode_ok_f0": true
+    }
+   ],
+   "auc_seg30": {
+    "signbal_logreg": {
+     "auc": 0.5,
+     "mean_per_track": 0.5,
+     "n_seg_per_class": 42,
+     "bootstrap_ci95": [
+      0.5,
+      0.5
+     ]
+    },
+    "signbal_rf": {
+     "auc": 0.49999999999999994,
+     "mean_per_track": 0.5,
+     "n_seg_per_class": 42
+    },
+    "signbal_extratrees": {
+     "auc": 0.5,
+     "mean_per_track": 0.5,
+     "n_seg_per_class": 42
+    },
+    "signbal_hgb": {
+     "auc": 0.5,
+     "mean_per_track": 0.5,
+     "n_seg_per_class": 42
+    },
+    "signaware_logreg": {
+     "auc": 0.5351473922902494,
+     "mean_per_track": 0.5700136999244142,
+     "n_seg_per_class": 42,
+     "bootstrap_ci95": [
+      0.508611023177985,
+      0.5734005488656395
+     ]
+    },
+    "signaware_rf": {
+     "auc": 0.5073696145124715,
+     "mean_per_track": 0.5003042328042328,
+     "n_seg_per_class": 42
+    },
+    "signaware_extratrees": {
+     "auc": 0.5391156462585034,
+     "mean_per_track": 0.5538343253968253,
+     "n_seg_per_class": 42
+    },
+    "signaware_hgb": {
+     "auc": 0.4481292517006803,
+     "mean_per_track": 0.4231601946334089,
+     "n_seg_per_class": 42
+    },
+    "full_logreg": {
+     "auc": 0.5357142857142857,
+     "mean_per_track": 0.559526171579743,
+     "n_seg_per_class": 42,
+     "bootstrap_ci95": [
+      0.5139681174333167,
+      0.5700156249999999
+     ]
+    },
+    "full_rf": {
+     "auc": 0.536281179138322,
+     "mean_per_track": 0.5277869897959183,
+     "n_seg_per_class": 42
+    },
+    "full_extratrees": {
+     "auc": 0.5311791383219955,
+     "mean_per_track": 0.5344059429327287,
+     "n_seg_per_class": 42
+    },
+    "full_hgb": {
+     "auc": 0.45266439909297046,
+     "mean_per_track": 0.4277543934240362,
+     "n_seg_per_class": 42
+    }
+   },
+   "auc_whole": {
+    "signbal_logreg": {
+     "auc": 0.5,
+     "mean_per_track": 0.5
+    },
+    "signaware_logreg": {
+     "auc": 0.6111111111111112,
+     "mean_per_track": 1.0
+    },
+    "full_logreg": {
+     "auc": 0.6388888888888888,
+     "mean_per_track": 1.0
+    }
+   },
+   "album": {
+    "signaware": {
+     "album_3": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.6227
+     },
+     "album_5": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.7488
+     },
+     "track_mean_auc": 0.5833333333333333
+    },
+    "full": {
+     "album_3": {
+      "auc_paired": 0.9495,
+      "auc_unpaired": 0.5673
+     },
+     "album_5": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.7247
+     },
+     "track_mean_auc": 0.5555555555555556
+    }
+   }
+  }
+ }
+}

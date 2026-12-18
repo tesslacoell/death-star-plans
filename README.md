@@ -507,6 +507,110 @@ album ~0.70 (~0.66 RF with chaff-jitter). Capacity message:
 fix32 stereo, excerpt-scoped adversary only. Robust message:
 stormtrooper/bobafett/grandmoff class, detectable by design.
 
+### Findings table (2026-12-17, updated)
+
+This is the readable summary table. AUC 0.50 is chance. Segment AUC
+is 30 s leave-one-track-out unless a row says otherwise; album-5 is
+five-track aggregation. Capacity is slot capacity unless a row says
+framed payload. Stealth claims are adversary-scoped, never blanket.
+
+#### Sith dynamics
+
+| Sith configuration | Segment AUC | Album-5 AUC | Median capacity | Usable payload | Embed fit | Cost / verdict |
+|---|---:|---:|---:|---:|---:|---|
+| Baseline, fresh key/payload | 0.510–0.555 | 0.525–0.732 | 298 bits | ~18 B | 17/18 | Stealthiest baseline |
+| + chaff-jitter | 0.523–0.542 | 0.516–0.656 | 298 bits | ~18 B | 17/18 | No capacity cost; null ~1.3 dB louder; best album option |
+| + param-jitter | 0.512–0.566 | 0.570–0.780 | 262 bits | ~18 B, tighter | 16/18 | ~12% capacity loss; recommend off |
+| + both jitters, random | 0.522–0.563 | 0.616–0.755 | ~262 bits class | ~18 B, tighter | 16/18 | Not additive; worse than chaff alone |
+| + both jitters, fixed key/payload | Worse than fixed baseline | Up to 0.808 | ~262 bits class | ~18 B | 15/18 | Fresh material is load-bearing |
+| Rich/sign-aware adversaries | 0.539–0.560 | 0.697 | 298 bits class | ~18–20 B cap | 17/18 class | Holds excerpt-scale, lossless only |
+| Max-segment adversary | 0.607 max-segment | — | 298 bits class | ~18–20 B cap | — | Aggregation is main bound |
+| Density 1/4 | No AUC gain | — | ~149 bits | ~9 B class | Half capacity | Keep density 1/2 |
+| Longer payload | Up to ~0.612 segment | Worse aggregation | Carrier-dependent | 36 B | 5/18 | Cap ~18–20 B/track |
+| Chaff amount: none | 0.516–0.550 | 0.574–0.775 | 298 bits; 82.2 bits/min | 18 B | 17/17 embedded | Balance+matrix carry segment stealth |
+| Chaff amount: ~9% of current | 0.514–0.537 | 0.568–0.703 | 298 bits; 82.2 bits/min | 18 B | 17/17 embedded | As good as current within noise |
+| Chaff amount: current | 0.510–0.555 | 0.525–0.732 | 298 bits; 82.2 bits/min | 18 B | 17/17 embedded | Not a sharp optimum |
+| Chaff amount: above current | 0.511–0.567 | 0.512–0.776 | 298 bits; 82.2 bits/min | 18 B | 17/17 embedded | Saturated; louder, no stealth to buy |
+| Window 50 ms | 0.517–0.533 | 0.550–0.651 | 579 bits; 168.6 bits/min | 18 B tested | 18/18 | Slot capacity doubles at base stealth |
+| Window 25 ms | 0.502–0.523 | 0.503–0.618 | 1,288 bits; 333.2 bits/min | 18 B tested | 18/18 | Filled-payload stealth unmeasured |
+| Window 15 ms | 0.500–0.514 | 0.495–0.550 | 2,174 bits; 543.8 bits/min | 18 B tested | 18/18 | Slot capacity, not filled stealth capacity |
+
+Chaff sweep detail: `CHAFF-SWEEP-2026-12-17.md`. Parameter and
+window detail: `PARAM-SWEEP-2026-12-17.md` and
+`WINDOW-BREAK-2026-12-17.md`. Smaller windows improve slot
+capacity, AUC, and null at fixed 18 B; whether filling that slot
+capacity stays stealthy is a separate payload-fill measurement.
+
+#### Multiband width/FFT
+
+| Configuration | Segment sign-aware AUC | Whole-track AUC | Capacity tested | Usable payload | Decode | Cost / verdict |
+|---|---:|---:|---:|---:|---|---|
+| Width12 baseline | 0.679 | 0.944 | 216-bit frame | ~18 B class | Clean baseline | Band-major sign leak |
+| Width12 perm+balance+floor | 0.495 | 0.444 | 216-bit frame | ~18 B class | 59/60 overall clean; quant16 width 3/6 | Near chance; drift-fragile |
+| FFT12 baseline | 0.611 | 0.722 | 216-bit frame | ~18 B class | Clean baseline | Sign leak |
+| FFT12 perm+balance+floor | 0.533 | 0.611 | 216-bit frame | ~18 B class | Quant16 FFT 4/6 | Near chance; drift-fragile |
+| Wrong geometry after fix | 0.484–0.528 | — | 216-bit frame | ~18 B class | — | Fix load-bearing, not geometry secrecy |
+| Width12 + compensating chaff f=1.0 (sim) | 0.525–0.559 | 0.556 | 216-bit frame | ~18 B class | Sim 6/6 | Album5 0.805/0.862; chaff hurts width |
+| FFT12 + compensating chaff f=1.0 (sim) | 0.448–0.539 | 0.611 | 216-bit frame | ~18 B class | Sim 6/6 | Album5 0.749/0.725; no clear win |
+
+Multiband chaff rows are series simulation validated at zero chaff,
+not real embeds; null/audibility for chaff rows is unmeasured.
+Keep multiband compensating chaff at zero.
+
+#### Sith + multiband combined
+
+Average track duration was 225.7 s (median 214.3 s). Combined-domain
+adversary features were concatenated across dynamics, width12, and
+FFT12. The multiband arms stayed near chance in their own domains;
+the dynamics leak dominated combined and album AUC.
+
+| Configuration | Median payload | Payload/min | Framed bits/min | Segment combined AUC | Whole AUC | Album-5 AUC | Clean all-arm decode | Null median |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| sith200 + FFT18 | 26 B | 6.66 B/min | 164.2 | 0.612–0.640 | 0.731/0.735 | 0.932/0.936 | 17/18 | −33.3 dB |
+| sith200 + FFT36 | 44 B | 11.47 B/min | 241.1 | 0.682–0.714 | 0.824/0.824 | 0.987/0.986 | 15/18 | −32.5 dB |
+| sith200 + FFT54 | 62 B | 17.06 B/min | 334.4 | 0.723–0.746 | 0.817/0.855 | 0.984/0.996 | 14/17 | −31.9 dB |
+| sith200 + width18 | 26 B | 6.66 B/min | 164.2 | 0.569–0.617 | 0.781/0.765 | 0.977/0.958 | 16/18 | −33.4 dB |
+| Alternating width18 + sith18 | 36 B | 9.57 B/min | 210.7 | 0.664–0.690 | 0.772/0.772 | 0.971/0.972 | 17/18 | −30.8 dB |
+| Triple width+FFT+sith | 44 B target | 11.47 B/min | 261.2 | 0.753–0.787 | 0.898/0.886 | 0.999/1.000 | 0/18 | −30.9 dB |
+
+Wrong-key false decodes were 0 in every arm/config. Sixteen-bit
+quantisation was destructive: all-arm decode only 2–4 tracks per
+two-arm config. Triple stacking never converged. Full method,
+per-domain leak table, confidence intervals, and bounds:
+`sith-multiband-report-2026-12-17.md`.
+
+**Combined verdict:** stacking arms does not maximise stealth data
+per file under a combined-domain/album adversary. It raises payload
+and detectability together. Near-chance holds per-domain for
+multiband and for wrong-geometry adversaries (0.50–0.54), not for
+the combined system at album scale.
+
+#### Other public methods against the same adversary suite
+
+Own implementations at single literature-typical strengths, 18
+carriers, fresh 18 B payload/key, no LSB methods. Full bounds:
+`OTHER-METHODS-BENCHMARK-2026-12-17.md`.
+
+| Method | Slot bits/min | Segment AUC | Whole AUC | Album-5 AUC | Null median | Clean exact |
+|---|---:|---:|---:|---:|---:|---:|
+| Spread spectrum | 240 | 0.785–0.899 | 0.835 | 0.993–1.000 | −34.4 dB | 18/18 |
+| Patchwork | 240 | 0.817–0.889 | 0.781 | 0.999–1.000 | −36.9 dB | 13/18 |
+| Echo hiding | 120 | 0.858–0.896 | 0.860 | ~1.000 | −20.0 dB | 11/18 |
+| Phase coding | ~16,384 bits/segment | 0.953–0.964 | 0.880 | 1.000 | −4.4 dB | 18/18 |
+| Block QIM | 240 | 0.712–0.772 | 0.832 | 0.973–0.998 | −41.8 dB | 18/18 |
+| Sith reference | ~82 capacity bits/min | 0.510–0.555 | ~0.48–0.61 aggregation | 0.525–0.732 | −34.4 dB | 17/17 embedded |
+| Width12 perm+balance reference | 62 framed bits/min | 0.495 sign-aware | 0.444 | Unmeasured | −49.0 dB | 216-bit frame |
+
+Classic methods win robustness in several cells; none is stealthy
+against this suite. Pick two still holds: stealth, capacity,
+robustness.
+
+Graphs and nonlinear fits for the parameter interactions are in
+`GRAPHS-2026-12-17.md` and `graphs/`. Slot capacity and framed
+payload are distinguished there; filled stealth capacity is not
+inferred from slot capacity.
+
+
 ### Audibility
 
 Mastering engineer's ears:
@@ -700,6 +804,11 @@ applied. Reasoning and statistics behind the 2026-12-17 results:
   pilot design, failures and claim language)
 - `audit-opencode-research-2026-12-17.md` — independent
   multi-model audit note (audit-only) for the research arm
+- `CHAFF-SWEEP-2026-12-17.md`, `OTHER-METHODS-BENCHMARK-2026-12-17.md`,
+  `PARAM-SWEEP-2026-12-17.md`, `WINDOW-BREAK-2026-12-17.md`,
+  `sith-multiband-report-2026-12-17.md`, `GRAPHS-2026-12-17.md`
+  — late 2026-12-17 adversary/capacity reports, with harnesses,
+  raw results JSON, and `graphs/` frontier figures
 - `spec-2026-12-14.md`, `references.md`
 - Reports: robustness matrix, differential, MP3 hardening, chaff
   variants, other-artists corpus, steganalysis classifier, detection

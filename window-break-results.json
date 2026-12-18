@@ -1,0 +1,3066 @@
+{
+ "generated": "2026-12-17",
+ "tracks": {
+  "neon-funeral-avolition": {
+   "set": "repro",
+   "slug": "neon-funeral-avolition",
+   "sr": 48000,
+   "duration_s": 129.29066666666668,
+   "variants": {
+    "win15": {
+     "capacity_bits": 1364,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 15.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -40.599485657833526
+    },
+    "win25": {
+     "capacity_bits": 830,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 25.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -42.18172358549799
+    },
+    "win35": {
+     "capacity_bits": 598,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 35.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -42.61741052643344
+    },
+    "win40": {
+     "capacity_bits": 520,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 40.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -45.654208006390064
+    },
+    "win50": {
+     "capacity_bits": 416,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 50.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -42.45960582721636
+    },
+    "win65": {
+     "capacity_bits": 320,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 65.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -42.16364248444778
+    }
+   }
+  },
+  "velvetmind": {
+   "set": "confirm",
+   "slug": "velvetmind",
+   "sr": 44100,
+   "duration_s": 172.23528344671203,
+   "variants": {
+    "win15": {
+     "capacity_bits": 1478,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 15.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -40.445674200996734
+    },
+    "win25": {
+     "capacity_bits": 952,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 25.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -36.41372773800399
+    },
+    "win35": {
+     "capacity_bits": 690,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 35.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -33.70988189722424
+    },
+    "win40": {
+     "capacity_bits": 600,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 40.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -34.57348144329562
+    },
+    "win50": {
+     "capacity_bits": 484,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 50.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -32.728944650543625
+    },
+    "win65": {
+     "capacity_bits": 372,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 65.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -31.198883429578153
+    }
+   }
+  },
+  "hyperestis-o-diva": {
+   "set": "repro",
+   "slug": "hyperestis-o-diva",
+   "sr": 44100,
+   "duration_s": 210.97965986394559,
+   "variants": {
+    "win15": {
+     "capacity_bits": 1802,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 15.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -42.442881302550006
+    },
+    "win25": {
+     "capacity_bits": 1048,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 25.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -39.915635846450364
+    },
+    "win35": {
+     "capacity_bits": 708,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 35.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -35.06189265252961
+    },
+    "win40": {
+     "capacity_bits": 598,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 40.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -35.199907595000134
+    },
+    "win50": {
+     "capacity_bits": 474,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 50.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -36.25224252815703
+    },
+    "win65": {
+     "capacity_bits": 344,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 65.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -33.68958932654036
+    }
+   }
+  },
+  "whatitsounds-master": {
+   "set": "confirm",
+   "slug": "whatitsounds-master",
+   "sr": 44100,
+   "duration_s": 222.72,
+   "variants": {
+    "win15": {
+     "capacity_bits": 2170,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 15.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -39.74120705552704
+    },
+    "win25": {
+     "capacity_bits": 1322,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 25.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -37.661048093834154
+    },
+    "win35": {
+     "capacity_bits": 950,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 35.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -36.42084248530687
+    },
+    "win40": {
+     "capacity_bits": 838,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 40.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -36.26803318806823
+    },
+    "win50": {
+     "capacity_bits": 666,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 50.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -36.40190887247014
+    },
+    "win65": {
+     "capacity_bits": 508,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 65.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -36.65854092201376
+    }
+   }
+  },
+  "psyop-master": {
+   "set": "confirm",
+   "slug": "psyop-master",
+   "sr": 44100,
+   "duration_s": 236.25,
+   "variants": {
+    "win15": {
+     "capacity_bits": 2178,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 15.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -39.95924904732518
+    },
+    "win25": {
+     "capacity_bits": 1364,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 25.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -39.16151288770805
+    },
+    "win35": {
+     "capacity_bits": 982,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 35.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -38.862642193056494
+    },
+    "win40": {
+     "capacity_bits": 856,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 40.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -37.25134840720182
+    },
+    "win50": {
+     "capacity_bits": 684,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 50.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -37.80649503897423
+    },
+    "win65": {
+     "capacity_bits": 520,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 65.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -37.046033218615705
+    }
+   }
+  },
+  "caustic-buggy": {
+   "set": "repro",
+   "slug": "caustic-buggy",
+   "sr": 48000,
+   "duration_s": 213.00639583333333,
+   "variants": {
+    "win15": {
+     "capacity_bits": 1784,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 15.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -42.54037856831778
+    },
+    "win25": {
+     "capacity_bits": 1090,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 25.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -37.599859732146804
+    },
+    "win35": {
+     "capacity_bits": 776,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 35.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -35.07189301135992
+    },
+    "win40": {
+     "capacity_bits": 676,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 40.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -34.80388605009649
+    },
+    "win50": {
+     "capacity_bits": 526,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 50.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -36.44724920483825
+    },
+    "win65": {
+     "capacity_bits": 410,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 65.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -33.37318002879278
+    }
+   }
+  },
+  "male-tears-talk-to-me": {
+   "set": "repro",
+   "slug": "male-tears-talk-to-me",
+   "sr": 44100,
+   "duration_s": 255.74666666666667,
+   "variants": {
+    "win15": {
+     "capacity_bits": 2246,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 15.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -46.743595406822735
+    },
+    "win25": {
+     "capacity_bits": 1320,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 25.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -43.23717704221322
+    },
+    "win35": {
+     "capacity_bits": 872,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 35.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -39.16465763642731
+    },
+    "win40": {
+     "capacity_bits": 732,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 40.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -38.798858583387165
+    },
+    "win50": {
+     "capacity_bits": 484,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 50.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -33.500661584577934
+    },
+    "win65": {
+     "capacity_bits": 418,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 65.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -34.979881805788786
+    }
+   }
+  },
+  "midnightride-master": {
+   "set": "confirm",
+   "slug": "midnightride-master",
+   "sr": 44100,
+   "duration_s": 248.44433106575963,
+   "variants": {
+    "win15": {
+     "capacity_bits": 2492,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 15.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -41.4651318617894
+    },
+    "win25": {
+     "capacity_bits": 1534,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 25.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -41.404358788495166
+    },
+    "win35": {
+     "capacity_bits": 1094,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 35.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -40.713930416029925
+    },
+    "win40": {
+     "capacity_bits": 962,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 40.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -41.57485418431353
+    },
+    "win50": {
+     "capacity_bits": 768,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 50.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -39.048648230363405
+    },
+    "win65": {
+     "capacity_bits": 590,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 65.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -39.028752612362815
+    }
+   }
+  },
+  "heatsync-continuum": {
+   "set": "repro",
+   "slug": "heatsync-continuum",
+   "sr": 44100,
+   "duration_s": 268.83496598639454,
+   "variants": {
+    "win15": {
+     "capacity_bits": 2430,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 15.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -45.35512784945002
+    },
+    "win25": {
+     "capacity_bits": 1500,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 25.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -44.62031619389195
+    },
+    "win35": {
+     "capacity_bits": 1082,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 35.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -41.181193275690724
+    },
+    "win40": {
+     "capacity_bits": 952,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 40.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -41.875816076126206
+    },
+    "win50": {
+     "capacity_bits": 770,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 50.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -40.57003299387163
+    },
+    "win65": {
+     "capacity_bits": 596,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 65.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -38.710187281692654
+    }
+   }
+  },
+  "matt-hart-decimate": {
+   "set": "repro",
+   "slug": "matt-hart-decimate",
+   "sr": 44100,
+   "duration_s": 263.30850340136055,
+   "variants": {
+    "win15": {
+     "capacity_bits": 2376,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 15.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -51.03542764532759
+    },
+    "win25": {
+     "capacity_bits": 1430,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 25.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -43.42182109916651
+    },
+    "win35": {
+     "capacity_bits": 992,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 35.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -38.86009157113947
+    },
+    "win40": {
+     "capacity_bits": 864,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 40.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -37.770656116681764
+    },
+    "win50": {
+     "capacity_bits": 690,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 50.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -35.97387030819317
+    },
+    "win65": {
+     "capacity_bits": 548,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 65.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -36.35276674456249
+    }
+   }
+  },
+  "catch-master": {
+   "set": "confirm",
+   "slug": "catch-master",
+   "sr": 44100,
+   "duration_s": 296.91877551020406,
+   "variants": {
+    "win15": {
+     "capacity_bits": 2900,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 15.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -42.349976585545015
+    },
+    "win25": {
+     "capacity_bits": 1752,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 25.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -39.4163600740432
+    },
+    "win35": {
+     "capacity_bits": 1244,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 35.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -38.641233575257004
+    },
+    "win40": {
+     "capacity_bits": 1082,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 40.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -39.50881692842171
+    },
+    "win50": {
+     "capacity_bits": 854,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 50.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -39.14648938574363
+    },
+    "win65": {
+     "capacity_bits": 666,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 65.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -37.13218222431412
+    }
+   }
+  },
+  "hearts-master": {
+   "set": "confirm",
+   "slug": "hearts-master",
+   "sr": 44100,
+   "duration_s": 278.21907029478456,
+   "variants": {
+    "win15": {
+     "capacity_bits": 2678,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 15.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -46.39922533228149
+    },
+    "win25": {
+     "capacity_bits": 1572,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 25.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -43.902352203085975
+    },
+    "win35": {
+     "capacity_bits": 1098,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 35.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -44.20732642400006
+    },
+    "win40": {
+     "capacity_bits": 950,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 40.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -42.195997697877
+    },
+    "win50": {
+     "capacity_bits": 748,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 50.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -43.98154580549418
+    },
+    "win65": {
+     "capacity_bits": 558,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 65.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -47.51254016149371
+    }
+   }
+  },
+  "caustic-hold-that-tiger": {
+   "set": "repro",
+   "slug": "caustic-hold-that-tiger",
+   "sr": 48000,
+   "duration_s": 213.00639583333333,
+   "variants": {
+    "win15": {
+     "capacity_bits": 1938,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 15.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -38.97360719994588
+    },
+    "win25": {
+     "capacity_bits": 1154,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 25.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -37.26469048137234
+    },
+    "win35": {
+     "capacity_bits": 822,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 35.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -35.99596636712926
+    },
+    "win40": {
+     "capacity_bits": 708,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 40.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -35.26400547562584
+    },
+    "win50": {
+     "capacity_bits": 548,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 50.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -34.430291167754994
+    },
+    "win65": {
+     "capacity_bits": 416,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 65.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -31.840843914064344
+    }
+   }
+  },
+  "heatsync-far-beyond": {
+   "set": "repro",
+   "slug": "heatsync-far-beyond",
+   "sr": 44100,
+   "duration_s": 208.48256235827665,
+   "variants": {
+    "win15": {
+     "capacity_bits": 1840,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 15.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -51.259179562896826
+    },
+    "win25": {
+     "capacity_bits": 1124,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 25.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -47.301290390669024
+    },
+    "win35": {
+     "capacity_bits": 824,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 35.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -43.48663992658453
+    },
+    "win40": {
+     "capacity_bits": 718,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 40.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -42.16064580812885
+    },
+    "win50": {
+     "capacity_bits": 586,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 50.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -38.69209936679187
+    },
+    "win65": {
+     "capacity_bits": 452,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 65.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -38.36395771407127
+    }
+   }
+  },
+  "neon-funeral-high-tech-low-life": {
+   "set": "repro",
+   "slug": "neon-funeral-high-tech-low-life",
+   "sr": 48000,
+   "duration_s": 170.34666666666666,
+   "variants": {
+    "win15": {
+     "capacity_bits": 1724,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 15.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -42.67025643619896
+    },
+    "win25": {
+     "capacity_bits": 1068,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 25.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -40.91805873991747
+    },
+    "win35": {
+     "capacity_bits": 764,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 35.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -39.5018907426871
+    },
+    "win40": {
+     "capacity_bits": 670,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 40.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -39.766289474378915
+    },
+    "win50": {
+     "capacity_bits": 542,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 50.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -40.722499253971776
+    },
+    "win65": {
+     "capacity_bits": 414,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 65.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -39.94549531598555
+    }
+   }
+  },
+  "male-tears-leave-it-alone": {
+   "set": "repro",
+   "slug": "male-tears-leave-it-alone",
+   "sr": 44100,
+   "duration_s": 260.36,
+   "variants": {
+    "win15": {
+     "capacity_bits": 2196,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 15.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -43.01773645586262
+    },
+    "win25": {
+     "capacity_bits": 1256,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 25.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -41.48846167621705
+    },
+    "win35": {
+     "capacity_bits": 850,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 35.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -37.313711428107354
+    },
+    "win40": {
+     "capacity_bits": 678,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 40.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -38.61735122267474
+    },
+    "win50": {
+     "capacity_bits": 552,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 50.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -37.44272122869206
+    },
+    "win65": {
+     "capacity_bits": 422,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 65.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -36.852585074767504
+    }
+   }
+  },
+  "hyperestis-safe-house": {
+   "set": "repro",
+   "slug": "hyperestis-safe-house",
+   "sr": 44100,
+   "duration_s": 240.33433106575964,
+   "variants": {
+    "win15": {
+     "capacity_bits": 2184,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 15.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -41.122020560033654
+    },
+    "win25": {
+     "capacity_bits": 1350,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 25.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -38.014686193692405
+    },
+    "win35": {
+     "capacity_bits": 978,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 35.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -36.50199391531561
+    },
+    "win40": {
+     "capacity_bits": 844,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 40.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -37.26991647747372
+    },
+    "win50": {
+     "capacity_bits": 708,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 50.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -36.17465151223168
+    },
+    "win65": {
+     "capacity_bits": 502,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 65.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -35.011252533843766
+    }
+   }
+  },
+  "matt-hart-i-am-overlord": {
+   "set": "repro",
+   "slug": "matt-hart-i-am-overlord",
+   "sr": 44100,
+   "duration_s": 250.31249433106575,
+   "variants": {
+    "win15": {
+     "capacity_bits": 2164,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 15.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -40.427532230942774
+    },
+    "win25": {
+     "capacity_bits": 1250,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 25.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -37.45366230508012
+    },
+    "win35": {
+     "capacity_bits": 870,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 35.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -34.85994558375439
+    },
+    "win40": {
+     "capacity_bits": 740,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 40.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -34.71212118219748
+    },
+    "win50": {
+     "capacity_bits": 572,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 50.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -33.25433323320209
+    },
+    "win65": {
+     "capacity_bits": 440,
+     "framed_bits": 216,
+     "payload_bytes": 18,
+     "win_ms": 65.0,
+     "density_den": 2,
+     "offset_ms": 0.0,
+     "embed_ok": true,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "null_db": -31.820458367898397
+    }
+   }
+  }
+ },
+ "summary": {
+  "win15": {
+   "n_embed": 18,
+   "n_tracks": 18,
+   "decode_exact": 18,
+   "wrong_key_decode": 0,
+   "capacity_bits_median": 2174.0,
+   "capacity_bits_per_min_median": 543.7903103051981,
+   "capacity_bits_per_min_all_median": 543.7903103051981,
+   "framed_bits_per_min_median": 54.39101150637687,
+   "duration_s_median": 238.29216553287984,
+   "null_db_median": -42.396428944047514
+  },
+  "win25": {
+   "n_embed": 18,
+   "n_tracks": 18,
+   "decode_exact": 18,
+   "wrong_key_decode": 0,
+   "capacity_bits_median": 1288.0,
+   "capacity_bits_per_min_median": 333.2086224365947,
+   "capacity_bits_per_min_all_median": 333.2086224365947,
+   "framed_bits_per_min_median": 54.39101150637687,
+   "duration_s_median": 238.29216553287984,
+   "null_db_median": -40.41684729318392
+  },
+  "win35": {
+   "n_embed": 18,
+   "n_tracks": 18,
+   "decode_exact": 18,
+   "wrong_key_decode": 0,
+   "capacity_bits_median": 871.0,
+   "capacity_bits_per_min_median": 238.75550130052358,
+   "capacity_bits_per_min_all_median": 238.75550130052358,
+   "framed_bits_per_min_median": 54.39101150637687,
+   "duration_s_median": 238.29216553287984,
+   "null_db_median": -38.75066257319824
+  },
+  "win40": {
+   "n_embed": 18,
+   "n_tracks": 18,
+   "decode_exact": 18,
+   "wrong_key_decode": 0,
+   "capacity_bits_median": 736.0,
+   "capacity_bits_per_min_median": 207.82619658779421,
+   "capacity_bits_per_min_all_median": 207.82619658779421,
+   "framed_bits_per_min_median": 54.39101150637687,
+   "duration_s_median": 238.29216553287984,
+   "null_db_median": -38.19400366967825
+  },
+  "win50": {
+   "n_embed": 18,
+   "n_tracks": 18,
+   "decode_exact": 18,
+   "wrong_key_decode": 0,
+   "capacity_bits_median": 579.0,
+   "capacity_bits_per_min_median": 168.6268829749361,
+   "capacity_bits_per_min_all_median": 168.6268829749361,
+   "framed_bits_per_min_median": 54.39101150637687,
+   "duration_s_median": 238.29216553287984,
+   "null_db_median": -36.944985216765154
+  },
+  "win65": {
+   "n_embed": 18,
+   "n_tracks": 18,
+   "decode_exact": 18,
+   "wrong_key_decode": 0,
+   "capacity_bits_median": 446.0,
+   "capacity_bits_per_min_median": 127.45779394023269,
+   "capacity_bits_per_min_all_median": 127.45779394023269,
+   "framed_bits_per_min_median": 54.39101150637687,
+   "duration_s_median": 238.29216553287984,
+   "null_db_median": -36.75556299839063
+  }
+ },
+ "auc": {
+  "win15": {
+   "seg30": {
+    "logreg": {
+     "auc_pooled": 0.49963944474490724,
+     "auc_per_track_mean": 0.49514405479269896,
+     "per_track": {
+      "catch-master": 0.5061728395061729,
+      "hearts-master": 0.5061728395061729,
+      "midnightride-master": 0.515625,
+      "psyop-master": 0.4693877551020408,
+      "whatitsounds-master": 0.4897959183673469,
+      "velvetmind": 0.4,
+      "caustic-buggy": 0.5204081632653061,
+      "heatsync-continuum": 0.515625,
+      "male-tears-talk-to-me": 0.5078125,
+      "neon-funeral-avolition": 0.46875,
+      "hyperestis-o-diva": 0.5,
+      "matt-hart-decimate": 0.484375,
+      "caustic-hold-that-tiger": 0.5102040816326531,
+      "heatsync-far-beyond": 0.513888888888889,
+      "male-tears-leave-it-alone": 0.484375,
+      "neon-funeral-high-tech-low-life": 0.52,
+      "hyperestis-safe-house": 0.484375,
+      "matt-hart-i-am-overlord": 0.515625
+     },
+     "ci95_cluster": [
+      0.49414021785726897,
+      0.5044462346794087
+     ],
+     "n_tracks": 18
+    },
+    "rf": {
+     "auc_pooled": 0.5024337479718767,
+     "auc_per_track_mean": 0.4977501111041125,
+     "per_track": {
+      "catch-master": 0.5061728395061729,
+      "hearts-master": 0.5061728395061729,
+      "midnightride-master": 0.4453125,
+      "psyop-master": 0.5102040816326531,
+      "whatitsounds-master": 0.4285714285714285,
+      "velvetmind": 0.52,
+      "caustic-buggy": 0.4897959183673469,
+      "heatsync-continuum": 0.5234375,
+      "male-tears-talk-to-me": 0.546875,
+      "neon-funeral-avolition": 0.53125,
+      "hyperestis-o-diva": 0.4897959183673469,
+      "matt-hart-decimate": 0.5078125,
+      "caustic-hold-that-tiger": 0.4897959183673469,
+      "heatsync-far-beyond": 0.5555555555555556,
+      "male-tears-leave-it-alone": 0.484375,
+      "neon-funeral-high-tech-low-life": 0.43999999999999995,
+      "hyperestis-safe-house": 0.5078125,
+      "matt-hart-i-am-overlord": 0.4765625
+     },
+     "ci95_cluster": [
+      0.4928321001603255,
+      0.5118809927896778
+     ],
+     "n_tracks": 18
+    },
+    "extratrees": {
+     "auc_pooled": 0.5036956913647017,
+     "auc_per_track_mean": 0.5023410730032754,
+     "per_track": {
+      "catch-master": 0.5061728395061729,
+      "hearts-master": 0.4938271604938272,
+      "midnightride-master": 0.5546875,
+      "psyop-master": 0.4897959183673469,
+      "whatitsounds-master": 0.4897959183673469,
+      "velvetmind": 0.64,
+      "caustic-buggy": 0.4897959183673469,
+      "heatsync-continuum": 0.5078125,
+      "male-tears-talk-to-me": 0.484375,
+      "neon-funeral-avolition": 0.40625,
+      "hyperestis-o-diva": 0.5510204081632653,
+      "matt-hart-decimate": 0.5234375,
+      "caustic-hold-that-tiger": 0.4285714285714285,
+      "heatsync-far-beyond": 0.4722222222222222,
+      "male-tears-leave-it-alone": 0.453125,
+      "neon-funeral-high-tech-low-life": 0.52,
+      "hyperestis-safe-house": 0.5078125,
+      "matt-hart-i-am-overlord": 0.5234375
+     },
+     "ci95_cluster": [
+      0.490592463818629,
+      0.5196758121770592
+     ],
+     "n_tracks": 18
+    },
+    "hgb": {
+     "auc_pooled": 0.5143320713899405,
+     "auc_per_track_mean": 0.5208521729164917,
+     "per_track": {
+      "catch-master": 0.5925925925925926,
+      "hearts-master": 0.49382716049382713,
+      "midnightride-master": 0.5234375,
+      "psyop-master": 0.5102040816326531,
+      "whatitsounds-master": 0.46938775510204084,
+      "velvetmind": 0.48,
+      "caustic-buggy": 0.5510204081632653,
+      "heatsync-continuum": 0.5078125,
+      "male-tears-talk-to-me": 0.4765625,
+      "neon-funeral-avolition": 0.53125,
+      "hyperestis-o-diva": 0.48979591836734687,
+      "matt-hart-decimate": 0.5,
+      "caustic-hold-that-tiger": 0.4897959183673469,
+      "heatsync-far-beyond": 0.5277777777777778,
+      "male-tears-leave-it-alone": 0.5625,
+      "neon-funeral-high-tech-low-life": 0.5599999999999999,
+      "hyperestis-safe-house": 0.5234375,
+      "matt-hart-i-am-overlord": 0.5859375
+     },
+     "ci95_cluster": [
+      0.5002111960538277,
+      0.5316238403320312
+     ],
+     "n_tracks": 18
+    }
+   },
+   "whole": {
+    "logreg": {
+     "auc_pooled": 0.49845679012345673,
+     "auc_per_track_mean": 0.4166666666666667,
+     "per_track": {
+      "catch-master": 0.0,
+      "hearts-master": 1.0,
+      "midnightride-master": 1.0,
+      "psyop-master": 1.0,
+      "whatitsounds-master": 0.0,
+      "velvetmind": 0.0,
+      "caustic-buggy": 1.0,
+      "heatsync-continuum": 0.0,
+      "male-tears-talk-to-me": 0.5,
+      "neon-funeral-avolition": 1.0,
+      "hyperestis-o-diva": 0.0,
+      "matt-hart-decimate": 1.0,
+      "caustic-hold-that-tiger": 0.0,
+      "heatsync-far-beyond": 0.0,
+      "male-tears-leave-it-alone": 0.0,
+      "neon-funeral-high-tech-low-life": 1.0,
+      "hyperestis-safe-house": 0.0,
+      "matt-hart-i-am-overlord": 0.0
+     },
+     "ci95_cluster": [
+      0.4537037037037037,
+      0.5355324074074074
+     ],
+     "n_tracks": 18
+    }
+   }
+  },
+  "win25": {
+   "seg30": {
+    "logreg": {
+     "auc_pooled": 0.5101856859563729,
+     "auc_per_track_mean": 0.5179243564709834,
+     "per_track": {
+      "catch-master": 0.5123456790123457,
+      "hearts-master": 0.5061728395061729,
+      "midnightride-master": 0.4453125,
+      "psyop-master": 0.5408163265306123,
+      "whatitsounds-master": 0.40816326530612246,
+      "velvetmind": 0.52,
+      "caustic-buggy": 0.5510204081632653,
+      "heatsync-continuum": 0.5625,
+      "male-tears-talk-to-me": 0.4921875,
+      "neon-funeral-avolition": 0.625,
+      "hyperestis-o-diva": 0.5612244897959183,
+      "matt-hart-decimate": 0.515625,
+      "caustic-hold-that-tiger": 0.5510204081632653,
+      "heatsync-far-beyond": 0.5,
+      "male-tears-leave-it-alone": 0.5625,
+      "neon-funeral-high-tech-low-life": 0.5,
+      "hyperestis-safe-house": 0.5078125,
+      "matt-hart-i-am-overlord": 0.4609375
+     },
+     "ci95_cluster": [
+      0.5013622273626823,
+      0.5204014181840033
+     ],
+     "n_tracks": 18
+    },
+    "rf": {
+     "auc_pooled": 0.5020431464455262,
+     "auc_per_track_mean": 0.5054570053329974,
+     "per_track": {
+      "catch-master": 0.5246913580246914,
+      "hearts-master": 0.5123456790123457,
+      "midnightride-master": 0.53125,
+      "psyop-master": 0.41836734693877553,
+      "whatitsounds-master": 0.45918367346938777,
+      "velvetmind": 0.42000000000000004,
+      "caustic-buggy": 0.5,
+      "heatsync-continuum": 0.53125,
+      "male-tears-talk-to-me": 0.484375,
+      "neon-funeral-avolition": 0.5,
+      "hyperestis-o-diva": 0.5,
+      "matt-hart-decimate": 0.484375,
+      "caustic-hold-that-tiger": 0.6020408163265305,
+      "heatsync-far-beyond": 0.47222222222222227,
+      "male-tears-leave-it-alone": 0.578125,
+      "neon-funeral-high-tech-low-life": 0.5800000000000001,
+      "hyperestis-safe-house": 0.5,
+      "matt-hart-i-am-overlord": 0.5
+     },
+     "ci95_cluster": [
+      0.4921305827417199,
+      0.5124688130323265
+     ],
+     "n_tracks": 18
+    },
+    "extratrees": {
+     "auc_pooled": 0.5124091100294454,
+     "auc_per_track_mean": 0.518211153803085,
+     "per_track": {
+      "catch-master": 0.4876543209876543,
+      "hearts-master": 0.537037037037037,
+      "midnightride-master": 0.515625,
+      "psyop-master": 0.47959183673469385,
+      "whatitsounds-master": 0.5204081632653061,
+      "velvetmind": 0.45999999999999996,
+      "caustic-buggy": 0.5816326530612246,
+      "heatsync-continuum": 0.5,
+      "male-tears-talk-to-me": 0.5,
+      "neon-funeral-avolition": 0.4375,
+      "hyperestis-o-diva": 0.5204081632653061,
+      "matt-hart-decimate": 0.5625,
+      "caustic-hold-that-tiger": 0.6020408163265306,
+      "heatsync-far-beyond": 0.5277777777777778,
+      "male-tears-leave-it-alone": 0.5,
+      "neon-funeral-high-tech-low-life": 0.5800000000000001,
+      "hyperestis-safe-house": 0.515625,
+      "matt-hart-i-am-overlord": 0.5
+     },
+     "ci95_cluster": [
+      0.4982521879888656,
+      0.5316988161769124
+     ],
+     "n_tracks": 18
+    },
+    "hgb": {
+     "auc_pooled": 0.5234961841235503,
+     "auc_per_track_mean": 0.5403374590576973,
+     "per_track": {
+      "catch-master": 0.45061728395061734,
+      "hearts-master": 0.49382716049382713,
+      "midnightride-master": 0.453125,
+      "psyop-master": 0.5714285714285714,
+      "whatitsounds-master": 0.5612244897959184,
+      "velvetmind": 0.62,
+      "caustic-buggy": 0.6020408163265306,
+      "heatsync-continuum": 0.53125,
+      "male-tears-talk-to-me": 0.53125,
+      "neon-funeral-avolition": 0.625,
+      "hyperestis-o-diva": 0.5612244897959183,
+      "matt-hart-decimate": 0.53125,
+      "caustic-hold-that-tiger": 0.4591836734693878,
+      "heatsync-far-beyond": 0.5277777777777778,
+      "male-tears-leave-it-alone": 0.5,
+      "neon-funeral-high-tech-low-life": 0.66,
+      "hyperestis-safe-house": 0.515625,
+      "matt-hart-i-am-overlord": 0.53125
+     },
+     "ci95_cluster": [
+      0.5050221909967957,
+      0.5451461151578216
+     ],
+     "n_tracks": 18
+    }
+   },
+   "whole": {
+    "logreg": {
+     "auc_pooled": 0.5169753086419753,
+     "auc_per_track_mean": 0.6944444444444444,
+     "per_track": {
+      "catch-master": 1.0,
+      "hearts-master": 1.0,
+      "midnightride-master": 1.0,
+      "psyop-master": 1.0,
+      "whatitsounds-master": 0.0,
+      "velvetmind": 1.0,
+      "caustic-buggy": 1.0,
+      "heatsync-continuum": 1.0,
+      "male-tears-talk-to-me": 0.5,
+      "neon-funeral-avolition": 1.0,
+      "hyperestis-o-diva": 0.0,
+      "matt-hart-decimate": 1.0,
+      "caustic-hold-that-tiger": 1.0,
+      "heatsync-far-beyond": 0.0,
+      "male-tears-leave-it-alone": 0.0,
+      "neon-funeral-high-tech-low-life": 1.0,
+      "hyperestis-safe-house": 1.0,
+      "matt-hart-i-am-overlord": 0.0
+     },
+     "ci95_cluster": [
+      0.4876543209876544,
+      0.566358024691358
+     ],
+     "n_tracks": 18
+    }
+   }
+  },
+  "win35": {
+   "seg30": {
+    "logreg": {
+     "auc_pooled": 0.5039661078060214,
+     "auc_per_track_mean": 0.49928635291565193,
+     "per_track": {
+      "catch-master": 0.4814814814814815,
+      "hearts-master": 0.5308641975308641,
+      "midnightride-master": 0.4921875,
+      "psyop-master": 0.5102040816326531,
+      "whatitsounds-master": 0.4693877551020408,
+      "velvetmind": 0.5599999999999999,
+      "caustic-buggy": 0.4693877551020408,
+      "heatsync-continuum": 0.4375,
+      "male-tears-talk-to-me": 0.5234375,
+      "neon-funeral-avolition": 0.5,
+      "hyperestis-o-diva": 0.5306122448979592,
+      "matt-hart-decimate": 0.4765625,
+      "caustic-hold-that-tiger": 0.47959183673469385,
+      "heatsync-far-beyond": 0.5,
+      "male-tears-leave-it-alone": 0.578125,
+      "neon-funeral-high-tech-low-life": 0.44,
+      "hyperestis-safe-house": 0.4609375,
+      "matt-hart-i-am-overlord": 0.546875
+     },
+     "ci95_cluster": [
+      0.49309160084222436,
+      0.5128091525205658
+     ],
+     "n_tracks": 18
+    },
+    "rf": {
+     "auc_pooled": 0.5101255934138573,
+     "auc_per_track_mean": 0.5127881270821085,
+     "per_track": {
+      "catch-master": 0.49382716049382713,
+      "hearts-master": 0.5,
+      "midnightride-master": 0.578125,
+      "psyop-master": 0.5,
+      "whatitsounds-master": 0.520408163265306,
+      "velvetmind": 0.54,
+      "caustic-buggy": 0.47959183673469385,
+      "heatsync-continuum": 0.484375,
+      "male-tears-talk-to-me": 0.4765625,
+      "neon-funeral-avolition": 0.4375,
+      "hyperestis-o-diva": 0.5510204081632653,
+      "matt-hart-decimate": 0.6015625,
+      "caustic-hold-that-tiger": 0.5204081632653061,
+      "heatsync-far-beyond": 0.4305555555555556,
+      "male-tears-leave-it-alone": 0.6015625,
+      "neon-funeral-high-tech-low-life": 0.46,
+      "hyperestis-safe-house": 0.546875,
+      "matt-hart-i-am-overlord": 0.5078125
+     },
+     "ci95_cluster": [
+      0.49716160700778017,
+      0.5270251153274679
+     ],
+     "n_tracks": 18
+    },
+    "extratrees": {
+     "auc_pooled": 0.5039360615347636,
+     "auc_per_track_mean": 0.5094711706699141,
+     "per_track": {
+      "catch-master": 0.5185185185185185,
+      "hearts-master": 0.47530864197530864,
+      "midnightride-master": 0.46875,
+      "psyop-master": 0.4795918367346939,
+      "whatitsounds-master": 0.5612244897959184,
+      "velvetmind": 0.6200000000000001,
+      "caustic-buggy": 0.5204081632653061,
+      "heatsync-continuum": 0.4375,
+      "male-tears-talk-to-me": 0.5078125,
+      "neon-funeral-avolition": 0.5625,
+      "hyperestis-o-diva": 0.4285714285714285,
+      "matt-hart-decimate": 0.4765625,
+      "caustic-hold-that-tiger": 0.5408163265306123,
+      "heatsync-far-beyond": 0.5416666666666667,
+      "male-tears-leave-it-alone": 0.5234375,
+      "neon-funeral-high-tech-low-life": 0.5,
+      "hyperestis-safe-house": 0.484375,
+      "matt-hart-i-am-overlord": 0.5234375
+     },
+     "ci95_cluster": [
+      0.48693085456459057,
+      0.5241229368421052
+     ],
+     "n_tracks": 18
+    },
+    "hgb": {
+     "auc_pooled": 0.506730364761733,
+     "auc_per_track_mean": 0.4999817815500686,
+     "per_track": {
+      "catch-master": 0.5864197530864197,
+      "hearts-master": 0.537037037037037,
+      "midnightride-master": 0.484375,
+      "psyop-master": 0.5204081632653061,
+      "whatitsounds-master": 0.47959183673469385,
+      "velvetmind": 0.62,
+      "caustic-buggy": 0.6224489795918368,
+      "heatsync-continuum": 0.375,
+      "male-tears-talk-to-me": 0.5078125,
+      "neon-funeral-avolition": 0.375,
+      "hyperestis-o-diva": 0.41836734693877553,
+      "matt-hart-decimate": 0.5703125,
+      "caustic-hold-that-tiger": 0.4591836734693877,
+      "heatsync-far-beyond": 0.4027777777777778,
+      "male-tears-leave-it-alone": 0.5078125,
+      "neon-funeral-high-tech-low-life": 0.5800000000000001,
+      "hyperestis-safe-house": 0.46875,
+      "matt-hart-i-am-overlord": 0.484375
+     },
+     "ci95_cluster": [
+      0.48195542663968716,
+      0.533221398816568
+     ],
+     "n_tracks": 18
+    }
+   },
+   "whole": {
+    "logreg": {
+     "auc_pooled": 0.5200617283950617,
+     "auc_per_track_mean": 0.75,
+     "per_track": {
+      "catch-master": 0.0,
+      "hearts-master": 1.0,
+      "midnightride-master": 1.0,
+      "psyop-master": 0.0,
+      "whatitsounds-master": 1.0,
+      "velvetmind": 1.0,
+      "caustic-buggy": 1.0,
+      "heatsync-continuum": 0.0,
+      "male-tears-talk-to-me": 0.5,
+      "neon-funeral-avolition": 1.0,
+      "hyperestis-o-diva": 1.0,
+      "matt-hart-decimate": 1.0,
+      "caustic-hold-that-tiger": 1.0,
+      "heatsync-far-beyond": 1.0,
+      "male-tears-leave-it-alone": 1.0,
+      "neon-funeral-high-tech-low-life": 0.0,
+      "hyperestis-safe-house": 1.0,
+      "matt-hart-i-am-overlord": 1.0
+     },
+     "ci95_cluster": [
+      0.4891975308641976,
+      0.5725308641975309
+     ],
+     "n_tracks": 18
+    }
+   }
+  },
+  "win40": {
+   "seg30": {
+    "logreg": {
+     "auc_pooled": 0.5151132744426417,
+     "auc_per_track_mean": 0.5229900916127768,
+     "per_track": {
+      "catch-master": 0.4876543209876543,
+      "hearts-master": 0.5185185185185185,
+      "midnightride-master": 0.5078125,
+      "psyop-master": 0.5102040816326531,
+      "whatitsounds-master": 0.5408163265306123,
+      "velvetmind": 0.52,
+      "caustic-buggy": 0.4897959183673469,
+      "heatsync-continuum": 0.4921875,
+      "male-tears-talk-to-me": 0.5546875,
+      "neon-funeral-avolition": 0.5,
+      "hyperestis-o-diva": 0.5510204081632654,
+      "matt-hart-decimate": 0.5390625,
+      "caustic-hold-that-tiger": 0.5510204081632653,
+      "heatsync-far-beyond": 0.5416666666666666,
+      "male-tears-leave-it-alone": 0.578125,
+      "neon-funeral-high-tech-low-life": 0.5,
+      "hyperestis-safe-house": 0.515625,
+      "matt-hart-i-am-overlord": 0.515625
+     },
+     "ci95_cluster": [
+      0.5071632666727509,
+      0.5254223851422921
+     ],
+     "n_tracks": 18
+    },
+    "rf": {
+     "auc_pooled": 0.5157442461390542,
+     "auc_per_track_mean": 0.5302916395467653,
+     "per_track": {
+      "catch-master": 0.4320987654320988,
+      "hearts-master": 0.5185185185185186,
+      "midnightride-master": 0.53125,
+      "psyop-master": 0.5102040816326531,
+      "whatitsounds-master": 0.5306122448979591,
+      "velvetmind": 0.44000000000000006,
+      "caustic-buggy": 0.5918367346938775,
+      "heatsync-continuum": 0.5234375,
+      "male-tears-talk-to-me": 0.5390625,
+      "neon-funeral-avolition": 0.5,
+      "hyperestis-o-diva": 0.4897959183673469,
+      "matt-hart-decimate": 0.5703125,
+      "caustic-hold-that-tiger": 0.5102040816326531,
+      "heatsync-far-beyond": 0.5416666666666667,
+      "male-tears-leave-it-alone": 0.546875,
+      "neon-funeral-high-tech-low-life": 0.66,
+      "hyperestis-safe-house": 0.5859375,
+      "matt-hart-i-am-overlord": 0.5234375
+     },
+     "ci95_cluster": [
+      0.505582841472799,
+      0.5276026246107964
+     ],
+     "n_tracks": 18
+    },
+    "extratrees": {
+     "auc_pooled": 0.5220840093744367,
+     "auc_per_track_mean": 0.5226995543587806,
+     "per_track": {
+      "catch-master": 0.4938271604938272,
+      "hearts-master": 0.5061728395061729,
+      "midnightride-master": 0.46875,
+      "psyop-master": 0.5510204081632654,
+      "whatitsounds-master": 0.5714285714285714,
+      "velvetmind": 0.44,
+      "caustic-buggy": 0.5102040816326531,
+      "heatsync-continuum": 0.4609375,
+      "male-tears-talk-to-me": 0.5546875,
+      "neon-funeral-avolition": 0.625,
+      "hyperestis-o-diva": 0.5714285714285714,
+      "matt-hart-decimate": 0.5390625,
+      "caustic-hold-that-tiger": 0.5918367346938775,
+      "heatsync-far-beyond": 0.48611111111111105,
+      "male-tears-leave-it-alone": 0.46875,
+      "neon-funeral-high-tech-low-life": 0.4600000000000001,
+      "hyperestis-safe-house": 0.5546875,
+      "matt-hart-i-am-overlord": 0.5546875
+     },
+     "ci95_cluster": [
+      0.5044543771224341,
+      0.5387847019406039
+     ],
+     "n_tracks": 18
+    },
+    "hgb": {
+     "auc_pooled": 0.503996154077279,
+     "auc_per_track_mean": 0.5032944687648722,
+     "per_track": {
+      "catch-master": 0.5555555555555556,
+      "hearts-master": 0.4876543209876543,
+      "midnightride-master": 0.484375,
+      "psyop-master": 0.5510204081632654,
+      "whatitsounds-master": 0.6326530612244898,
+      "velvetmind": 0.4,
+      "caustic-buggy": 0.5102040816326531,
+      "heatsync-continuum": 0.4296875,
+      "male-tears-talk-to-me": 0.5078125,
+      "neon-funeral-avolition": 0.5,
+      "hyperestis-o-diva": 0.5102040816326531,
+      "matt-hart-decimate": 0.5703125,
+      "caustic-hold-that-tiger": 0.42857142857142855,
+      "heatsync-far-beyond": 0.625,
+      "male-tears-leave-it-alone": 0.5,
+      "neon-funeral-high-tech-low-life": 0.4600000000000001,
+      "hyperestis-safe-house": 0.4296875,
+      "matt-hart-i-am-overlord": 0.4765625
+     },
+     "ci95_cluster": [
+      0.4824350821764532,
+      0.5231272032141452
+     ],
+     "n_tracks": 18
+    }
+   },
+   "whole": {
+    "logreg": {
+     "auc_pooled": 0.5308641975308642,
+     "auc_per_track_mean": 0.8333333333333334,
+     "per_track": {
+      "catch-master": 1.0,
+      "hearts-master": 1.0,
+      "midnightride-master": 1.0,
+      "psyop-master": 1.0,
+      "whatitsounds-master": 1.0,
+      "velvetmind": 0.0,
+      "caustic-buggy": 1.0,
+      "heatsync-continuum": 0.0,
+      "male-tears-talk-to-me": 1.0,
+      "neon-funeral-avolition": 0.0,
+      "hyperestis-o-diva": 1.0,
+      "matt-hart-decimate": 1.0,
+      "caustic-hold-that-tiger": 1.0,
+      "heatsync-far-beyond": 1.0,
+      "male-tears-leave-it-alone": 1.0,
+      "neon-funeral-high-tech-low-life": 1.0,
+      "hyperestis-safe-house": 1.0,
+      "matt-hart-i-am-overlord": 1.0
+     },
+     "ci95_cluster": [
+      0.5061728395061729,
+      0.5864197530864197
+     ],
+     "n_tracks": 18
+    }
+   }
+  },
+  "win50": {
+   "seg30": {
+    "logreg": {
+     "auc_pooled": 0.5171564208881678,
+     "auc_per_track_mean": 0.5339316246045743,
+     "per_track": {
+      "catch-master": 0.5493827160493827,
+      "hearts-master": 0.4814814814814815,
+      "midnightride-master": 0.515625,
+      "psyop-master": 0.5612244897959184,
+      "whatitsounds-master": 0.47959183673469385,
+      "velvetmind": 0.6400000000000001,
+      "caustic-buggy": 0.5,
+      "heatsync-continuum": 0.546875,
+      "male-tears-talk-to-me": 0.5390625,
+      "neon-funeral-avolition": 0.53125,
+      "hyperestis-o-diva": 0.5102040816326531,
+      "matt-hart-decimate": 0.5,
+      "caustic-hold-that-tiger": 0.5102040816326531,
+      "heatsync-far-beyond": 0.5555555555555556,
+      "male-tears-leave-it-alone": 0.5390625,
+      "neon-funeral-high-tech-low-life": 0.62,
+      "hyperestis-safe-house": 0.515625,
+      "matt-hart-i-am-overlord": 0.515625
+     },
+     "ci95_cluster": [
+      0.50862313701416,
+      0.5274097485210762
+     ],
+     "n_tracks": 18
+    },
+    "rf": {
+     "auc_pooled": 0.5295054383750978,
+     "auc_per_track_mean": 0.5477158875381429,
+     "per_track": {
+      "catch-master": 0.5555555555555556,
+      "hearts-master": 0.49382716049382724,
+      "midnightride-master": 0.5546875,
+      "psyop-master": 0.5306122448979592,
+      "whatitsounds-master": 0.5714285714285714,
+      "velvetmind": 0.52,
+      "caustic-buggy": 0.5816326530612246,
+      "heatsync-continuum": 0.4921875,
+      "male-tears-talk-to-me": 0.5546875,
+      "neon-funeral-avolition": 0.71875,
+      "hyperestis-o-diva": 0.5612244897959184,
+      "matt-hart-decimate": 0.5390625,
+      "caustic-hold-that-tiger": 0.5306122448979592,
+      "heatsync-far-beyond": 0.4305555555555556,
+      "male-tears-leave-it-alone": 0.578125,
+      "neon-funeral-high-tech-low-life": 0.5599999999999999,
+      "hyperestis-safe-house": 0.5703125,
+      "matt-hart-i-am-overlord": 0.515625
+     },
+     "ci95_cluster": [
+      0.5171217640133536,
+      0.5461485323908976
+     ],
+     "n_tracks": 18
+    },
+    "extratrees": {
+     "auc_pooled": 0.5328105282134488,
+     "auc_per_track_mean": 0.5398893726729376,
+     "per_track": {
+      "catch-master": 0.5308641975308642,
+      "hearts-master": 0.5185185185185186,
+      "midnightride-master": 0.6015625,
+      "psyop-master": 0.5714285714285714,
+      "whatitsounds-master": 0.5306122448979592,
+      "velvetmind": 0.56,
+      "caustic-buggy": 0.5204081632653061,
+      "heatsync-continuum": 0.4609375,
+      "male-tears-talk-to-me": 0.4765625,
+      "neon-funeral-avolition": 0.53125,
+      "hyperestis-o-diva": 0.5612244897959183,
+      "matt-hart-decimate": 0.5234375,
+      "caustic-hold-that-tiger": 0.5306122448979591,
+      "heatsync-far-beyond": 0.6527777777777778,
+      "male-tears-leave-it-alone": 0.5625,
+      "neon-funeral-high-tech-low-life": 0.64,
+      "hyperestis-safe-house": 0.4921875,
+      "matt-hart-i-am-overlord": 0.453125
+     },
+     "ci95_cluster": [
+      0.513284210914297,
+      0.5537279763461014
+     ],
+     "n_tracks": 18
+    },
+    "hgb": {
+     "auc_pooled": 0.5229853975121688,
+     "auc_per_track_mean": 0.5299288714971585,
+     "per_track": {
+      "catch-master": 0.5432098765432098,
+      "hearts-master": 0.4691358024691358,
+      "midnightride-master": 0.5859375,
+      "psyop-master": 0.5918367346938775,
+      "whatitsounds-master": 0.5306122448979592,
+      "velvetmind": 0.52,
+      "caustic-buggy": 0.5204081632653061,
+      "heatsync-continuum": 0.3515625,
+      "male-tears-talk-to-me": 0.4453125,
+      "neon-funeral-avolition": 0.59375,
+      "hyperestis-o-diva": 0.4693877551020408,
+      "matt-hart-decimate": 0.5390625,
+      "caustic-hold-that-tiger": 0.673469387755102,
+      "heatsync-far-beyond": 0.5972222222222222,
+      "male-tears-leave-it-alone": 0.578125,
+      "neon-funeral-high-tech-low-life": 0.6,
+      "hyperestis-safe-house": 0.4296875,
+      "matt-hart-i-am-overlord": 0.5
+     },
+     "ci95_cluster": [
+      0.4954726484828055,
+      0.5458240430532343
+     ],
+     "n_tracks": 18
+    }
+   },
+   "whole": {
+    "logreg": {
+     "auc_pooled": 0.5324074074074074,
+     "auc_per_track_mean": 0.9166666666666666,
+     "per_track": {
+      "catch-master": 1.0,
+      "hearts-master": 1.0,
+      "midnightride-master": 1.0,
+      "psyop-master": 1.0,
+      "whatitsounds-master": 1.0,
+      "velvetmind": 1.0,
+      "caustic-buggy": 1.0,
+      "heatsync-continuum": 1.0,
+      "male-tears-talk-to-me": 0.5,
+      "neon-funeral-avolition": 1.0,
+      "hyperestis-o-diva": 1.0,
+      "matt-hart-decimate": 0.0,
+      "caustic-hold-that-tiger": 1.0,
+      "heatsync-far-beyond": 1.0,
+      "male-tears-leave-it-alone": 1.0,
+      "neon-funeral-high-tech-low-life": 1.0,
+      "hyperestis-safe-house": 1.0,
+      "matt-hart-i-am-overlord": 1.0
+     },
+     "ci95_cluster": [
+      0.521604938271605,
+      0.5895061728395061
+     ],
+     "n_tracks": 18
+    }
+   }
+  },
+  "win65": {
+   "seg30": {
+    "logreg": {
+     "auc_pooled": 0.5070308274743105,
+     "auc_per_track_mean": 0.5096500132975001,
+     "per_track": {
+      "catch-master": 0.5432098765432098,
+      "hearts-master": 0.5,
+      "midnightride-master": 0.5234375,
+      "psyop-master": 0.4489795918367347,
+      "whatitsounds-master": 0.6020408163265306,
+      "velvetmind": 0.42000000000000004,
+      "caustic-buggy": 0.4489795918367347,
+      "heatsync-continuum": 0.5625,
+      "male-tears-talk-to-me": 0.5234375,
+      "neon-funeral-avolition": 0.40625,
+      "hyperestis-o-diva": 0.5102040816326531,
+      "matt-hart-decimate": 0.46875,
+      "caustic-hold-that-tiger": 0.47959183673469385,
+      "heatsync-far-beyond": 0.5694444444444444,
+      "male-tears-leave-it-alone": 0.515625,
+      "neon-funeral-high-tech-low-life": 0.62,
+      "hyperestis-safe-house": 0.59375,
+      "matt-hart-i-am-overlord": 0.4375
+     },
+     "ci95_cluster": [
+      0.4944639859096314,
+      0.5220491681640625
+     ],
+     "n_tracks": 18
+    },
+    "rf": {
+     "auc_pooled": 0.5087735112072592,
+     "auc_per_track_mean": 0.527604783425716,
+     "per_track": {
+      "catch-master": 0.46296296296296297,
+      "hearts-master": 0.5740740740740741,
+      "midnightride-master": 0.546875,
+      "psyop-master": 0.5816326530612245,
+      "whatitsounds-master": 0.5,
+      "velvetmind": 0.6200000000000001,
+      "caustic-buggy": 0.4795918367346939,
+      "heatsync-continuum": 0.53125,
+      "male-tears-talk-to-me": 0.5703125,
+      "neon-funeral-avolition": 0.65625,
+      "hyperestis-o-diva": 0.4693877551020408,
+      "matt-hart-decimate": 0.4375,
+      "caustic-hold-that-tiger": 0.5816326530612245,
+      "heatsync-far-beyond": 0.41666666666666663,
+      "male-tears-leave-it-alone": 0.4921875,
+      "neon-funeral-high-tech-low-life": 0.6,
+      "hyperestis-safe-house": 0.546875,
+      "matt-hart-i-am-overlord": 0.4296875
+     },
+     "ci95_cluster": [
+      0.49450189686213986,
+      0.524912128862983
+     ],
+     "n_tracks": 18
+    },
+    "extratrees": {
+     "auc_pooled": 0.4968451415179376,
+     "auc_per_track_mean": 0.4836480991573584,
+     "per_track": {
+      "catch-master": 0.5246913580246914,
+      "hearts-master": 0.5061728395061729,
+      "midnightride-master": 0.5390625,
+      "psyop-master": 0.41836734693877553,
+      "whatitsounds-master": 0.37755102040816324,
+      "velvetmind": 0.5,
+      "caustic-buggy": 0.49999999999999994,
+      "heatsync-continuum": 0.546875,
+      "male-tears-talk-to-me": 0.6328125,
+      "neon-funeral-avolition": 0.53125,
+      "hyperestis-o-diva": 0.5102040816326532,
+      "matt-hart-decimate": 0.453125,
+      "caustic-hold-that-tiger": 0.336734693877551,
+      "heatsync-far-beyond": 0.4444444444444444,
+      "male-tears-leave-it-alone": 0.4921875,
+      "neon-funeral-high-tech-low-life": 0.4,
+      "hyperestis-safe-house": 0.5,
+      "matt-hart-i-am-overlord": 0.4921875
+     },
+     "ci95_cluster": [
+      0.4741506378478419,
+      0.5191822808767418
+     ],
+     "n_tracks": 18
+    },
+    "hgb": {
+     "auc_pooled": 0.5467219518057809,
+     "auc_per_track_mean": 0.5563125463662831,
+     "per_track": {
+      "catch-master": 0.6481481481481481,
+      "hearts-master": 0.5617283950617284,
+      "midnightride-master": 0.5390625,
+      "psyop-master": 0.5612244897959184,
+      "whatitsounds-master": 0.6020408163265306,
+      "velvetmind": 0.42,
+      "caustic-buggy": 0.6224489795918366,
+      "heatsync-continuum": 0.625,
+      "male-tears-talk-to-me": 0.4765625,
+      "neon-funeral-avolition": 0.65625,
+      "hyperestis-o-diva": 0.5714285714285714,
+      "matt-hart-decimate": 0.53125,
+      "caustic-hold-that-tiger": 0.5612244897959184,
+      "heatsync-far-beyond": 0.5694444444444444,
+      "male-tears-leave-it-alone": 0.5390625,
+      "neon-funeral-high-tech-low-life": 0.56,
+      "hyperestis-safe-house": 0.453125,
+      "matt-hart-i-am-overlord": 0.515625
+     },
+     "ci95_cluster": [
+      0.5223251072563497,
+      0.5704005376579736
+     ],
+     "n_tracks": 18
+    }
+   },
+   "whole": {
+    "logreg": {
+     "auc_pooled": 0.5293209876543209,
+     "auc_per_track_mean": 0.75,
+     "per_track": {
+      "catch-master": 1.0,
+      "hearts-master": 0.0,
+      "midnightride-master": 1.0,
+      "psyop-master": 1.0,
+      "whatitsounds-master": 0.0,
+      "velvetmind": 1.0,
+      "caustic-buggy": 1.0,
+      "heatsync-continuum": 1.0,
+      "male-tears-talk-to-me": 0.5,
+      "neon-funeral-avolition": 0.0,
+      "hyperestis-o-diva": 0.0,
+      "matt-hart-decimate": 1.0,
+      "caustic-hold-that-tiger": 1.0,
+      "heatsync-far-beyond": 1.0,
+      "male-tears-leave-it-alone": 1.0,
+      "neon-funeral-high-tech-low-life": 1.0,
+      "hyperestis-safe-house": 1.0,
+      "matt-hart-i-am-overlord": 1.0
+     },
+     "ci95_cluster": [
+      0.4938271604938272,
+      0.595679012345679
+     ],
+     "n_tracks": 18
+    }
+   }
+  }
+ },
+ "aggregation": {
+  "win15": {
+   "logreg": {
+    "seg_1": {
+     "auc_median": 0.49537037037037035
+    },
+    "seg_2": {
+     "auc_median": 0.49691358024691357
+    },
+    "seg_4": {
+     "auc_median": 0.49691358024691357
+    },
+    "seg_all": {
+     "auc": 0.5
+    },
+    "album_3": {
+     "auc_paired": 0.5285,
+     "auc_unpaired": 0.50395
+    },
+    "album_5": {
+     "auc_paired": 0.50045,
+     "auc_unpaired": 0.4952
+    },
+    "album_9": {
+     "auc_paired": 0.4674,
+     "auc_unpaired": 0.4983
+    }
+   },
+   "rf": {
+    "seg_1": {
+     "auc_median": 0.503858024691358
+    },
+    "seg_2": {
+     "auc_median": 0.5046296296296297
+    },
+    "seg_4": {
+     "auc_median": 0.5138888888888888
+    },
+    "seg_all": {
+     "auc": 0.5061728395061729
+    },
+    "album_3": {
+     "auc_paired": 0.6916,
+     "auc_unpaired": 0.52145
+    },
+    "album_5": {
+     "auc_paired": 0.7684,
+     "auc_unpaired": 0.53235
+    },
+    "album_9": {
+     "auc_paired": 0.8842,
+     "auc_unpaired": 0.5435
+    }
+   },
+   "extratrees": {
+    "seg_1": {
+     "auc_median": 0.5046296296296297
+    },
+    "seg_2": {
+     "auc_median": 0.5061728395061729
+    },
+    "seg_4": {
+     "auc_median": 0.5030864197530864
+    },
+    "seg_all": {
+     "auc": 0.4953703703703704
+    },
+    "album_3": {
+     "auc_paired": 0.45315,
+     "auc_unpaired": 0.5016
+    },
+    "album_5": {
+     "auc_paired": 0.47615,
+     "auc_unpaired": 0.5032
+    },
+    "album_9": {
+     "auc_paired": 0.48965,
+     "auc_unpaired": 0.50355
+    }
+   },
+   "hgb": {
+    "seg_1": {
+     "auc_median": 0.5108024691358024
+    },
+    "seg_2": {
+     "auc_median": 0.5200617283950617
+    },
+    "seg_4": {
+     "auc_median": 0.5216049382716049
+    },
+    "seg_all": {
+     "auc": 0.5385802469135802
+    },
+    "album_3": {
+     "auc_paired": 0.72735,
+     "auc_unpaired": 0.5388
+    },
+    "album_5": {
+     "auc_paired": 0.8038,
+     "auc_unpaired": 0.54995
+    },
+    "album_9": {
+     "auc_paired": 0.91815,
+     "auc_unpaired": 0.576
+    }
+   }
+  },
+  "win25": {
+   "logreg": {
+    "seg_1": {
+     "auc_median": 0.5138888888888888
+    },
+    "seg_2": {
+     "auc_median": 0.5154320987654321
+    },
+    "seg_4": {
+     "auc_median": 0.5154320987654321
+    },
+    "seg_all": {
+     "auc": 0.5185185185185186
+    },
+    "album_3": {
+     "auc_paired": 0.88255,
+     "auc_unpaired": 0.5308
+    },
+    "album_5": {
+     "auc_paired": 0.9507,
+     "auc_unpaired": 0.55025
+    },
+    "album_9": {
+     "auc_paired": 0.99815,
+     "auc_unpaired": 0.5777
+    }
+   },
+   "rf": {
+    "seg_1": {
+     "auc_median": 0.5015432098765433
+    },
+    "seg_2": {
+     "auc_median": 0.5061728395061729
+    },
+    "seg_4": {
+     "auc_median": 0.49999999999999994
+    },
+    "seg_all": {
+     "auc": 0.5092592592592593
+    },
+    "album_3": {
+     "auc_paired": 0.56875,
+     "auc_unpaired": 0.5041
+    },
+    "album_5": {
+     "auc_paired": 0.5887,
+     "auc_unpaired": 0.5035
+    },
+    "album_9": {
+     "auc_paired": 0.6447,
+     "auc_unpaired": 0.51445
+    }
+   },
+   "extratrees": {
+    "seg_1": {
+     "auc_median": 0.5138888888888888
+    },
+    "seg_2": {
+     "auc_median": 0.5154320987654322
+    },
+    "seg_4": {
+     "auc_median": 0.5185185185185186
+    },
+    "seg_all": {
+     "auc": 0.5432098765432098
+    },
+    "album_3": {
+     "auc_paired": 0.83805,
+     "auc_unpaired": 0.5438
+    },
+    "album_5": {
+     "auc_paired": 0.9337,
+     "auc_unpaired": 0.5615
+    },
+    "album_9": {
+     "auc_paired": 0.99645,
+     "auc_unpaired": 0.6028
+    }
+   },
+   "hgb": {
+    "seg_1": {
+     "auc_median": 0.529320987654321
+    },
+    "seg_2": {
+     "auc_median": 0.5308641975308642
+    },
+    "seg_4": {
+     "auc_median": 0.5432098765432098
+    },
+    "seg_all": {
+     "auc": 0.5524691358024691
+    },
+    "album_3": {
+     "auc_paired": 0.88435,
+     "auc_unpaired": 0.583
+    },
+    "album_5": {
+     "auc_paired": 0.95485,
+     "auc_unpaired": 0.61815
+    },
+    "album_9": {
+     "auc_paired": 0.9981,
+     "auc_unpaired": 0.6788
+    }
+   }
+  },
+  "win35": {
+   "logreg": {
+    "seg_1": {
+     "auc_median": 0.5061728395061729
+    },
+    "seg_2": {
+     "auc_median": 0.5030864197530864
+    },
+    "seg_4": {
+     "auc_median": 0.5030864197530864
+    },
+    "seg_all": {
+     "auc": 0.5185185185185185
+    },
+    "album_3": {
+     "auc_paired": 0.58205,
+     "auc_unpaired": 0.515
+    },
+    "album_5": {
+     "auc_paired": 0.6244,
+     "auc_unpaired": 0.5155
+    },
+    "album_9": {
+     "auc_paired": 0.72415,
+     "auc_unpaired": 0.5262
+    }
+   },
+   "rf": {
+    "seg_1": {
+     "auc_median": 0.5092592592592592
+    },
+    "seg_2": {
+     "auc_median": 0.5092592592592593
+    },
+    "seg_4": {
+     "auc_median": 0.5092592592592593
+    },
+    "seg_all": {
+     "auc": 0.49382716049382713
+    },
+    "album_3": {
+     "auc_paired": 0.6694,
+     "auc_unpaired": 0.5363
+    },
+    "album_5": {
+     "auc_paired": 0.74445,
+     "auc_unpaired": 0.5535
+    },
+    "album_9": {
+     "auc_paired": 0.86285,
+     "auc_unpaired": 0.57865
+    }
+   },
+   "extratrees": {
+    "seg_1": {
+     "auc_median": 0.507716049382716
+    },
+    "seg_2": {
+     "auc_median": 0.5092592592592593
+    },
+    "seg_4": {
+     "auc_median": 0.5185185185185185
+    },
+    "seg_all": {
+     "auc": 0.5246913580246915
+    },
+    "album_3": {
+     "auc_paired": 0.6189,
+     "auc_unpaired": 0.534
+    },
+    "album_5": {
+     "auc_paired": 0.6765,
+     "auc_unpaired": 0.5472
+    },
+    "album_9": {
+     "auc_paired": 0.79295,
+     "auc_unpaired": 0.5786
+    }
+   },
+   "hgb": {
+    "seg_1": {
+     "auc_median": 0.5061728395061729
+    },
+    "seg_2": {
+     "auc_median": 0.5108024691358024
+    },
+    "seg_4": {
+     "auc_median": 0.5123456790123456
+    },
+    "seg_all": {
+     "auc": 0.4845679012345679
+    },
+    "album_3": {
+     "auc_paired": 0.562,
+     "auc_unpaired": 0.5265
+    },
+    "album_5": {
+     "auc_paired": 0.60105,
+     "auc_unpaired": 0.53415
+    },
+    "album_9": {
+     "auc_paired": 0.6882,
+     "auc_unpaired": 0.5443
+    }
+   }
+  },
+  "win40": {
+   "logreg": {
+    "seg_1": {
+     "auc_median": 0.5185185185185185
+    },
+    "seg_2": {
+     "auc_median": 0.5185185185185185
+    },
+    "seg_4": {
+     "auc_median": 0.5246913580246914
+    },
+    "seg_all": {
+     "auc": 0.558641975308642
+    },
+    "album_3": {
+     "auc_paired": 0.86185,
+     "auc_unpaired": 0.53565
+    },
+    "album_5": {
+     "auc_paired": 0.94245,
+     "auc_unpaired": 0.5482
+    },
+    "album_9": {
+     "auc_paired": 0.99535,
+     "auc_unpaired": 0.58325
+    }
+   },
+   "rf": {
+    "seg_1": {
+     "auc_median": 0.5185185185185185
+    },
+    "seg_2": {
+     "auc_median": 0.5246913580246914
+    },
+    "seg_4": {
+     "auc_median": 0.5308641975308642
+    },
+    "seg_all": {
+     "auc": 0.5524691358024691
+    },
+    "album_3": {
+     "auc_paired": 0.93365,
+     "auc_unpaired": 0.5519
+    },
+    "album_5": {
+     "auc_paired": 0.986,
+     "auc_unpaired": 0.5695
+    },
+    "album_9": {
+     "auc_paired": 1.0,
+     "auc_unpaired": 0.60535
+    }
+   },
+   "extratrees": {
+    "seg_1": {
+     "auc_median": 0.5262345679012346
+    },
+    "seg_2": {
+     "auc_median": 0.5277777777777778
+    },
+    "seg_4": {
+     "auc_median": 0.5339506172839507
+    },
+    "seg_all": {
+     "auc": 0.5478395061728395
+    },
+    "album_3": {
+     "auc_paired": 0.9075,
+     "auc_unpaired": 0.55965
+    },
+    "album_5": {
+     "auc_paired": 0.9712,
+     "auc_unpaired": 0.581
+    },
+    "album_9": {
+     "auc_paired": 0.99975,
+     "auc_unpaired": 0.6292
+    }
+   },
+   "hgb": {
+    "seg_1": {
+     "auc_median": 0.5015432098765432
+    },
+    "seg_2": {
+     "auc_median": 0.5092592592592593
+    },
+    "seg_4": {
+     "auc_median": 0.5061728395061729
+    },
+    "seg_all": {
+     "auc": 0.49382716049382713
+    },
+    "album_3": {
+     "auc_paired": 0.5259,
+     "auc_unpaired": 0.5103
+    },
+    "album_5": {
+     "auc_paired": 0.54915,
+     "auc_unpaired": 0.5154
+    },
+    "album_9": {
+     "auc_paired": 0.5796,
+     "auc_unpaired": 0.52545
+    }
+   }
+  },
+  "win50": {
+   "logreg": {
+    "seg_1": {
+     "auc_median": 0.5185185185185185
+    },
+    "seg_2": {
+     "auc_median": 0.5185185185185185
+    },
+    "seg_4": {
+     "auc_median": 0.5185185185185185
+    },
+    "seg_all": {
+     "auc": 0.5277777777777778
+    },
+    "album_3": {
+     "auc_paired": 0.97445,
+     "auc_unpaired": 0.53975
+    },
+    "album_5": {
+     "auc_paired": 0.9971,
+     "auc_unpaired": 0.5496
+    },
+    "album_9": {
+     "auc_paired": 1.0,
+     "auc_unpaired": 0.58545
+    }
+   },
+   "rf": {
+    "seg_1": {
+     "auc_median": 0.5308641975308642
+    },
+    "seg_2": {
+     "auc_median": 0.5432098765432098
+    },
+    "seg_4": {
+     "auc_median": 0.5493827160493827
+    },
+    "seg_all": {
+     "auc": 0.5771604938271605
+    },
+    "album_3": {
+     "auc_paired": 0.9836,
+     "auc_unpaired": 0.5981
+    },
+    "album_5": {
+     "auc_paired": 0.9992,
+     "auc_unpaired": 0.632
+    },
+    "album_9": {
+     "auc_paired": 1.0,
+     "auc_unpaired": 0.7081
+    }
+   },
+   "extratrees": {
+    "seg_1": {
+     "auc_median": 0.5324074074074074
+    },
+    "seg_2": {
+     "auc_median": 0.5462962962962963
+    },
+    "seg_4": {
+     "auc_median": 0.5601851851851851
+    },
+    "seg_all": {
+     "auc": 0.5570987654320988
+    },
+    "album_3": {
+     "auc_paired": 0.976,
+     "auc_unpaired": 0.60895
+    },
+    "album_5": {
+     "auc_paired": 0.9984,
+     "auc_unpaired": 0.65095
+    },
+    "album_9": {
+     "auc_paired": 1.0,
+     "auc_unpaired": 0.7294
+    }
+   },
+   "hgb": {
+    "seg_1": {
+     "auc_median": 0.5246913580246914
+    },
+    "seg_2": {
+     "auc_median": 0.529320987654321
+    },
+    "seg_4": {
+     "auc_median": 0.5401234567901234
+    },
+    "seg_all": {
+     "auc": 0.5679012345679013
+    },
+    "album_3": {
+     "auc_paired": 0.85085,
+     "auc_unpaired": 0.5685
+    },
+    "album_5": {
+     "auc_paired": 0.92315,
+     "auc_unpaired": 0.5995
+    },
+    "album_9": {
+     "auc_paired": 0.99425,
+     "auc_unpaired": 0.65345
+    }
+   }
+  },
+  "win65": {
+   "logreg": {
+    "seg_1": {
+     "auc_median": 0.5092592592592593
+    },
+    "seg_2": {
+     "auc_median": 0.5061728395061729
+    },
+    "seg_4": {
+     "auc_median": 0.5061728395061729
+    },
+    "seg_all": {
+     "auc": 0.5061728395061729
+    },
+    "album_3": {
+     "auc_paired": 0.5057,
+     "auc_unpaired": 0.5079
+    },
+    "album_5": {
+     "auc_paired": 0.54605,
+     "auc_unpaired": 0.5017
+    },
+    "album_9": {
+     "auc_paired": 0.59425,
+     "auc_unpaired": 0.50695
+    }
+   },
+   "rf": {
+    "seg_1": {
+     "auc_median": 0.5092592592592593
+    },
+    "seg_2": {
+     "auc_median": 0.5154320987654322
+    },
+    "seg_4": {
+     "auc_median": 0.5154320987654321
+    },
+    "seg_all": {
+     "auc": 0.5185185185185185
+    },
+    "album_3": {
+     "auc_paired": 0.64565,
+     "auc_unpaired": 0.522
+    },
+    "album_5": {
+     "auc_paired": 0.6562,
+     "auc_unpaired": 0.5237
+    },
+    "album_9": {
+     "auc_paired": 0.7196,
+     "auc_unpaired": 0.5384
+    }
+   },
+   "extratrees": {
+    "seg_1": {
+     "auc_median": 0.49382716049382713
+    },
+    "seg_2": {
+     "auc_median": 0.48765432098765427
+    },
+    "seg_4": {
+     "auc_median": 0.47530864197530864
+    },
+    "seg_all": {
+     "auc": 0.4722222222222222
+    },
+    "album_3": {
+     "auc_paired": 0.3878,
+     "auc_unpaired": 0.47195
+    },
+    "album_5": {
+     "auc_paired": 0.38595,
+     "auc_unpaired": 0.4668
+    },
+    "album_9": {
+     "auc_paired": 0.34025,
+     "auc_unpaired": 0.47135
+    }
+   },
+   "hgb": {
+    "seg_1": {
+     "auc_median": 0.5501543209876543
+    },
+    "seg_2": {
+     "auc_median": 0.5802469135802468
+    },
+    "seg_4": {
+     "auc_median": 0.6080246913580246
+    },
+    "seg_all": {
+     "auc": 0.6327160493827162
+    },
+    "album_3": {
+     "auc_paired": 0.98355,
+     "auc_unpaired": 0.67875
+    },
+    "album_5": {
+     "auc_paired": 1.0,
+     "auc_unpaired": 0.732
+    },
+    "album_9": {
+     "auc_paired": 1.0,
+     "auc_unpaired": 0.84205
+    }
+   }
+  }
+ },
+ "runtime_s": 804.3
+}

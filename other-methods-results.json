@@ -1,0 +1,3611 @@
+{
+ "protocol": "18 carriers, fresh 18B payload+key/track, 216-bit frame, all_known seg30 LOTO",
+ "slot_bits_per_min": {
+  "spread_spectrum": 240.0,
+  "patchwork": 240.0,
+  "echo_hiding": 120.0,
+  "phase_coding": null,
+  "block_qim": 240.0
+ },
+ "tracks": {
+  "velvetmind": {
+   "set": "confirm",
+   "slug": "velvetmind",
+   "sr": 44100,
+   "duration_s": 172.23528344671203,
+   "framed_bits": 216,
+   "methods": {
+    "spread_spectrum": {
+     "embed_ok": true,
+     "null_db": -33.00094818020249,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 108,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 1,
+       "decode_exact": false
+      }
+     }
+    },
+    "patchwork": {
+     "embed_ok": true,
+     "null_db": -35.46106962412388,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 119,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 4,
+       "decode_exact": false
+      }
+     }
+    },
+    "echo_hiding": {
+     "embed_ok": true,
+     "null_db": -18.569026896732275,
+     "bit_errors_clean": 4,
+     "decode_exact": false,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 4,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 4,
+       "decode_exact": false
+      },
+      "gain_-5.7db": {
+       "bit_errors": 4,
+       "decode_exact": false
+      },
+      "mono_fold": {
+       "bit_errors": 4,
+       "decode_exact": false
+      },
+      "mp3_320": {
+       "bit_errors": 5,
+       "decode_exact": false
+      },
+      "mp3_128": {
+       "bit_errors": 22,
+       "decode_exact": false
+      }
+     }
+    },
+    "phase_coding": {
+     "embed_ok": true,
+     "null_db": -1.6923610169100076,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": true,
+     "wrong_key_bit_errors": 0,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 0,
+       "decode_exact": true
+      }
+     }
+    },
+    "block_qim": {
+     "embed_ok": true,
+     "null_db": -40.51201958650574,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 116,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 216,
+       "decode_exact": false
+      },
+      "mono_fold": {
+       "bit_errors": 84,
+       "decode_exact": false
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 6,
+       "decode_exact": false
+      }
+     }
+    }
+   }
+  },
+  "whatitsounds-master": {
+   "set": "confirm",
+   "slug": "whatitsounds-master",
+   "sr": 44100,
+   "duration_s": 222.72,
+   "framed_bits": 216,
+   "methods": {
+    "spread_spectrum": {
+     "embed_ok": true,
+     "null_db": -34.09993521138009,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 120,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 5,
+       "decode_exact": false
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 2,
+       "decode_exact": false
+      },
+      "mp3_128": {
+       "bit_errors": 0,
+       "decode_exact": true
+      }
+     }
+    },
+    "patchwork": {
+     "embed_ok": true,
+     "null_db": -36.57744056244271,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 106,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 2,
+       "decode_exact": false
+      }
+     }
+    },
+    "echo_hiding": {
+     "embed_ok": true,
+     "null_db": -19.712038106830054,
+     "bit_errors_clean": 1,
+     "decode_exact": false,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 1,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 4,
+       "decode_exact": false
+      },
+      "gain_-5.7db": {
+       "bit_errors": 1,
+       "decode_exact": false
+      },
+      "mono_fold": {
+       "bit_errors": 1,
+       "decode_exact": false
+      },
+      "mp3_320": {
+       "bit_errors": 6,
+       "decode_exact": false
+      },
+      "mp3_128": {
+       "bit_errors": 12,
+       "decode_exact": false
+      }
+     }
+    },
+    "phase_coding": {
+     "embed_ok": true,
+     "null_db": -5.7598298349207155,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": true,
+     "wrong_key_bit_errors": 0,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 113,
+       "decode_exact": false
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 97,
+       "decode_exact": false
+      },
+      "mp3_128": {
+       "bit_errors": 16,
+       "decode_exact": false
+      }
+     }
+    },
+    "block_qim": {
+     "embed_ok": true,
+     "null_db": -41.90032622458439,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 104,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 3,
+       "decode_exact": false
+      },
+      "gain_-5.7db": {
+       "bit_errors": 216,
+       "decode_exact": false
+      },
+      "mono_fold": {
+       "bit_errors": 109,
+       "decode_exact": false
+      },
+      "mp3_320": {
+       "bit_errors": 2,
+       "decode_exact": false
+      },
+      "mp3_128": {
+       "bit_errors": 47,
+       "decode_exact": false
+      }
+     }
+    }
+   }
+  },
+  "psyop-master": {
+   "set": "confirm",
+   "slug": "psyop-master",
+   "sr": 44100,
+   "duration_s": 236.25,
+   "framed_bits": 216,
+   "methods": {
+    "spread_spectrum": {
+     "embed_ok": true,
+     "null_db": -34.39535324610346,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 109,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 3,
+       "decode_exact": false
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 2,
+       "decode_exact": false
+      },
+      "mp3_128": {
+       "bit_errors": 0,
+       "decode_exact": true
+      }
+     }
+    },
+    "patchwork": {
+     "embed_ok": true,
+     "null_db": -36.83356655495204,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 104,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 4,
+       "decode_exact": false
+      }
+     }
+    },
+    "echo_hiding": {
+     "embed_ok": true,
+     "null_db": -19.92884702039708,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": true,
+     "wrong_key_bit_errors": 0,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 2,
+       "decode_exact": false
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 1,
+       "decode_exact": false
+      },
+      "mp3_128": {
+       "bit_errors": 15,
+       "decode_exact": false
+      }
+     }
+    },
+    "phase_coding": {
+     "embed_ok": true,
+     "null_db": -5.391329798397383,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": true,
+     "wrong_key_bit_errors": 0,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 101,
+       "decode_exact": false
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 85,
+       "decode_exact": false
+      },
+      "mp3_128": {
+       "bit_errors": 14,
+       "decode_exact": false
+      }
+     }
+    },
+    "block_qim": {
+     "embed_ok": true,
+     "null_db": -41.226227077564566,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 110,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 1,
+       "decode_exact": false
+      },
+      "gain_-5.7db": {
+       "bit_errors": 216,
+       "decode_exact": false
+      },
+      "mono_fold": {
+       "bit_errors": 156,
+       "decode_exact": false
+      },
+      "mp3_320": {
+       "bit_errors": 1,
+       "decode_exact": false
+      },
+      "mp3_128": {
+       "bit_errors": 30,
+       "decode_exact": false
+      }
+     }
+    }
+   }
+  },
+  "midnightride-master": {
+   "set": "confirm",
+   "slug": "midnightride-master",
+   "sr": 44100,
+   "duration_s": 248.44433106575963,
+   "framed_bits": 216,
+   "methods": {
+    "spread_spectrum": {
+     "embed_ok": true,
+     "null_db": -34.612000934039166,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 100,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 1,
+       "decode_exact": false
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 2,
+       "decode_exact": false
+      }
+     }
+    },
+    "patchwork": {
+     "embed_ok": true,
+     "null_db": -37.052139298970054,
+     "bit_errors_clean": 1,
+     "decode_exact": false,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 98,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 1,
+       "decode_exact": false
+      },
+      "gain_-5.7db": {
+       "bit_errors": 1,
+       "decode_exact": false
+      },
+      "mono_fold": {
+       "bit_errors": 1,
+       "decode_exact": false
+      },
+      "mp3_320": {
+       "bit_errors": 1,
+       "decode_exact": false
+      },
+      "mp3_128": {
+       "bit_errors": 1,
+       "decode_exact": false
+      }
+     }
+    },
+    "echo_hiding": {
+     "embed_ok": true,
+     "null_db": -20.17175158518971,
+     "bit_errors_clean": 2,
+     "decode_exact": false,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 2,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 1,
+       "decode_exact": false
+      },
+      "gain_-5.7db": {
+       "bit_errors": 2,
+       "decode_exact": false
+      },
+      "mono_fold": {
+       "bit_errors": 2,
+       "decode_exact": false
+      },
+      "mp3_320": {
+       "bit_errors": 2,
+       "decode_exact": false
+      },
+      "mp3_128": {
+       "bit_errors": 17,
+       "decode_exact": false
+      }
+     }
+    },
+    "phase_coding": {
+     "embed_ok": true,
+     "null_db": -5.454017802117899,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": true,
+     "wrong_key_bit_errors": 0,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 0,
+       "decode_exact": true
+      }
+     }
+    },
+    "block_qim": {
+     "embed_ok": true,
+     "null_db": -41.4583865004095,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 95,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 1,
+       "decode_exact": false
+      },
+      "gain_-5.7db": {
+       "bit_errors": 216,
+       "decode_exact": false
+      },
+      "mono_fold": {
+       "bit_errors": 90,
+       "decode_exact": false
+      },
+      "mp3_320": {
+       "bit_errors": 2,
+       "decode_exact": false
+      },
+      "mp3_128": {
+       "bit_errors": 39,
+       "decode_exact": false
+      }
+     }
+    }
+   }
+  },
+  "hearts-master": {
+   "set": "confirm",
+   "slug": "hearts-master",
+   "sr": 44100,
+   "duration_s": 278.21907029478456,
+   "framed_bits": 216,
+   "methods": {
+    "spread_spectrum": {
+     "embed_ok": true,
+     "null_db": -35.085012358702876,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 108,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 1,
+       "decode_exact": false
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 0,
+       "decode_exact": true
+      }
+     }
+    },
+    "patchwork": {
+     "embed_ok": true,
+     "null_db": -37.54371733344725,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 114,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 3,
+       "decode_exact": false
+      }
+     }
+    },
+    "echo_hiding": {
+     "embed_ok": true,
+     "null_db": -20.74133130295886,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": true,
+     "wrong_key_bit_errors": 0,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 1,
+       "decode_exact": false
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 1,
+       "decode_exact": false
+      },
+      "mp3_128": {
+       "bit_errors": 11,
+       "decode_exact": false
+      }
+     }
+    },
+    "phase_coding": {
+     "embed_ok": true,
+     "null_db": -4.524975331320134,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": true,
+     "wrong_key_bit_errors": 0,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 0,
+       "decode_exact": true
+      }
+     }
+    },
+    "block_qim": {
+     "embed_ok": true,
+     "null_db": -43.10177377691944,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 118,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 1,
+       "decode_exact": false
+      },
+      "gain_-5.7db": {
+       "bit_errors": 216,
+       "decode_exact": false
+      },
+      "mono_fold": {
+       "bit_errors": 108,
+       "decode_exact": false
+      },
+      "mp3_320": {
+       "bit_errors": 1,
+       "decode_exact": false
+      },
+      "mp3_128": {
+       "bit_errors": 43,
+       "decode_exact": false
+      }
+     }
+    }
+   }
+  },
+  "catch-master": {
+   "set": "confirm",
+   "slug": "catch-master",
+   "sr": 44100,
+   "duration_s": 296.91877551020406,
+   "framed_bits": 216,
+   "methods": {
+    "spread_spectrum": {
+     "embed_ok": true,
+     "null_db": -35.46836361923741,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 108,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 0,
+       "decode_exact": true
+      }
+     }
+    },
+    "patchwork": {
+     "embed_ok": true,
+     "null_db": -37.8262249917284,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 106,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 2,
+       "decode_exact": false
+      }
+     }
+    },
+    "echo_hiding": {
+     "embed_ok": true,
+     "null_db": -21.003269531748956,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": true,
+     "wrong_key_bit_errors": 0,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 1,
+       "decode_exact": false
+      },
+      "mp3_128": {
+       "bit_errors": 12,
+       "decode_exact": false
+      }
+     }
+    },
+    "phase_coding": {
+     "embed_ok": true,
+     "null_db": -5.091541311574859,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": true,
+     "wrong_key_bit_errors": 0,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 2,
+       "decode_exact": false
+      }
+     }
+    },
+    "block_qim": {
+     "embed_ok": true,
+     "null_db": -43.3139653324616,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 110,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 216,
+       "decode_exact": false
+      },
+      "mono_fold": {
+       "bit_errors": 91,
+       "decode_exact": false
+      },
+      "mp3_320": {
+       "bit_errors": 3,
+       "decode_exact": false
+      },
+      "mp3_128": {
+       "bit_errors": 33,
+       "decode_exact": false
+      }
+     }
+    }
+   }
+  },
+  "caustic-buggy": {
+   "set": "repro",
+   "slug": "caustic-buggy",
+   "sr": 48000,
+   "duration_s": 213.00639583333333,
+   "framed_bits": 216,
+   "methods": {
+    "spread_spectrum": {
+     "embed_ok": true,
+     "null_db": -33.91878713128344,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 101,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 1,
+       "decode_exact": false
+      }
+     }
+    },
+    "patchwork": {
+     "embed_ok": true,
+     "null_db": -36.75180130192877,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 117,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 1,
+       "decode_exact": false
+      },
+      "mp3_128": {
+       "bit_errors": 11,
+       "decode_exact": false
+      }
+     }
+    },
+    "echo_hiding": {
+     "embed_ok": true,
+     "null_db": -19.481567385552808,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": true,
+     "wrong_key_bit_errors": 0,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 26,
+       "decode_exact": false
+      },
+      "mp3_128": {
+       "bit_errors": 55,
+       "decode_exact": false
+      }
+     }
+    },
+    "phase_coding": {
+     "embed_ok": true,
+     "null_db": -4.196595593084103,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": true,
+     "wrong_key_bit_errors": 0,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 0,
+       "decode_exact": true
+      }
+     }
+    },
+    "block_qim": {
+     "embed_ok": true,
+     "null_db": -41.33551796919122,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 107,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 216,
+       "decode_exact": false
+      },
+      "mono_fold": {
+       "bit_errors": 119,
+       "decode_exact": false
+      },
+      "mp3_320": {
+       "bit_errors": 6,
+       "decode_exact": false
+      },
+      "mp3_128": {
+       "bit_errors": 14,
+       "decode_exact": false
+      }
+     }
+    }
+   }
+  },
+  "neon-funeral-avolition": {
+   "set": "repro",
+   "slug": "neon-funeral-avolition",
+   "sr": 48000,
+   "duration_s": 129.29066666666668,
+   "framed_bits": 216,
+   "methods": {
+    "spread_spectrum": {
+     "embed_ok": true,
+     "null_db": -31.79923485621105,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 114,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 2,
+       "decode_exact": false
+      }
+     }
+    },
+    "patchwork": {
+     "embed_ok": true,
+     "null_db": -34.583546610527776,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 110,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 2,
+       "decode_exact": false
+      },
+      "mp3_128": {
+       "bit_errors": 9,
+       "decode_exact": false
+      }
+     }
+    },
+    "echo_hiding": {
+     "embed_ok": true,
+     "null_db": -17.329007241789643,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": true,
+     "wrong_key_bit_errors": 0,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 2,
+       "decode_exact": false
+      }
+     }
+    },
+    "phase_coding": {
+     "embed_ok": true,
+     "null_db": -4.572090375234526,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": true,
+     "wrong_key_bit_errors": 0,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 0,
+       "decode_exact": true
+      }
+     }
+    },
+    "block_qim": {
+     "embed_ok": true,
+     "null_db": -39.26408824305248,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 111,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 216,
+       "decode_exact": false
+      },
+      "mono_fold": {
+       "bit_errors": 118,
+       "decode_exact": false
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 6,
+       "decode_exact": false
+      }
+     }
+    }
+   }
+  },
+  "hyperestis-o-diva": {
+   "set": "repro",
+   "slug": "hyperestis-o-diva",
+   "sr": 44100,
+   "duration_s": 210.97965986394559,
+   "framed_bits": 216,
+   "methods": {
+    "spread_spectrum": {
+     "embed_ok": true,
+     "null_db": -33.84057768106863,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 110,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 0,
+       "decode_exact": true
+      }
+     }
+    },
+    "patchwork": {
+     "embed_ok": true,
+     "null_db": -36.34225426148522,
+     "bit_errors_clean": 1,
+     "decode_exact": false,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 116,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 1,
+       "decode_exact": false
+      },
+      "gain_-5.7db": {
+       "bit_errors": 1,
+       "decode_exact": false
+      },
+      "mono_fold": {
+       "bit_errors": 1,
+       "decode_exact": false
+      },
+      "mp3_320": {
+       "bit_errors": 1,
+       "decode_exact": false
+      },
+      "mp3_128": {
+       "bit_errors": 7,
+       "decode_exact": false
+      }
+     }
+    },
+    "echo_hiding": {
+     "embed_ok": true,
+     "null_db": -19.444630075200326,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": true,
+     "wrong_key_bit_errors": 0,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 33,
+       "decode_exact": false
+      }
+     }
+    },
+    "phase_coding": {
+     "embed_ok": true,
+     "null_db": -4.3996281994833355,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": true,
+     "wrong_key_bit_errors": 0,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 1,
+       "decode_exact": false
+      }
+     }
+    },
+    "block_qim": {
+     "embed_ok": true,
+     "null_db": -41.79824755952921,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 108,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 216,
+       "decode_exact": false
+      },
+      "mono_fold": {
+       "bit_errors": 122,
+       "decode_exact": false
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 24,
+       "decode_exact": false
+      }
+     }
+    }
+   }
+  },
+  "male-tears-talk-to-me": {
+   "set": "repro",
+   "slug": "male-tears-talk-to-me",
+   "sr": 44100,
+   "duration_s": 255.74666666666667,
+   "framed_bits": 216,
+   "methods": {
+    "spread_spectrum": {
+     "embed_ok": true,
+     "null_db": -34.76273308541497,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 102,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 0,
+       "decode_exact": true
+      }
+     }
+    },
+    "patchwork": {
+     "embed_ok": true,
+     "null_db": -37.17794820257345,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 105,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 2,
+       "decode_exact": false
+      }
+     }
+    },
+    "echo_hiding": {
+     "embed_ok": true,
+     "null_db": -20.319884461861818,
+     "bit_errors_clean": 12,
+     "decode_exact": false,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 12,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 1,
+       "decode_exact": false
+      },
+      "gain_-5.7db": {
+       "bit_errors": 12,
+       "decode_exact": false
+      },
+      "mono_fold": {
+       "bit_errors": 12,
+       "decode_exact": false
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 2,
+       "decode_exact": false
+      }
+     }
+    },
+    "phase_coding": {
+     "embed_ok": true,
+     "null_db": -3.992270321392592,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": true,
+     "wrong_key_bit_errors": 0,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 1,
+       "decode_exact": false
+      }
+     }
+    },
+    "block_qim": {
+     "embed_ok": true,
+     "null_db": -42.06511444371051,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 95,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 215,
+       "decode_exact": false
+      },
+      "mono_fold": {
+       "bit_errors": 106,
+       "decode_exact": false
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 29,
+       "decode_exact": false
+      }
+     }
+    }
+   }
+  },
+  "heatsync-continuum": {
+   "set": "repro",
+   "slug": "heatsync-continuum",
+   "sr": 44100,
+   "duration_s": 268.83496598639454,
+   "framed_bits": 216,
+   "methods": {
+    "spread_spectrum": {
+     "embed_ok": true,
+     "null_db": -34.92892258533347,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 103,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 2,
+       "decode_exact": false
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 0,
+       "decode_exact": true
+      }
+     }
+    },
+    "patchwork": {
+     "embed_ok": true,
+     "null_db": -37.39470592827787,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 111,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 1,
+       "decode_exact": false
+      },
+      "mp3_128": {
+       "bit_errors": 3,
+       "decode_exact": false
+      }
+     }
+    },
+    "echo_hiding": {
+     "embed_ok": true,
+     "null_db": -20.52206849335064,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": true,
+     "wrong_key_bit_errors": 0,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 15,
+       "decode_exact": false
+      }
+     }
+    },
+    "phase_coding": {
+     "embed_ok": true,
+     "null_db": -2.710311037825139,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": true,
+     "wrong_key_bit_errors": 0,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 0,
+       "decode_exact": true
+      }
+     }
+    },
+    "block_qim": {
+     "embed_ok": true,
+     "null_db": -42.339752572951504,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 118,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 2,
+       "decode_exact": false
+      },
+      "gain_-5.7db": {
+       "bit_errors": 216,
+       "decode_exact": false
+      },
+      "mono_fold": {
+       "bit_errors": 106,
+       "decode_exact": false
+      },
+      "mp3_320": {
+       "bit_errors": 1,
+       "decode_exact": false
+      },
+      "mp3_128": {
+       "bit_errors": 11,
+       "decode_exact": false
+      }
+     }
+    }
+   }
+  },
+  "matt-hart-decimate": {
+   "set": "repro",
+   "slug": "matt-hart-decimate",
+   "sr": 44100,
+   "duration_s": 263.30850340136055,
+   "framed_bits": 216,
+   "methods": {
+    "spread_spectrum": {
+     "embed_ok": true,
+     "null_db": -34.932665816049216,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 113,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 0,
+       "decode_exact": true
+      }
+     }
+    },
+    "patchwork": {
+     "embed_ok": true,
+     "null_db": -37.30449722944739,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 111,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 1,
+       "decode_exact": false
+      }
+     }
+    },
+    "echo_hiding": {
+     "embed_ok": true,
+     "null_db": -20.47434507598124,
+     "bit_errors_clean": 1,
+     "decode_exact": false,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 1,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 1,
+       "decode_exact": false
+      },
+      "gain_-5.7db": {
+       "bit_errors": 1,
+       "decode_exact": false
+      },
+      "mono_fold": {
+       "bit_errors": 1,
+       "decode_exact": false
+      },
+      "mp3_320": {
+       "bit_errors": 7,
+       "decode_exact": false
+      },
+      "mp3_128": {
+       "bit_errors": 23,
+       "decode_exact": false
+      }
+     }
+    },
+    "phase_coding": {
+     "embed_ok": true,
+     "null_db": -4.288629091334364,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": true,
+     "wrong_key_bit_errors": 0,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 0,
+       "decode_exact": true
+      }
+     }
+    },
+    "block_qim": {
+     "embed_ok": true,
+     "null_db": -42.5492908275849,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 100,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 216,
+       "decode_exact": false
+      },
+      "mono_fold": {
+       "bit_errors": 154,
+       "decode_exact": false
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 11,
+       "decode_exact": false
+      }
+     }
+    }
+   }
+  },
+  "heatsync-far-beyond": {
+   "set": "repro",
+   "slug": "heatsync-far-beyond",
+   "sr": 44100,
+   "duration_s": 208.48256235827665,
+   "framed_bits": 216,
+   "methods": {
+    "spread_spectrum": {
+     "embed_ok": true,
+     "null_db": -33.885260736034596,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 110,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 0,
+       "decode_exact": true
+      }
+     }
+    },
+    "patchwork": {
+     "embed_ok": true,
+     "null_db": -36.290545744180605,
+     "bit_errors_clean": 3,
+     "decode_exact": false,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 111,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 3,
+       "decode_exact": false
+      },
+      "gain_-5.7db": {
+       "bit_errors": 3,
+       "decode_exact": false
+      },
+      "mono_fold": {
+       "bit_errors": 3,
+       "decode_exact": false
+      },
+      "mp3_320": {
+       "bit_errors": 3,
+       "decode_exact": false
+      },
+      "mp3_128": {
+       "bit_errors": 6,
+       "decode_exact": false
+      }
+     }
+    },
+    "echo_hiding": {
+     "embed_ok": true,
+     "null_db": -19.482268799002654,
+     "bit_errors_clean": 3,
+     "decode_exact": false,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 3,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 3,
+       "decode_exact": false
+      },
+      "gain_-5.7db": {
+       "bit_errors": 3,
+       "decode_exact": false
+      },
+      "mono_fold": {
+       "bit_errors": 3,
+       "decode_exact": false
+      },
+      "mp3_320": {
+       "bit_errors": 4,
+       "decode_exact": false
+      },
+      "mp3_128": {
+       "bit_errors": 9,
+       "decode_exact": false
+      }
+     }
+    },
+    "phase_coding": {
+     "embed_ok": true,
+     "null_db": -5.607176334037854,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": true,
+     "wrong_key_bit_errors": 0,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 0,
+       "decode_exact": true
+      }
+     }
+    },
+    "block_qim": {
+     "embed_ok": true,
+     "null_db": -41.44986170633988,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 115,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 1,
+       "decode_exact": false
+      },
+      "gain_-5.7db": {
+       "bit_errors": 216,
+       "decode_exact": false
+      },
+      "mono_fold": {
+       "bit_errors": 105,
+       "decode_exact": false
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 8,
+       "decode_exact": false
+      }
+     }
+    }
+   }
+  },
+  "caustic-hold-that-tiger": {
+   "set": "repro",
+   "slug": "caustic-hold-that-tiger",
+   "sr": 48000,
+   "duration_s": 213.00639583333333,
+   "framed_bits": 216,
+   "methods": {
+    "spread_spectrum": {
+     "embed_ok": true,
+     "null_db": -33.88111246717366,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 103,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 1,
+       "decode_exact": false
+      }
+     }
+    },
+    "patchwork": {
+     "embed_ok": true,
+     "null_db": -36.751801301926704,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 107,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 4,
+       "decode_exact": false
+      }
+     }
+    },
+    "echo_hiding": {
+     "embed_ok": true,
+     "null_db": -19.483903574924668,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": true,
+     "wrong_key_bit_errors": 0,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 42,
+       "decode_exact": false
+      },
+      "mp3_128": {
+       "bit_errors": 24,
+       "decode_exact": false
+      }
+     }
+    },
+    "phase_coding": {
+     "embed_ok": true,
+     "null_db": -2.743632090312271,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": true,
+     "wrong_key_bit_errors": 0,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 0,
+       "decode_exact": true
+      }
+     }
+    },
+    "block_qim": {
+     "embed_ok": true,
+     "null_db": -41.442300547937954,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 104,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 216,
+       "decode_exact": false
+      },
+      "mono_fold": {
+       "bit_errors": 117,
+       "decode_exact": false
+      },
+      "mp3_320": {
+       "bit_errors": 4,
+       "decode_exact": false
+      },
+      "mp3_128": {
+       "bit_errors": 11,
+       "decode_exact": false
+      }
+     }
+    }
+   }
+  },
+  "neon-funeral-high-tech-low-life": {
+   "set": "repro",
+   "slug": "neon-funeral-high-tech-low-life",
+   "sr": 48000,
+   "duration_s": 170.34666666666666,
+   "framed_bits": 216,
+   "methods": {
+    "spread_spectrum": {
+     "embed_ok": true,
+     "null_db": -33.01787683477454,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 106,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 0,
+       "decode_exact": true
+      }
+     }
+    },
+    "patchwork": {
+     "embed_ok": true,
+     "null_db": -35.78121125960977,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 109,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 1,
+       "decode_exact": false
+      },
+      "mp3_128": {
+       "bit_errors": 3,
+       "decode_exact": false
+      }
+     }
+    },
+    "echo_hiding": {
+     "embed_ok": true,
+     "null_db": -18.54292510169207,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": true,
+     "wrong_key_bit_errors": 0,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 4,
+       "decode_exact": false
+      },
+      "mp3_128": {
+       "bit_errors": 6,
+       "decode_exact": false
+      }
+     }
+    },
+    "phase_coding": {
+     "embed_ok": true,
+     "null_db": -3.8266891977607176,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": true,
+     "wrong_key_bit_errors": 0,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 0,
+       "decode_exact": true
+      }
+     }
+    },
+    "block_qim": {
+     "embed_ok": true,
+     "null_db": -40.372197347485994,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 108,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 216,
+       "decode_exact": false
+      },
+      "mono_fold": {
+       "bit_errors": 112,
+       "decode_exact": false
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 8,
+       "decode_exact": false
+      }
+     }
+    }
+   }
+  },
+  "male-tears-leave-it-alone": {
+   "set": "repro",
+   "slug": "male-tears-leave-it-alone",
+   "sr": 44100,
+   "duration_s": 260.36,
+   "framed_bits": 216,
+   "methods": {
+    "spread_spectrum": {
+     "embed_ok": true,
+     "null_db": -34.79487633531719,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 101,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 1,
+       "decode_exact": false
+      }
+     }
+    },
+    "patchwork": {
+     "embed_ok": true,
+     "null_db": -37.25559101183694,
+     "bit_errors_clean": 1,
+     "decode_exact": false,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 104,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 1,
+       "decode_exact": false
+      },
+      "gain_-5.7db": {
+       "bit_errors": 1,
+       "decode_exact": false
+      },
+      "mono_fold": {
+       "bit_errors": 1,
+       "decode_exact": false
+      },
+      "mp3_320": {
+       "bit_errors": 2,
+       "decode_exact": false
+      },
+      "mp3_128": {
+       "bit_errors": 4,
+       "decode_exact": false
+      }
+     }
+    },
+    "echo_hiding": {
+     "embed_ok": true,
+     "null_db": -20.398470773789867,
+     "bit_errors_clean": 1,
+     "decode_exact": false,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 1,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 1,
+       "decode_exact": false
+      },
+      "mono_fold": {
+       "bit_errors": 1,
+       "decode_exact": false
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 5,
+       "decode_exact": false
+      }
+     }
+    },
+    "phase_coding": {
+     "embed_ok": true,
+     "null_db": -4.016790991419573,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": true,
+     "wrong_key_bit_errors": 0,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 0,
+       "decode_exact": true
+      }
+     }
+    },
+    "block_qim": {
+     "embed_ok": true,
+     "null_db": -42.700234605594225,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 91,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 215,
+       "decode_exact": false
+      },
+      "mono_fold": {
+       "bit_errors": 107,
+       "decode_exact": false
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 35,
+       "decode_exact": false
+      }
+     }
+    }
+   }
+  },
+  "hyperestis-safe-house": {
+   "set": "repro",
+   "slug": "hyperestis-safe-house",
+   "sr": 44100,
+   "duration_s": 240.33433106575964,
+   "framed_bits": 216,
+   "methods": {
+    "spread_spectrum": {
+     "embed_ok": true,
+     "null_db": -34.40227240675481,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 107,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 2,
+       "decode_exact": false
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 0,
+       "decode_exact": true
+      }
+     }
+    },
+    "patchwork": {
+     "embed_ok": true,
+     "null_db": -36.90800651262436,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 108,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 1,
+       "decode_exact": false
+      },
+      "mp3_128": {
+       "bit_errors": 3,
+       "decode_exact": false
+      }
+     }
+    },
+    "echo_hiding": {
+     "embed_ok": true,
+     "null_db": -20.00650147283794,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": true,
+     "wrong_key_bit_errors": 0,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 2,
+       "decode_exact": false
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 15,
+       "decode_exact": false
+      }
+     }
+    },
+    "phase_coding": {
+     "embed_ok": true,
+     "null_db": -4.4804878374975585,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": true,
+     "wrong_key_bit_errors": 0,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 62,
+       "decode_exact": false
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 4,
+       "decode_exact": false
+      },
+      "mp3_128": {
+       "bit_errors": 2,
+       "decode_exact": false
+      }
+     }
+    },
+    "block_qim": {
+     "embed_ok": true,
+     "null_db": -42.151812131263284,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 100,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 3,
+       "decode_exact": false
+      },
+      "gain_-5.7db": {
+       "bit_errors": 216,
+       "decode_exact": false
+      },
+      "mono_fold": {
+       "bit_errors": 113,
+       "decode_exact": false
+      },
+      "mp3_320": {
+       "bit_errors": 1,
+       "decode_exact": false
+      },
+      "mp3_128": {
+       "bit_errors": 12,
+       "decode_exact": false
+      }
+     }
+    }
+   }
+  },
+  "matt-hart-i-am-overlord": {
+   "set": "repro",
+   "slug": "matt-hart-i-am-overlord",
+   "sr": 44100,
+   "duration_s": 250.31249433106575,
+   "framed_bits": 216,
+   "methods": {
+    "spread_spectrum": {
+     "embed_ok": true,
+     "null_db": -34.605452673987585,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 119,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 0,
+       "decode_exact": true
+      }
+     }
+    },
+    "patchwork": {
+     "embed_ok": true,
+     "null_db": -37.08467366240959,
+     "bit_errors_clean": 1,
+     "decode_exact": false,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 113,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 1,
+       "decode_exact": false
+      },
+      "gain_-5.7db": {
+       "bit_errors": 1,
+       "decode_exact": false
+      },
+      "mono_fold": {
+       "bit_errors": 1,
+       "decode_exact": false
+      },
+      "mp3_320": {
+       "bit_errors": 2,
+       "decode_exact": false
+      },
+      "mp3_128": {
+       "bit_errors": 3,
+       "decode_exact": false
+      }
+     }
+    },
+    "echo_hiding": {
+     "embed_ok": true,
+     "null_db": -20.202224319901497,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": true,
+     "wrong_key_bit_errors": 0,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 24,
+       "decode_exact": false
+      }
+     }
+    },
+    "phase_coding": {
+     "embed_ok": true,
+     "null_db": -4.366021879825369,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": true,
+     "wrong_key_bit_errors": 0,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "gain_-5.7db": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mono_fold": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 0,
+       "decode_exact": true
+      }
+     }
+    },
+    "block_qim": {
+     "embed_ok": true,
+     "null_db": -42.19706619089798,
+     "bit_errors_clean": 0,
+     "decode_exact": true,
+     "wrong_key_decode": false,
+     "wrong_key_bit_errors": 108,
+     "attacks": {
+      "quant16": {
+       "bit_errors": 1,
+       "decode_exact": false
+      },
+      "gain_-5.7db": {
+       "bit_errors": 216,
+       "decode_exact": false
+      },
+      "mono_fold": {
+       "bit_errors": 123,
+       "decode_exact": false
+      },
+      "mp3_320": {
+       "bit_errors": 0,
+       "decode_exact": true
+      },
+      "mp3_128": {
+       "bit_errors": 11,
+       "decode_exact": false
+      }
+     }
+    }
+   }
+  }
+ },
+ "adversary": {
+  "spread_spectrum": {
+   "whole|logreg": {
+    "auc_pooled": 0.8348765432098765,
+    "auc_per_track_mean": 0.9722222222222222,
+    "ci95_cluster": [
+     0.7191358024691358,
+     0.9567901234567902
+    ],
+    "aggregate": null
+   },
+   "seg30|logreg": {
+    "auc_pooled": 0.7849588366083768,
+    "auc_per_track_mean": 0.877849011260883,
+    "ci95_cluster": [
+     0.7156929808915762,
+     0.8642682182331756
+    ],
+    "aggregate": {
+     "seg_1": {
+      "auc_median": 0.7993827160493827
+     },
+     "seg_2": {
+      "auc_median": 0.8179012345679012
+     },
+     "seg_4": {
+      "auc_median": 0.8240740740740741
+     },
+     "seg_all": {
+      "auc": 0.8302469135802469
+     },
+     "album_3": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.95775
+     },
+     "album_5": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.9926
+     },
+     "album_9": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 1.0
+     }
+    }
+   },
+   "seg30|extratrees": {
+    "auc_pooled": 0.8673156661258339,
+    "auc_per_track_mean": 0.9211216266341928,
+    "ci95_cluster": [
+     0.8004116493643099,
+     0.932037705492494
+    ],
+    "aggregate": {
+     "seg_1": {
+      "auc_median": 0.8734567901234569
+     },
+     "seg_2": {
+      "auc_median": 0.9104938271604938
+     },
+     "seg_4": {
+      "auc_median": 0.925925925925926
+     },
+     "seg_all": {
+      "auc": 0.9382716049382717
+     },
+     "album_3": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.99805
+     },
+     "album_5": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 1.0
+     },
+     "album_9": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 1.0
+     }
+    }
+   },
+   "seg30|rf": {
+    "auc_pooled": 0.8891593053302085,
+    "auc_per_track_mean": 0.9411270681111952,
+    "ci95_cluster": [
+     0.8249062128755206,
+     0.9453115683487988
+    ],
+    "aggregate": {
+     "seg_1": {
+      "auc_median": 0.8950617283950617
+     },
+     "seg_2": {
+      "auc_median": 0.9290123456790124
+     },
+     "seg_4": {
+      "auc_median": 0.9475308641975309
+     },
+     "seg_all": {
+      "auc": 0.9475308641975309
+     },
+     "album_3": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.99925
+     },
+     "album_5": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 1.0
+     },
+     "album_9": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 1.0
+     }
+    }
+   },
+   "seg30|hgb": {
+    "auc_pooled": 0.8993750375578391,
+    "auc_per_track_mean": 0.9345235951891043,
+    "ci95_cluster": [
+     0.8474411864732028,
+     0.9472916219851151
+    ],
+    "aggregate": {
+     "seg_1": {
+      "auc_median": 0.904320987654321
+     },
+     "seg_2": {
+      "auc_median": 0.9290123456790124
+     },
+     "seg_4": {
+      "auc_median": 0.9444444444444444
+     },
+     "seg_all": {
+      "auc": 0.9598765432098766
+     },
+     "album_3": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.9996
+     },
+     "album_5": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 1.0
+     },
+     "album_9": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 1.0
+     }
+    }
+   }
+  },
+  "patchwork": {
+   "seg30|logreg": {
+    "auc_pooled": 0.8172585782104441,
+    "auc_per_track_mean": 0.8895973350760057,
+    "ci95_cluster": [
+     0.7401740110555379,
+     0.8951653614949908
+    ],
+    "aggregate": {
+     "seg_1": {
+      "auc_median": 0.8302469135802469
+     },
+     "seg_2": {
+      "auc_median": 0.8487654320987654
+     },
+     "seg_4": {
+      "auc_median": 0.8549382716049383
+     },
+     "seg_all": {
+      "auc": 0.8580246913580246
+     },
+     "album_3": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.97855
+     },
+     "album_5": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.9988
+     },
+     "album_9": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 1.0
+     }
+    }
+   },
+   "whole|logreg": {
+    "auc_pooled": 0.7808641975308642,
+    "auc_per_track_mean": 0.8888888888888888,
+    "ci95_cluster": [
+     0.6574074074074074,
+     0.910570987654321
+    ],
+    "aggregate": null
+   },
+   "seg30|rf": {
+    "auc_pooled": 0.8837209302325582,
+    "auc_per_track_mean": 0.9055671033845637,
+    "ci95_cluster": [
+     0.816850169106575,
+     0.9432506026961017
+    ],
+    "aggregate": {
+     "seg_1": {
+      "auc_median": 0.8858024691358025
+     },
+     "seg_2": {
+      "auc_median": 0.9197530864197531
+     },
+     "seg_4": {
+      "auc_median": 0.9382716049382716
+     },
+     "seg_all": {
+      "auc": 0.941358024691358
+     },
+     "album_3": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.99805
+     },
+     "album_5": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 1.0
+     },
+     "album_9": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 1.0
+     }
+    }
+   },
+   "seg30|extratrees": {
+    "auc_pooled": 0.8889489814314043,
+    "auc_per_track_mean": 0.9245487510847961,
+    "ci95_cluster": [
+     0.8237403904889827,
+     0.9472085241575999
+    ],
+    "aggregate": {
+     "seg_1": {
+      "auc_median": 0.8919753086419753
+     },
+     "seg_2": {
+      "auc_median": 0.9197530864197532
+     },
+     "seg_4": {
+      "auc_median": 0.9382716049382717
+     },
+     "seg_all": {
+      "auc": 0.9506172839506173
+     },
+     "album_3": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.99895
+     },
+     "album_5": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 1.0
+     },
+     "album_9": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 1.0
+     }
+    }
+   },
+   "seg30|hgb": {
+    "auc_pooled": 0.8758488071630312,
+    "auc_per_track_mean": 0.9022541799641668,
+    "ci95_cluster": [
+     0.8114284898733578,
+     0.9364167240587695
+    ],
+    "aggregate": {
+     "seg_1": {
+      "auc_median": 0.882716049382716
+     },
+     "seg_2": {
+      "auc_median": 0.8981481481481483
+     },
+     "seg_4": {
+      "auc_median": 0.9166666666666666
+     },
+     "seg_all": {
+      "auc": 0.9290123456790125
+     },
+     "album_3": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.9955
+     },
+     "album_5": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.99995
+     },
+     "album_9": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 1.0
+     }
+    }
+   }
+  },
+  "echo_hiding": {
+   "seg30|logreg": {
+    "auc_pooled": 0.8629589567934619,
+    "auc_per_track_mean": 0.8892770577881358,
+    "ci95_cluster": [
+     0.7897312305792664,
+     0.9282222420477885
+    ],
+    "aggregate": {
+     "seg_1": {
+      "auc_median": 0.8734567901234568
+     },
+     "seg_2": {
+      "auc_median": 0.8919753086419753
+     },
+     "seg_4": {
+      "auc_median": 0.904320987654321
+     },
+     "seg_all": {
+      "auc": 0.904320987654321
+     },
+     "album_3": {
+      "auc_paired": 0.9984,
+      "auc_unpaired": 0.9944
+     },
+     "album_5": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.99995
+     },
+     "album_9": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 1.0
+     }
+    }
+   },
+   "whole|logreg": {
+    "auc_pooled": 0.8595679012345678,
+    "auc_per_track_mean": 0.9722222222222222,
+    "ci95_cluster": [
+     0.7546296296296297,
+     0.9660493827160493
+    ],
+    "aggregate": null
+   },
+   "seg30|extratrees": {
+    "auc_pooled": 0.857580674238327,
+    "auc_per_track_mean": 0.9086697075949721,
+    "ci95_cluster": [
+     0.7841846641949283,
+     0.9267141259323182
+    ],
+    "aggregate": {
+     "seg_1": {
+      "auc_median": 0.8672839506172839
+     },
+     "seg_2": {
+      "auc_median": 0.8950617283950618
+     },
+     "seg_4": {
+      "auc_median": 0.9135802469135803
+     },
+     "seg_all": {
+      "auc": 0.9259259259259259
+     },
+     "album_3": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.9957
+     },
+     "album_5": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.9999
+     },
+     "album_9": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 1.0
+     }
+    }
+   },
+   "seg30|rf": {
+    "auc_pooled": 0.8651523345952767,
+    "auc_per_track_mean": 0.9050510291565187,
+    "ci95_cluster": [
+     0.7857752991735537,
+     0.9339891596323644
+    ],
+    "aggregate": {
+     "seg_1": {
+      "auc_median": 0.875
+     },
+     "seg_2": {
+      "auc_median": 0.8981481481481481
+     },
+     "seg_4": {
+      "auc_median": 0.9135802469135802
+     },
+     "seg_all": {
+      "auc": 0.9259259259259259
+     },
+     "album_3": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.99615
+     },
+     "album_5": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.99995
+     },
+     "album_9": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 1.0
+     }
+    }
+   },
+   "seg30|hgb": {
+    "auc_pooled": 0.8959197163631993,
+    "auc_per_track_mean": 0.895558704963467,
+    "ci95_cluster": [
+     0.8272625413602828,
+     0.9512745191884963
+    ],
+    "aggregate": {
+     "seg_1": {
+      "auc_median": 0.8981481481481483
+     },
+     "seg_2": {
+      "auc_median": 0.9197530864197532
+     },
+     "seg_4": {
+      "auc_median": 0.9320987654320988
+     },
+     "seg_all": {
+      "auc": 0.9382716049382716
+     },
+     "album_3": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.9988
+     },
+     "album_5": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 1.0
+     },
+     "album_9": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 1.0
+     }
+    }
+   }
+  },
+  "phase_coding": {
+   "seg30|logreg": {
+    "auc_pooled": 0.9532480019229614,
+    "auc_per_track_mean": 0.9550583427815571,
+    "ci95_cluster": [
+     0.913799537398491,
+     0.9875162614337213
+    ],
+    "aggregate": {
+     "seg_1": {
+      "auc_median": 0.962962962962963
+     },
+     "seg_2": {
+      "auc_median": 0.9753086419753085
+     },
+     "seg_4": {
+      "auc_median": 0.978395061728395
+     },
+     "seg_all": {
+      "auc": 0.9753086419753085
+     },
+     "album_3": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 1.0
+     },
+     "album_5": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 1.0
+     },
+     "album_9": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 1.0
+     }
+    }
+   },
+   "whole|logreg": {
+    "auc_pooled": 0.8796296296296297,
+    "auc_per_track_mean": 0.8888888888888888,
+    "ci95_cluster": [
+     0.7222222222222222,
+     1.0
+    ],
+    "aggregate": null
+   },
+   "seg30|rf": {
+    "auc_pooled": 0.9603088756685295,
+    "auc_per_track_mean": 0.9710730032753843,
+    "ci95_cluster": [
+     0.8888599172532438,
+     0.9992794357538218
+    ],
+    "aggregate": {
+     "seg_1": {
+      "auc_median": 0.9629629629629629
+     },
+     "seg_2": {
+      "auc_median": 0.9629629629629629
+     },
+     "seg_4": {
+      "auc_median": 0.9598765432098765
+     },
+     "seg_all": {
+      "auc": 0.9660493827160493
+     },
+     "album_3": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 1.0
+     },
+     "album_5": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 1.0
+     },
+     "album_9": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 1.0
+     }
+    }
+   },
+   "seg30|extratrees": {
+    "auc_pooled": 0.9610600324499732,
+    "auc_per_track_mean": 0.9775351946334089,
+    "ci95_cluster": [
+     0.9043514727620419,
+     0.9992079031784603
+    ],
+    "aggregate": {
+     "seg_1": {
+      "auc_median": 0.9629629629629629
+     },
+     "seg_2": {
+      "auc_median": 0.9660493827160493
+     },
+     "seg_4": {
+      "auc_median": 0.9660493827160493
+     },
+     "seg_all": {
+      "auc": 0.9722222222222222
+     },
+     "album_3": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 1.0
+     },
+     "album_5": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 1.0
+     },
+     "album_9": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 1.0
+     }
+    }
+   },
+   "seg30|hgb": {
+    "auc_pooled": 0.9639444744907156,
+    "auc_per_track_mean": 0.953484268707483,
+    "ci95_cluster": [
+     0.8945174634489894,
+     0.999865681920399
+    ],
+    "aggregate": {
+     "seg_1": {
+      "auc_median": 0.9660493827160493
+     },
+     "seg_2": {
+      "auc_median": 0.9660493827160493
+     },
+     "seg_4": {
+      "auc_median": 0.9629629629629629
+     },
+     "seg_all": {
+      "auc": 0.9629629629629629
+     },
+     "album_3": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 1.0
+     },
+     "album_5": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 1.0
+     },
+     "album_9": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 1.0
+     }
+    }
+   }
+  },
+  "block_qim": {
+   "seg30|logreg": {
+    "auc_pooled": 0.7117060272820144,
+    "auc_per_track_mean": 0.766176028281683,
+    "ci95_cluster": [
+     0.652199667974799,
+     0.7802221705955441
+    ],
+    "aggregate": {
+     "seg_1": {
+      "auc_median": 0.7237654320987654
+     },
+     "seg_2": {
+      "auc_median": 0.7561728395061729
+     },
+     "seg_4": {
+      "auc_median": 0.7746913580246914
+     },
+     "seg_all": {
+      "auc": 0.7932098765432098
+     },
+     "album_3": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.91895
+     },
+     "album_5": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.9728
+     },
+     "album_9": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.99965
+     }
+    }
+   },
+   "whole|logreg": {
+    "auc_pooled": 0.8317901234567902,
+    "auc_per_track_mean": 0.9722222222222222,
+    "ci95_cluster": [
+     0.7329861111111111,
+     0.9382716049382716
+    ],
+    "aggregate": null
+   },
+   "seg30|rf": {
+    "auc_pooled": 0.757526590950063,
+    "auc_per_track_mean": 0.8041388119033621,
+    "ci95_cluster": [
+     0.6856531842240174,
+     0.8337634905787453
+    ],
+    "aggregate": {
+     "seg_1": {
+      "auc_median": 0.7654320987654322
+     },
+     "seg_2": {
+      "auc_median": 0.8055555555555556
+     },
+     "seg_4": {
+      "auc_median": 0.8302469135802469
+     },
+     "seg_all": {
+      "auc": 0.8240740740740741
+     },
+     "album_3": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.97665
+     },
+     "album_5": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.99695
+     },
+     "album_9": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 1.0
+     }
+    }
+   },
+   "seg30|extratrees": {
+    "auc_pooled": 0.7717384772549727,
+    "auc_per_track_mean": 0.806889233574088,
+    "ci95_cluster": [
+     0.7044668346886712,
+     0.8417865060759415
+    ],
+    "aggregate": {
+     "seg_1": {
+      "auc_median": 0.7808641975308642
+     },
+     "seg_2": {
+      "auc_median": 0.8209876543209876
+     },
+     "seg_4": {
+      "auc_median": 0.845679012345679
+     },
+     "seg_all": {
+      "auc": 0.8641975308641975
+     },
+     "album_3": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.9808
+     },
+     "album_5": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.998
+     },
+     "album_9": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 1.0
+     }
+    }
+   },
+   "seg30|hgb": {
+    "auc_pooled": 0.7213208340844901,
+    "auc_per_track_mean": 0.750996805100641,
+    "ci95_cluster": [
+     0.6501402496382892,
+     0.7976634070088701
+    ],
+    "aggregate": {
+     "seg_1": {
+      "auc_median": 0.7314814814814815
+     },
+     "seg_2": {
+      "auc_median": 0.7592592592592593
+     },
+     "seg_4": {
+      "auc_median": 0.787037037037037
+     },
+     "seg_all": {
+      "auc": 0.7962962962962963
+     },
+     "album_3": {
+      "auc_paired": 0.9988,
+      "auc_unpaired": 0.94075
+     },
+     "album_5": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.98505
+     },
+     "album_9": {
+      "auc_paired": 1.0,
+      "auc_unpaired": 0.99995
+     }
+    }
+   }
+  }
+ }
+}

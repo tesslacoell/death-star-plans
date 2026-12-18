@@ -829,3 +829,78 @@ decoy, book-key, or CNN-adversary number, any width/FFT permbal
 rich/album number (unmeasured), any per-channel stealth claim
 cells, any album claim from paired numbers, any stealth claim
 from magnitude-only or PCA-family adversaries alone.
+
+
+## Addendum: chaff, parameters, other methods, sith+multiband
+
+Late 2026-12-17 measurements, verified in committed reports:
+`CHAFF-SWEEP-2026-12-17.md`,
+`OTHER-METHODS-BENCHMARK-2026-12-17.md`,
+`PARAM-SWEEP-2026-12-17.md`, `WINDOW-BREAK-2026-12-17.md`,
+`sith-multiband-report-2026-12-17.md`, and
+`GRAPHS-2026-12-17.md`. The README findings table is the readable
+summary; this addendum records interpretation and bounds.
+
+### Chaff amount
+
+Sith segment stealth is flat across chaff amount: no chaff
+0.516–0.550, ~9% of current 0.514–0.537, current 0.510–0.555,
+above-current saturated 0.511–0.567. Album aggregation is noisy
+and non-monotonic: no chaff 0.574–0.775, ~9% 0.568–0.703,
+current 0.525–0.732, above 0.512–0.776. Capacity is identical
+(298 bits median, 82.2 bits/min); chaff is embed-only. Current
+chaff is not a sharp optimum, and above-current buys nothing.
+
+Multiband compensating chaff is different: width album5 worsens
+monotonically in simulation (0.362/0.332 at zero to 0.805/0.862
+at f=1.0); FFT shows no clear win. Keep multiband chaff zero.
+Multiband chaff rows are simulation, not real embeds.
+
+### Window and parameter frontier
+
+At fixed 18 B, smaller sith windows increase slot capacity and
+improve measured AUC/null: win50 579 bits, 168.6 bits/min,
+segment 0.517–0.533, album 0.550–0.651; win25 1,288 bits,
+333.2 bits/min, segment 0.502–0.523, album 0.503–0.618; win15
+2,174 bits, 543.8 bits/min, segment 0.500–0.514, album
+0.495–0.550. This is slot capacity at fixed framed payload
+(54.4 framed bits/min), not filled stealth capacity. Payload-fill
+stealth at those windows remains the measurement that decides
+usable capacity.
+
+Density 1 raises slot capacity but costs key protection in
+single-band sith variants (wrong-key decodes measured) and can
+worsen album AUC. Matrix removal raises capacity with segment
+AUC still tolerable in some cells, but album bounds narrow.
+Parameter claims must name window, density, matrix state, payload
+fill, and aggregation adversary.
+
+### Sith + multiband
+
+Combined-domain stacking is a negative result for maximising
+stealth data/file. Best measured point, sith200+FFT18: median
+26 B/track, 6.66 B/min, 164.2 framed bits/min, segment combined
+AUC 0.612–0.640, whole 0.731/0.735, album5 0.932/0.936, clean
+all-arm decode 17/18, null −33.3 dB, average duration 225.7 s.
+Larger payloads raise AUC monotonically; triple stacking never
+converged (all-arm decode 0/18, album5 0.999/1.000). Per-domain
+multiband remains near chance; dynamics leak dominates combined
+adversary. Wrong-key false decodes 0. Quant16 all-arm decode
+2–4 tracks per two-arm config.
+
+Claim supported: multiband perm+balance is near-chance in its
+own domain at capped payload; stacking it with sith dynamics
+does not preserve near-chance combined/album stealth. Claim not
+supported: combined stealth capacity at 26–62 B/track under
+album aggregation.
+
+### Other public methods
+
+Against the same adversary suite, classic spread spectrum,
+patchwork, echo hiding, phase coding, and block QIM measured
+segment AUC 0.712–0.964 and album5 ~0.97–1.00 at single
+literature-typical strengths. Their robustness cells are stronger
+in places, especially spread spectrum under gain/mono/MP3.
+This supports the pick-two frontier, not a universal ranking:
+methods were not strength-swept or tuned, neural methods were
+unmeasured, and exact decode had no ECC.
