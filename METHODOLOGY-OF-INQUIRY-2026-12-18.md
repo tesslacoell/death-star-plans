@@ -658,6 +658,23 @@ side. The coordinates, not the blueprints — but the coordinates
 are measured, bounded, and reproducible, and the bounds are part
 of the result.
 
+This was Tess LaCoell's first steganography project. In her
+words:
+
+> "I built a stealthy dynamics based steganography method. And the real prize was the validation of a steganography theory I knew nothing about"
+> — Tess LaCoell
+
+The validation she names is bounded, as documented above: the
+measured excess-AUC scaling (exponent beta approximately
+0.48-0.49, dilution under smaller windows, album aggregation as
+the binding adversary) matched the square-root-law / bag-gain
+shape and mechanism from Ker, Filler/Ker/Fridrich, and
+Dworetzky/Fridrich. It is not a proof of the asymptotic theorem,
+coefficients are scheme-, adversary-, and carrier-specific, and
+prospective album prediction required wider bands than the
+in-sample calibration suggested. Equations screen; measurements
+certify.
+
 ## Appendix: report map
 
 | Stage | Documents |

@@ -29,6 +29,16 @@ conversation with Ted Tso; the Bandcamp title above is a joke from
 An analyst can detect that *something* is embedded. Without the key,
 the crossings are just noise. **Detection is not decoding.**
 
+> "I built a stealthy dynamics based steganography method. And the real prize was the validation of a steganography theory I knew nothing about"
+> — Tess LaCoell
+
+This was Tess LaCoell's first steganography project. The measured
+scaling matched the square-root-law / bag-gain shape from the
+literature — dilution first, album aggregation eventually — with
+the bounds stated plainly: shape and mechanism validated,
+coefficients scheme- and carrier-specific, album prediction
+requiring measurement per carrier set.
+
 ### Three channels, one tool (`deathstar.py`)
 
 | Channel | Bit is… | Notes |
