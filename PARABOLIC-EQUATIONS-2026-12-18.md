@@ -147,6 +147,8 @@ Group holdout (framed-rate equations):
 
 Question: exactly what is the relationship once each file's own dynamics differ — i.e. per-carrier coefficients and the tolerance for a *new* file?
 
+**Attribution / prior call:** Tess LaCoell saw and called this relationship before the per-file calibration test was run: the coefficients should let a new set of carriers be predicted within standard deviation, and if measured values fall within the SD — specifically within ±2 SD — the relationship has real predictability. The held-out calibration below bore that out: **68.0% within ±1 SD and 95.9% within ±2 SD**.
+
 Method: per-track worst-classifier folded segment AUC (18 carriers; win15 fill 6 schemes × 6 payloads, plus sith payload-fill windows 7.5–35 ms). Whole-track per-file AUC is degenerate (single pair: 0/0.5/1) and excluded. Model per scheme: `log(AUC-0.5+0.005) = alpha_i + beta_i*log(framed_bits_per_min/x0)`, i.e. `AUC_i(x) = 0.5 - 0.005 + exp(alpha_i)*(x/x0)^beta_i`, with per-carrier (alpha_i,beta_i), empirical partial pooling toward the population, leave-one-carrier-out (LOCO) prediction for a new file, known-carrier leave-one-level-out, and 1-point calibration. Carrier features measured from the clean files: crest factor, RMS/peak, 15 ms window peak-ratio distribution (SD/IQR/entropy/near-unity/sign balance), spectral centroid/bandwidth/rolloff/flatness/entropy, stereo width/correlation, side/mid log-ratio SD/IQR. Full data: `percarrier-results.json`, script `percarrier_hierarchical.py`, graphs `graphs/percarrier-curves.png`, `graphs/percarrier-pred-vs-meas.png`, `graphs/percarrier-residual-sd.png`.
 
 | Group | n | x0 framed/min | excess at x0 | beta mean±SD (per file) | alpha SD | LOCO RMSE | LOCO PI90 | known-file LOLO RMSE | 1-pt cal RMSE |

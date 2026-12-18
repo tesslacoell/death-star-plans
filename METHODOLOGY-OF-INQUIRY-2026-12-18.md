@@ -526,7 +526,11 @@ could have misled, during the inquiry:
     coefficients are adversary- and corpus-scoped, and no
     equation substitutes for measuring album AUC per config
     (`PARABOLIC-EQUATIONS-2026-12-18.md`).
-    Per-file, the same sqrt-rate law holds with alpha SD ~0.33
+    Tess LaCoell saw and called this relationship and its
+    ±2 SD predictability before the per-file calibration test;
+    held-out coverage was 68.0% within ±1 SD and 95.9%
+    within ±2 SD. Per-file, the same sqrt-rate law holds
+    with alpha SD ~0.33
     log units (x/div 1.4 excess AUC, 1 SD); new-file LOCO PI90 is
     +/-0.10-0.12 and residual SD follows
     sigma(x)=sqrt(0.021^2+(0.0032*sqrt(x))^2), calibrated

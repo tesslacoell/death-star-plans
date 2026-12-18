@@ -762,6 +762,9 @@ equations, certify by measurement. Full equations, coefficients,
 R²/residuals, cross-validation and prediction intervals:
 `PARABOLIC-EQUATIONS-2026-12-18.md`, graph
 `graphs/parabolic-fits.png`.
+Tess LaCoell saw and called the relationship and its ±2 SD
+predictability before the per-file calibration test; held-out
+coverage was 68.0% within ±1 SD and 95.9% within ±2 SD.
 Per-file tolerance: excess segment AUC grows as ~sqrt(framed rate)
 per file too (beta 0.48-0.68), but a new file lands in a band, not
 on the curve: LOCO RMSE 0.059-0.074, PI90 +/-0.10-0.12, residual
