@@ -699,6 +699,23 @@ in places (113 wrong-key decodes across the sweep); density ≥2 remains
 required for a key-bound claim. Predictive segment-AUC test R² was
 0.50–0.57, album R² 0.10–0.33, null R² 0.91–0.97: interactions are real
 and partly predictable, not a substitute for measuring a chosen config.
+Interpretation: framed payload rate, not slot capacity, is the stealth
+cost driver, and album aggregation is where it shows first. Multiband
+segment/album AUC track payload strongly (Spearman 0.69/0.74) while
+bands/order barely matter; dynamics is far flatter (0.27/0.42) and
+tolerates parameter movement that breaks multiband. Chaff has an
+interior optimum in both arms — excess chaff degrades stealth. Album
+AUC is poorly predictable from parameters (test R2 0.10-0.33) and must
+be measured per configuration. Provisional stealth classes
+(segment+album only): dynamics 12 A_p / 6 B_p of 31 full-embed rows,
+max 241.7 framed bits/min at B_p (dyn37, win16.14 ms, density 2,
+111 B); multiband 5 A_p / 4 B_p of 55, max 117.3 at B_p — dynamics
+dominates capacity-at-class at every class, and multiband's failure
+mode is album aggregation. The best randomized dynamics rows cluster
+at win 12-29 ms, density 2-3, fill 0.1-0.5, independently
+corroborating the win15 frontier; fill above ~0.6 had no tolerable
+dynamics rows, so win15-144 B (fill 0.56) is near the predicted edge
+and should not be extrapolated upward.
 Full report/data/graphs: `RANDOMIZED-INTERACTIONS-2026-12-17.md`,
 `randomized-interactions-results.json`, `randomized-interactions.csv`.
 
