@@ -750,6 +750,18 @@ are distinguished there; filled stealth capacity is measured
 in `PAYLOAD-FILL-2026-12-17.md`, not inferred from slot
 capacity.
 
+#### Parabolic / general equations
+
+AUC vs framed rate is smooth and near-parabolic within a fixed
+scheme (win15 darthvader segment quadratic R²=0.993, LOO RMSE
+0.003; album power-law R²=0.964, LOO 0.022), and window/chaff
+show saturating/interior-optimum shapes. Across randomized
+profiles the equations do **not** predict album AUC or stealth
+class (album PI90 ≈ ±0.17, exact-class LOO ≤51%): screen with
+equations, certify by measurement. Full equations, coefficients,
+R²/residuals, cross-validation and prediction intervals:
+`PARABOLIC-EQUATIONS-2026-12-18.md`, graph
+`graphs/parabolic-fits.png`.
 
 #### Randomized interaction sweep
 

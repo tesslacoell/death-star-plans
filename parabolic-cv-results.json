@@ -1,0 +1,1968 @@
+{
+ "payload-fill win7.5 framed :: segment": {
+  "linear": {
+   "loo_rmse": 0.020160827762571165,
+   "loo_mae": 0.01609454861330492,
+   "pi90_halfwidth": 0.029029956132444204,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  },
+  "quadratic": {
+   "loo_rmse": 0.0005671734305144944,
+   "loo_mae": 0.000372225012231886,
+   "pi90_halfwidth": 0.0008258432271376794,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  },
+  "logistic": {
+   "loo_rmse": 0.038648380655548945,
+   "loo_mae": 0.026194723194634312,
+   "pi90_halfwidth": 0.05656437297996904,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  },
+  "power": {
+   "loo_rmse": 0.01681764878627844,
+   "loo_mae": 0.013104747130015554,
+   "pi90_halfwidth": 0.02426105051840073,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  }
+ },
+ "payload-fill win7.5 framed :: album-5": {
+  "linear": {
+   "loo_rmse": 0.15742627731052156,
+   "loo_mae": 0.14140425215497884,
+   "pi90_halfwidth": 0.21999285714285716,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  },
+  "quadratic": {
+   "loo_rmse": 0.5525251189720014,
+   "loo_mae": 0.36261160714285673,
+   "pi90_halfwidth": 0.8045142857142844,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  },
+  "logistic": {
+   "loo_rmse": 0.13236257200364032,
+   "loo_mae": 0.12381348528871575,
+   "pi90_halfwidth": 0.17258149147428423,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  },
+  "power": {
+   "loo_rmse": 0.1320349656740798,
+   "loo_mae": 0.12051393189068602,
+   "pi90_halfwidth": 0.17803906101306824,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  }
+ },
+ "payload-fill win7.5 fill :: segment": {
+  "linear": {
+   "loo_rmse": 0.020160827762571103,
+   "loo_mae": 0.016094548613304782,
+   "pi90_halfwidth": 0.029029956132444107,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  },
+  "quadratic": {
+   "loo_rmse": 0.0005671734305162459,
+   "loo_mae": 0.00037222501223282967,
+   "pi90_halfwidth": 0.0008258432271401663,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  },
+  "logistic": {
+   "loo_rmse": 0.0386483798533022,
+   "loo_mae": 0.026194722778395296,
+   "pi90_halfwidth": 0.05656437181449979,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  },
+  "power": {
+   "loo_rmse": 0.016817637796840073,
+   "loo_mae": 0.013104749100889823,
+   "pi90_halfwidth": 0.024261010931520458,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  }
+ },
+ "payload-fill win7.5 fill :: album-5": {
+  "linear": {
+   "loo_rmse": 0.15742627731052145,
+   "loo_mae": 0.14140425215497876,
+   "pi90_halfwidth": 0.21999285714285702,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  },
+  "quadratic": {
+   "loo_rmse": 0.5525251189719991,
+   "loo_mae": 0.3626116071428557,
+   "pi90_halfwidth": 0.8045142857142812,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  },
+  "logistic": {
+   "loo_rmse": 0.1323625735731157,
+   "loo_mae": 0.12381348628682626,
+   "pi90_halfwidth": 0.17258149525901534,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  },
+  "power": {
+   "loo_rmse": 0.1320347038473695,
+   "loo_mae": 0.12051376536283967,
+   "pi90_halfwidth": 0.17803850001920582,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  }
+ },
+ "payload-fill win10 framed :: segment": {
+  "linear": {
+   "loo_rmse": 0.011740405925612383,
+   "loo_mae": 0.010191819245581824,
+   "pi90_halfwidth": 0.016843510434640697,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  },
+  "quadratic": {
+   "loo_rmse": 0.024403786523866183,
+   "loo_mae": 0.016015735661491864,
+   "pi90_halfwidth": 0.035533578854298004,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  },
+  "logistic": {
+   "loo_rmse": 0.0025051269667933375,
+   "loo_mae": 0.0021976713534363757,
+   "pi90_halfwidth": 0.0034828588692833785,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  },
+  "power": {
+   "loo_rmse": 0.01092111847393155,
+   "loo_mae": 0.008112149106536348,
+   "pi90_halfwidth": 0.016186690978891808,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  }
+ },
+ "payload-fill win10 framed :: album-5": {
+  "linear": {
+   "loo_rmse": 0.053895246058347245,
+   "loo_mae": 0.04907021976295245,
+   "pi90_halfwidth": 0.06953821428571436,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  },
+  "quadratic": {
+   "loo_rmse": 0.297996234525901,
+   "loo_mae": 0.19556919642857323,
+   "pi90_halfwidth": 0.4339028571428627,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  },
+  "logistic": {
+   "loo_rmse": 0.026224558684125158,
+   "loo_mae": 0.0219575290426528,
+   "pi90_halfwidth": 0.03788956293397116,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  },
+  "power": {
+   "loo_rmse": 0.048992209265330856,
+   "loo_mae": 0.042345447090223365,
+   "pi90_halfwidth": 0.06712520126684357,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  }
+ },
+ "payload-fill win10 fill :: segment": {
+  "linear": {
+   "loo_rmse": 0.01174040592561244,
+   "loo_mae": 0.010191819245581879,
+   "pi90_halfwidth": 0.016843510434640774,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  },
+  "quadratic": {
+   "loo_rmse": 0.0244037865238633,
+   "loo_mae": 0.016015735661490393,
+   "pi90_halfwidth": 0.03553357885429389,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  },
+  "logistic": {
+   "loo_rmse": 0.0025051261438366894,
+   "loo_mae": 0.0021976698990572863,
+   "pi90_halfwidth": 0.0034828588478093116,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  },
+  "power": {
+   "loo_rmse": 0.010921347083981407,
+   "loo_mae": 0.00811233932532196,
+   "pi90_halfwidth": 0.01618700727043323,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  }
+ },
+ "payload-fill win10 fill :: album-5": {
+  "linear": {
+   "loo_rmse": 0.05389524605834731,
+   "loo_mae": 0.049070219762952505,
+   "pi90_halfwidth": 0.06953821428571444,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  },
+  "quadratic": {
+   "loo_rmse": 0.2979962345258972,
+   "loo_mae": 0.19556919642857132,
+   "pi90_halfwidth": 0.43390285714285726,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  },
+  "logistic": {
+   "loo_rmse": 0.0262245591211239,
+   "loo_mae": 0.021957530452131696,
+   "pi90_halfwidth": 0.03788956310866152,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  },
+  "power": {
+   "loo_rmse": 0.04899195373730936,
+   "loo_mae": 0.04234523099275103,
+   "pi90_halfwidth": 0.06712486406177223,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  }
+ },
+ "window-break sith 18B :: segment": {
+  "linear": {
+   "loo_rmse": 0.009987337300743452,
+   "loo_mae": 0.008664886970132199,
+   "pi90_halfwidth": 0.014496446331730695,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "quadratic": {
+   "loo_rmse": 0.009448524770630703,
+   "loo_mae": 0.008470077009033091,
+   "pi90_halfwidth": 0.012440664436463855,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "logistic": {
+   "loo_rmse": 0.00768984341449978,
+   "loo_mae": 0.006348819707793922,
+   "pi90_halfwidth": 0.012030597782477614,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "power": {
+   "loo_rmse": 0.010887342236288377,
+   "loo_mae": 0.009328934677423129,
+   "pi90_halfwidth": 0.01526618419812692,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  }
+ },
+ "window-break sith 18B :: album-5": {
+  "linear": {
+   "loo_rmse": 0.05342635938815939,
+   "loo_mae": 0.046433669711963166,
+   "pi90_halfwidth": 0.07290193980601944,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "quadratic": {
+   "loo_rmse": 0.05741668227863993,
+   "loo_mae": 0.04453233796936834,
+   "pi90_halfwidth": 0.09027170847451227,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "logistic": {
+   "loo_rmse": 0.045858622599982524,
+   "loo_mae": 0.03824834177379468,
+   "pi90_halfwidth": 0.06594122306429978,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "power": {
+   "loo_rmse": 0.05729907402519409,
+   "loo_mae": 0.048828890701982576,
+   "pi90_halfwidth": 0.08369141144756659,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  }
+ },
+ "chaff sith frac-of-current :: segment": {
+  "linear": {
+   "loo_rmse": 0.01846005640801993,
+   "loo_mae": 0.013231341365764445,
+   "pi90_halfwidth": 0.029230950316020743,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "quadratic": {
+   "loo_rmse": 0.021595082768465227,
+   "loo_mae": 0.01982451197230317,
+   "pi90_halfwidth": 0.029314688746183537,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "logistic": {
+   "loo_rmse": 0.01862218352078771,
+   "loo_mae": 0.013513771835605056,
+   "pi90_halfwidth": 0.029608413057116034,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  }
+ },
+ "chaff sith frac-of-current :: album-5": {
+  "linear": {
+   "loo_rmse": 0.08255062469740747,
+   "loo_mae": 0.05705964209732887,
+   "pi90_halfwidth": 0.13236124022228896,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "quadratic": {
+   "loo_rmse": 0.09573854566751931,
+   "loo_mae": 0.08655299168123391,
+   "pi90_halfwidth": 0.13244086766109225,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "logistic": {
+   "loo_rmse": 0.08313404642842068,
+   "loo_mae": 0.057538447654416326,
+   "pi90_halfwidth": 0.13338588199381135,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  }
+ },
+ "randomized dynamics framed :: segment": {
+  "linear": {
+   "loo_rmse": 0.029910672512253753,
+   "loo_mae": 0.025503590369504645,
+   "pi90_halfwidth": 0.04848253165137084,
+   "pi90_coverage_loo": 0.9032258064516129,
+   "n": 31
+  },
+  "quadratic": {
+   "loo_rmse": 0.031180390901961154,
+   "loo_mae": 0.026875000255678766,
+   "pi90_halfwidth": 0.04644220304097024,
+   "pi90_coverage_loo": 0.9032258064516129,
+   "n": 31
+  },
+  "logistic": {
+   "loo_rmse": 0.029906974712475415,
+   "loo_mae": 0.025487445881665873,
+   "pi90_halfwidth": 0.048877851567358355,
+   "pi90_coverage_loo": 0.9032258064516129,
+   "n": 31
+  },
+  "power": {
+   "loo_rmse": 0.02963970193961121,
+   "loo_mae": 0.02539090591689153,
+   "pi90_halfwidth": 0.04658386751071186,
+   "pi90_coverage_loo": 0.9032258064516129,
+   "n": 31
+  }
+ },
+ "randomized dynamics framed :: album-5": {
+  "linear": {
+   "loo_rmse": 0.11491975580359683,
+   "loo_mae": 0.10355415162227667,
+   "pi90_halfwidth": 0.15431093957796993,
+   "pi90_coverage_loo": 0.9032258064516129,
+   "n": 31
+  },
+  "quadratic": {
+   "loo_rmse": 0.12459180402463924,
+   "loo_mae": 0.10897303741851944,
+   "pi90_halfwidth": 0.16699856124322177,
+   "pi90_coverage_loo": 0.9032258064516129,
+   "n": 31
+  },
+  "logistic": {
+   "loo_rmse": 0.11523144721680385,
+   "loo_mae": 0.10399786540954457,
+   "pi90_halfwidth": 0.155832557705462,
+   "pi90_coverage_loo": 0.9032258064516129,
+   "n": 31
+  },
+  "power": {
+   "loo_rmse": 0.1129178354109608,
+   "loo_mae": 0.10161532074836754,
+   "pi90_halfwidth": 0.14746116777996054,
+   "pi90_coverage_loo": 0.9032258064516129,
+   "n": 31
+  }
+ },
+ "randomized dynamics fill :: segment": {
+  "linear": {
+   "loo_rmse": 0.029614805425214098,
+   "loo_mae": 0.025517726637031005,
+   "pi90_halfwidth": 0.04326473168230183,
+   "pi90_coverage_loo": 0.9032258064516129,
+   "n": 31
+  },
+  "quadratic": {
+   "loo_rmse": 0.030159399863560598,
+   "loo_mae": 0.026090308853467453,
+   "pi90_halfwidth": 0.0417831357975007,
+   "pi90_coverage_loo": 0.9032258064516129,
+   "n": 31
+  },
+  "logistic": {
+   "loo_rmse": 0.029470203694018985,
+   "loo_mae": 0.025408102163989008,
+   "pi90_halfwidth": 0.043090251887469844,
+   "pi90_coverage_loo": 0.9032258064516129,
+   "n": 31
+  },
+  "power": {
+   "loo_rmse": 0.029975591985987298,
+   "loo_mae": 0.025617608340019003,
+   "pi90_halfwidth": 0.04351966206032076,
+   "pi90_coverage_loo": 0.9032258064516129,
+   "n": 31
+  }
+ },
+ "randomized dynamics fill :: album-5": {
+  "linear": {
+   "loo_rmse": 0.119058887661557,
+   "loo_mae": 0.10523485673706857,
+   "pi90_halfwidth": 0.1610771000582859,
+   "pi90_coverage_loo": 0.9032258064516129,
+   "n": 31
+  },
+  "quadratic": {
+   "loo_rmse": 0.12356464904154559,
+   "loo_mae": 0.10947861929067246,
+   "pi90_halfwidth": 0.16881879220954976,
+   "pi90_coverage_loo": 0.9032258064516129,
+   "n": 31
+  },
+  "logistic": {
+   "loo_rmse": 0.11904027286289628,
+   "loo_mae": 0.10520014158198183,
+   "pi90_halfwidth": 0.16151428163251202,
+   "pi90_coverage_loo": 0.9032258064516129,
+   "n": 31
+  },
+  "power": {
+   "loo_rmse": 0.11894623647120119,
+   "loo_mae": 0.10559160427452473,
+   "pi90_halfwidth": 0.15870839982511242,
+   "pi90_coverage_loo": 0.9032258064516129,
+   "n": 31
+  }
+ },
+ "randomized dynamics window :: segment": {
+  "linear": {
+   "loo_rmse": 0.031274173300177024,
+   "loo_mae": 0.026952407599590167,
+   "pi90_halfwidth": 0.04789591522947678,
+   "pi90_coverage_loo": 0.9032258064516129,
+   "n": 31
+  },
+  "quadratic": {
+   "loo_rmse": 0.032378010873599844,
+   "loo_mae": 0.02739504892754272,
+   "pi90_halfwidth": 0.04932718942023906,
+   "pi90_coverage_loo": 0.9032258064516129,
+   "n": 31
+  },
+  "logistic": {
+   "loo_rmse": 0.031202719236564744,
+   "loo_mae": 0.026821818603439778,
+   "pi90_halfwidth": 0.04794122807503387,
+   "pi90_coverage_loo": 0.9032258064516129,
+   "n": 31
+  },
+  "power": {
+   "loo_rmse": 0.03104502296505956,
+   "loo_mae": 0.02695500220362945,
+   "pi90_halfwidth": 0.04640902779598144,
+   "pi90_coverage_loo": 0.9032258064516129,
+   "n": 31
+  }
+ },
+ "randomized dynamics window :: album-5": {
+  "linear": {
+   "loo_rmse": 0.12167060384022492,
+   "loo_mae": 0.11061448145112193,
+   "pi90_halfwidth": 0.1799023310416491,
+   "pi90_coverage_loo": 0.9032258064516129,
+   "n": 31
+  },
+  "quadratic": {
+   "loo_rmse": 0.11424803947603242,
+   "loo_mae": 0.0982892224076968,
+   "pi90_halfwidth": 0.1841276470155312,
+   "pi90_coverage_loo": 0.9032258064516129,
+   "n": 31
+  },
+  "logistic": {
+   "loo_rmse": 0.12137042783500443,
+   "loo_mae": 0.11031966415895546,
+   "pi90_halfwidth": 0.17950147832461316,
+   "pi90_coverage_loo": 0.9032258064516129,
+   "n": 31
+  },
+  "power": {
+   "loo_rmse": 0.1210517639364479,
+   "loo_mae": 0.10911526454627557,
+   "pi90_halfwidth": 0.1733797006597465,
+   "pi90_coverage_loo": 0.9032258064516129,
+   "n": 31
+  }
+ },
+ "randomized dynamics density :: segment": {
+  "linear": {
+   "loo_rmse": 0.03196966950014468,
+   "loo_mae": 0.026885432696356733,
+   "pi90_halfwidth": 0.05653345075278948,
+   "pi90_coverage_loo": 0.9032258064516129,
+   "n": 31
+  },
+  "quadratic": {
+   "loo_rmse": 0.032295968341367144,
+   "loo_mae": 0.025889582396086804,
+   "pi90_halfwidth": 0.05233706353096235,
+   "pi90_coverage_loo": 0.9032258064516129,
+   "n": 31
+  },
+  "logistic": {
+   "loo_rmse": 0.03207275185267554,
+   "loo_mae": 0.026982345678210045,
+   "pi90_halfwidth": 0.056856388984978024,
+   "pi90_coverage_loo": 0.9032258064516129,
+   "n": 31
+  },
+  "power": {
+   "loo_rmse": 0.03193277287737683,
+   "loo_mae": 0.026848764707518954,
+   "pi90_halfwidth": 0.055492980016341176,
+   "pi90_coverage_loo": 0.9032258064516129,
+   "n": 31
+  }
+ },
+ "randomized dynamics density :: album-5": {
+  "linear": {
+   "loo_rmse": 0.12024825313112934,
+   "loo_mae": 0.10916116378115391,
+   "pi90_halfwidth": 0.17444508368200817,
+   "pi90_coverage_loo": 0.9032258064516129,
+   "n": 31
+  },
+  "quadratic": {
+   "loo_rmse": 0.11227889134162186,
+   "loo_mae": 0.09375775559411752,
+   "pi90_halfwidth": 0.16640679372197298,
+   "pi90_coverage_loo": 0.9032258064516129,
+   "n": 31
+  },
+  "logistic": {
+   "loo_rmse": 0.1207467171181645,
+   "loo_mae": 0.10947632533905863,
+   "pi90_halfwidth": 0.1742676111595115,
+   "pi90_coverage_loo": 0.9032258064516129,
+   "n": 31
+  },
+  "power": {
+   "loo_rmse": 0.11922438687653608,
+   "loo_mae": 0.10628996767570953,
+   "pi90_halfwidth": 0.16805629681383927,
+   "pi90_coverage_loo": 0.9032258064516129,
+   "n": 31
+  }
+ },
+ "randomized dynamics chaff-lambda :: segment": {
+  "linear": {
+   "loo_rmse": 0.03224451052238237,
+   "loo_mae": 0.0268165173328864,
+   "pi90_halfwidth": 0.05750224195017536,
+   "pi90_coverage_loo": 0.8888888888888888,
+   "n": 27
+  },
+  "quadratic": {
+   "loo_rmse": 0.045205571724749594,
+   "loo_mae": 0.03221021399723576,
+   "pi90_halfwidth": 0.06212555682611616,
+   "pi90_coverage_loo": 0.8888888888888888,
+   "n": 27
+  },
+  "logistic": {
+   "loo_rmse": 0.03211838098888748,
+   "loo_mae": 0.026709347716131288,
+   "pi90_halfwidth": 0.057464243655957294,
+   "pi90_coverage_loo": 0.8888888888888888,
+   "n": 27
+  },
+  "power": {
+   "loo_rmse": 0.032019300208897226,
+   "loo_mae": 0.026671519920126802,
+   "pi90_halfwidth": 0.05643133925763795,
+   "pi90_coverage_loo": 0.8888888888888888,
+   "n": 27
+  }
+ },
+ "randomized dynamics chaff-lambda :: album-5": {
+  "linear": {
+   "loo_rmse": 0.12247643582088837,
+   "loo_mae": 0.11069031704983168,
+   "pi90_halfwidth": 0.1755874636694684,
+   "pi90_coverage_loo": 0.8888888888888888,
+   "n": 27
+  },
+  "quadratic": {
+   "loo_rmse": 0.16731322799624582,
+   "loo_mae": 0.1287176652043507,
+   "pi90_halfwidth": 0.19454364665675566,
+   "pi90_coverage_loo": 0.8888888888888888,
+   "n": 27
+  },
+  "logistic": {
+   "loo_rmse": 0.12199177837843561,
+   "loo_mae": 0.11034094513782537,
+   "pi90_halfwidth": 0.17004913927373588,
+   "pi90_coverage_loo": 0.8888888888888888,
+   "n": 27
+  },
+  "power": {
+   "loo_rmse": 0.12033056476637112,
+   "loo_mae": 0.10859585665960572,
+   "pi90_halfwidth": 0.16798040336157824,
+   "pi90_coverage_loo": 0.8888888888888888,
+   "n": 27
+  }
+ },
+ "randomized multiband framed :: segment": {
+  "linear": {
+   "loo_rmse": 0.03908311460680954,
+   "loo_mae": 0.02974081703530813,
+   "pi90_halfwidth": 0.05641546646373253,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  },
+  "quadratic": {
+   "loo_rmse": 0.03943754286859342,
+   "loo_mae": 0.030150916168584663,
+   "pi90_halfwidth": 0.05916918645860739,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  },
+  "logistic": {
+   "loo_rmse": 0.03988306027699684,
+   "loo_mae": 0.03022063274783678,
+   "pi90_halfwidth": 0.0558136755338581,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  },
+  "power": {
+   "loo_rmse": 0.03886499028005063,
+   "loo_mae": 0.029666302341636166,
+   "pi90_halfwidth": 0.0577748332746155,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  }
+ },
+ "randomized multiband framed :: album-5": {
+  "linear": {
+   "loo_rmse": 0.12500816149665683,
+   "loo_mae": 0.09650056354298227,
+   "pi90_halfwidth": 0.19487100762763174,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  },
+  "quadratic": {
+   "loo_rmse": 0.11837790599662103,
+   "loo_mae": 0.08708232010474039,
+   "pi90_halfwidth": 0.22249340712218768,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  },
+  "logistic": {
+   "loo_rmse": 0.11813638876485774,
+   "loo_mae": 0.08249833180028862,
+   "pi90_halfwidth": 0.22421565516792405,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  },
+  "power": {
+   "loo_rmse": 0.1202960629411554,
+   "loo_mae": 0.08992290444767626,
+   "pi90_halfwidth": 0.2030187291387144,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  }
+ },
+ "randomized multiband fill :: segment": {
+  "linear": {
+   "loo_rmse": 0.04572639156954924,
+   "loo_mae": 0.03596025427531186,
+   "pi90_halfwidth": 0.06271483233525602,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  },
+  "quadratic": {
+   "loo_rmse": 0.046073739049269286,
+   "loo_mae": 0.03667343497221213,
+   "pi90_halfwidth": 0.05812888114698112,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  },
+  "logistic": {
+   "loo_rmse": 0.04545846886835034,
+   "loo_mae": 0.03593488888430414,
+   "pi90_halfwidth": 0.05825400726999989,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  },
+  "power": {
+   "loo_rmse": 0.04675084909491,
+   "loo_mae": 0.03680777950636744,
+   "pi90_halfwidth": 0.06821707660743288,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  }
+ },
+ "randomized multiband fill :: album-5": {
+  "linear": {
+   "loo_rmse": 0.14397689297688612,
+   "loo_mae": 0.1142205897292192,
+   "pi90_halfwidth": 0.240878253462842,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  },
+  "quadratic": {
+   "loo_rmse": 0.14574954080719651,
+   "loo_mae": 0.11653512938601515,
+   "pi90_halfwidth": 0.2341349836565014,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  },
+  "logistic": {
+   "loo_rmse": 0.1446421919723921,
+   "loo_mae": 0.11524837516334054,
+   "pi90_halfwidth": 0.2440446269364061,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  },
+  "power": {
+   "loo_rmse": 0.14583638203370916,
+   "loo_mae": 0.11579035636911139,
+   "pi90_halfwidth": 0.25041430348207083,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  }
+ },
+ "randomized multiband density :: segment": {
+  "linear": {
+   "loo_rmse": 0.05313719245092317,
+   "loo_mae": 0.04234971108952162,
+   "pi90_halfwidth": 0.0775234638231436,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  },
+  "quadratic": {
+   "loo_rmse": 0.05358550399018603,
+   "loo_mae": 0.04241887228426587,
+   "pi90_halfwidth": 0.08376112338213348,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  },
+  "logistic": {
+   "loo_rmse": 0.05317089661917504,
+   "loo_mae": 0.04238200132114582,
+   "pi90_halfwidth": 0.07792461560243083,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  },
+  "power": {
+   "loo_rmse": 0.0530424720546686,
+   "loo_mae": 0.04218007565821771,
+   "pi90_halfwidth": 0.07864906281655126,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  }
+ },
+ "randomized multiband density :: album-5": {
+  "linear": {
+   "loo_rmse": 0.1448683648843996,
+   "loo_mae": 0.1107027398459722,
+   "pi90_halfwidth": 0.21613956435381348,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  },
+  "quadratic": {
+   "loo_rmse": 0.14783855391237996,
+   "loo_mae": 0.11295871810290045,
+   "pi90_halfwidth": 0.22098451702901106,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  },
+  "logistic": {
+   "loo_rmse": 0.14500861918010888,
+   "loo_mae": 0.11099681859172371,
+   "pi90_halfwidth": 0.2173421231664234,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  },
+  "power": {
+   "loo_rmse": 0.1447526704352146,
+   "loo_mae": 0.11053747941094626,
+   "pi90_halfwidth": 0.21853625163581744,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  }
+ },
+ "randomized multiband chaff-frac :: segment": {
+  "linear": {
+   "loo_rmse": 0.048765851306988774,
+   "loo_mae": 0.03813054978459871,
+   "pi90_halfwidth": 0.06880533152008717,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  },
+  "quadratic": {
+   "loo_rmse": 0.046263198731682595,
+   "loo_mae": 0.03626108239443483,
+   "pi90_halfwidth": 0.07230361567992805,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  },
+  "logistic": {
+   "loo_rmse": 0.04933312411355048,
+   "loo_mae": 0.038591150664909715,
+   "pi90_halfwidth": 0.0679953938322416,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  },
+  "power": {
+   "loo_rmse": 0.04785884452158518,
+   "loo_mae": 0.03768798526090021,
+   "pi90_halfwidth": 0.06517954256883315,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  }
+ },
+ "randomized multiband chaff-frac :: album-5": {
+  "linear": {
+   "loo_rmse": 0.12979530707573753,
+   "loo_mae": 0.09756079939786855,
+   "pi90_halfwidth": 0.2246629442189019,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  },
+  "quadratic": {
+   "loo_rmse": 0.128651112145192,
+   "loo_mae": 0.09548160283459259,
+   "pi90_halfwidth": 0.21186568527924668,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  },
+  "logistic": {
+   "loo_rmse": 0.12839380076904403,
+   "loo_mae": 0.09339304694605235,
+   "pi90_halfwidth": 0.21312407750212636,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  },
+  "power": {
+   "loo_rmse": 0.12446740857535137,
+   "loo_mae": 0.09226827001190184,
+   "pi90_halfwidth": 0.16423032834459264,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  }
+ },
+ "randomized multiband bands :: segment": {
+  "linear": {
+   "loo_rmse": 0.05413359965637094,
+   "loo_mae": 0.04304678002028769,
+   "pi90_halfwidth": 0.0752004590878849,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  },
+  "quadratic": {
+   "loo_rmse": 0.05393307321417743,
+   "loo_mae": 0.043115928255074855,
+   "pi90_halfwidth": 0.08061224489795911,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  },
+  "logistic": {
+   "loo_rmse": 0.05422684960551196,
+   "loo_mae": 0.043129832966920516,
+   "pi90_halfwidth": 0.07519026048297159,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  },
+  "power": {
+   "loo_rmse": 0.0542341642132464,
+   "loo_mae": 0.043324843030021966,
+   "pi90_halfwidth": 0.07540100630148745,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  }
+ },
+ "randomized multiband bands :: album-5": {
+  "linear": {
+   "loo_rmse": 0.15092128758413767,
+   "loo_mae": 0.12334883869730624,
+   "pi90_halfwidth": 0.26100833333333345,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  },
+  "quadratic": {
+   "loo_rmse": 0.15282881151394676,
+   "loo_mae": 0.12330583156237694,
+   "pi90_halfwidth": 0.26270814285714283,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  },
+  "logistic": {
+   "loo_rmse": 0.1506874168090149,
+   "loo_mae": 0.12317957307321428,
+   "pi90_halfwidth": 0.2608157970157618,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  },
+  "power": {
+   "loo_rmse": 0.1509087722806404,
+   "loo_mae": 0.1233571014606098,
+   "pi90_halfwidth": 0.25866195217129223,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  }
+ },
+ "randomized multiband order :: segment": {
+  "linear": {
+   "loo_rmse": 0.05311031510259442,
+   "loo_mae": 0.04241783173932125,
+   "pi90_halfwidth": 0.0734946544798363,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  },
+  "quadratic": {
+   "loo_rmse": 0.05270488428376575,
+   "loo_mae": 0.04270114318308041,
+   "pi90_halfwidth": 0.07321222386281512,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  },
+  "logistic": {
+   "loo_rmse": 0.05310383324216255,
+   "loo_mae": 0.042392110669733,
+   "pi90_halfwidth": 0.07349426328478713,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  },
+  "power": {
+   "loo_rmse": 0.05295907944223653,
+   "loo_mae": 0.04235223879775269,
+   "pi90_halfwidth": 0.07342505048123925,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  }
+ },
+ "randomized multiband order :: album-5": {
+  "linear": {
+   "loo_rmse": 0.14780128986085933,
+   "loo_mae": 0.12195477047284492,
+   "pi90_halfwidth": 0.25339722852512164,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  },
+  "quadratic": {
+   "loo_rmse": 0.14887090502699724,
+   "loo_mae": 0.12358215869645582,
+   "pi90_halfwidth": 0.25404710566715755,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  },
+  "logistic": {
+   "loo_rmse": 0.14776432658661107,
+   "loo_mae": 0.1217382992467836,
+   "pi90_halfwidth": 0.2537738720701587,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  },
+  "power": {
+   "loo_rmse": 0.14789390598688737,
+   "loo_mae": 0.12204876598076252,
+   "pi90_halfwidth": 0.2531751463797684,
+   "pi90_coverage_loo": 0.8909090909090909,
+   "n": 55
+  }
+ },
+ "win15-fill darthvader framed :: segment": {
+  "linear": {
+   "loo_rmse": 0.011899429336269392,
+   "loo_mae": 0.010847197528477015,
+   "pi90_halfwidth": 0.01595778599505482,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "quadratic": {
+   "loo_rmse": 0.002795436440315305,
+   "loo_mae": 0.0022900141797349747,
+   "pi90_halfwidth": 0.004024306487347362,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "logistic": {
+   "loo_rmse": 0.019268298849673352,
+   "loo_mae": 0.016738019900120044,
+   "pi90_halfwidth": 0.02650038969528601,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "power": {
+   "loo_rmse": 0.009765855385888313,
+   "loo_mae": 0.008850738656911272,
+   "pi90_halfwidth": 0.0133558346323851,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  }
+ },
+ "win15-fill darthvader framed :: album-5": {
+  "linear": {
+   "loo_rmse": 0.029510495378419606,
+   "loo_mae": 0.025167321324048492,
+   "pi90_halfwidth": 0.04036310684553801,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "quadratic": {
+   "loo_rmse": 0.04894111814897843,
+   "loo_mae": 0.03964849689643979,
+   "pi90_halfwidth": 0.07502047489619101,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "logistic": {
+   "loo_rmse": 0.03227766233764682,
+   "loo_mae": 0.027428113962764827,
+   "pi90_halfwidth": 0.046137447357609385,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "power": {
+   "loo_rmse": 0.022250171949992986,
+   "loo_mae": 0.020166102927908658,
+   "pi90_halfwidth": 0.03008519779050034,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  }
+ },
+ "win15-fill darthvader fill :: segment": {
+  "linear": {
+   "loo_rmse": 0.012636857437543787,
+   "loo_mae": 0.011437311658184476,
+   "pi90_halfwidth": 0.01698786062083424,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "quadratic": {
+   "loo_rmse": 0.0027631418367197935,
+   "loo_mae": 0.0022944679543618154,
+   "pi90_halfwidth": 0.004042328863465783,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "logistic": {
+   "loo_rmse": 0.020705853898671942,
+   "loo_mae": 0.017635700240483037,
+   "pi90_halfwidth": 0.028613333483616277,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "power": {
+   "loo_rmse": 0.01034407020556159,
+   "loo_mae": 0.009273610337845314,
+   "pi90_halfwidth": 0.014182790740777607,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  }
+ },
+ "win15-fill darthvader fill :: album-5": {
+  "linear": {
+   "loo_rmse": 0.029747782790280546,
+   "loo_mae": 0.02571795798912772,
+   "pi90_halfwidth": 0.04053764505323165,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "quadratic": {
+   "loo_rmse": 0.0503034294646784,
+   "loo_mae": 0.04031077886721807,
+   "pi90_halfwidth": 0.07717654554748032,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "logistic": {
+   "loo_rmse": 0.03273690321263408,
+   "loo_mae": 0.027867580848916124,
+   "pi90_halfwidth": 0.04712376899876214,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "power": {
+   "loo_rmse": 0.021516435505232592,
+   "loo_mae": 0.01941495570792125,
+   "pi90_halfwidth": 0.029610223648416922,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  }
+ },
+ "win15-fill darthvader_perchan framed :: segment": {
+  "linear": {
+   "loo_rmse": 0.00458327519450306,
+   "loo_mae": 0.003954233132856273,
+   "pi90_halfwidth": 0.0064394169364960785,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "quadratic": {
+   "loo_rmse": 0.005780394331526478,
+   "loo_mae": 0.005056531258323245,
+   "pi90_halfwidth": 0.008135221458491604,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "logistic": {
+   "loo_rmse": 0.020973640515828864,
+   "loo_mae": 0.017027009341306038,
+   "pi90_halfwidth": 0.031308464896893984,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "power": {
+   "loo_rmse": 0.003713557713789532,
+   "loo_mae": 0.003262864863480671,
+   "pi90_halfwidth": 0.005741366807848425,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  }
+ },
+ "win15-fill darthvader_perchan framed :: album-5": {
+  "linear": {
+   "loo_rmse": 0.09036361363500037,
+   "loo_mae": 0.07314620775679793,
+   "pi90_halfwidth": 0.13362790243845518,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "quadratic": {
+   "loo_rmse": 0.06301184697477484,
+   "loo_mae": 0.05173017552539766,
+   "pi90_halfwidth": 0.0937903314393127,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "logistic": {
+   "loo_rmse": 0.04680117906405627,
+   "loo_mae": 0.040015918420998255,
+   "pi90_halfwidth": 0.06668416879231626,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "power": {
+   "loo_rmse": 0.06375623530917679,
+   "loo_mae": 0.04886379051230901,
+   "pi90_halfwidth": 0.09340899357236965,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  }
+ },
+ "win15-fill darthvader_perchan fill :: segment": {
+  "linear": {
+   "loo_rmse": 0.0038963934135902607,
+   "loo_mae": 0.0028221467504819984,
+   "pi90_halfwidth": 0.006410949879242955,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "quadratic": {
+   "loo_rmse": 0.004684152554364062,
+   "loo_mae": 0.0037519428552030463,
+   "pi90_halfwidth": 0.007579721403665141,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "logistic": {
+   "loo_rmse": 0.024300717623144123,
+   "loo_mae": 0.01955940936977263,
+   "pi90_halfwidth": 0.03626338386150879,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "power": {
+   "loo_rmse": 0.0038604331974123876,
+   "loo_mae": 0.003344432523344191,
+   "pi90_halfwidth": 0.0056412703461498626,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  }
+ },
+ "win15-fill darthvader_perchan fill :: album-5": {
+  "linear": {
+   "loo_rmse": 0.09479482203188618,
+   "loo_mae": 0.07684666801573443,
+   "pi90_halfwidth": 0.14136059976487114,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "quadratic": {
+   "loo_rmse": 0.06790332164998271,
+   "loo_mae": 0.054920953052233636,
+   "pi90_halfwidth": 0.10096813349177575,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "logistic": {
+   "loo_rmse": 0.04689152273780254,
+   "loo_mae": 0.04018272019239675,
+   "pi90_halfwidth": 0.06676041927494286,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "power": {
+   "loo_rmse": 0.06671589750433701,
+   "loo_mae": 0.05137769897089236,
+   "pi90_halfwidth": 0.09888679291666586,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  }
+ },
+ "win15-fill fix32 framed :: segment": {
+  "linear": {
+   "loo_rmse": 0.0062916879480605275,
+   "loo_mae": 0.0054348431510348365,
+   "pi90_halfwidth": 0.008492830817145136,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "quadratic": {
+   "loo_rmse": 0.005588260671709336,
+   "loo_mae": 0.004788270582348948,
+   "pi90_halfwidth": 0.008010090664177405,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "logistic": {
+   "loo_rmse": 0.012853712772313326,
+   "loo_mae": 0.010629584865750477,
+   "pi90_halfwidth": 0.018481295938708564,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "power": {
+   "loo_rmse": 0.004711595872816616,
+   "loo_mae": 0.004375304115053917,
+   "pi90_halfwidth": 0.00639674836027615,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  }
+ },
+ "win15-fill fix32 framed :: album-5": {
+  "linear": {
+   "loo_rmse": 0.040831095853559395,
+   "loo_mae": 0.028065160522685834,
+   "pi90_halfwidth": 0.06960524187011546,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "quadratic": {
+   "loo_rmse": 0.06071656548881181,
+   "loo_mae": 0.05286170492492729,
+   "pi90_halfwidth": 0.08327948731928292,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "logistic": {
+   "loo_rmse": 0.04301300325228031,
+   "loo_mae": 0.028958976406114483,
+   "pi90_halfwidth": 0.07362430077714566,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "power": {
+   "loo_rmse": 0.035545450541137606,
+   "loo_mae": 0.028112421457609466,
+   "pi90_halfwidth": 0.05602506499257037,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  }
+ },
+ "win15-fill fix32 fill :: segment": {
+  "linear": {
+   "loo_rmse": 0.006864668979544271,
+   "loo_mae": 0.005823670059474262,
+   "pi90_halfwidth": 0.009551886681703536,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "quadratic": {
+   "loo_rmse": 0.005796568681203671,
+   "loo_mae": 0.004938631604461878,
+   "pi90_halfwidth": 0.008518358630590972,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "logistic": {
+   "loo_rmse": 0.014152160065691134,
+   "loo_mae": 0.011431785322351026,
+   "pi90_halfwidth": 0.020321709329879756,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "power": {
+   "loo_rmse": 0.005097144302414207,
+   "loo_mae": 0.004666567133980466,
+   "pi90_halfwidth": 0.007228883249724816,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  }
+ },
+ "win15-fill fix32 fill :: album-5": {
+  "linear": {
+   "loo_rmse": 0.041008838314950107,
+   "loo_mae": 0.028175230947123247,
+   "pi90_halfwidth": 0.06991573171535082,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "quadratic": {
+   "loo_rmse": 0.06177353505047443,
+   "loo_mae": 0.05320585225807354,
+   "pi90_halfwidth": 0.08604507575888959,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "logistic": {
+   "loo_rmse": 0.04327392072320525,
+   "loo_mae": 0.029287219575497164,
+   "pi90_halfwidth": 0.07367157041450306,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "power": {
+   "loo_rmse": 0.03525441203123564,
+   "loo_mae": 0.027334490420371487,
+   "pi90_halfwidth": 0.05612181871355926,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  }
+ },
+ "win15-fill fix32_perchan framed :: segment": {
+  "linear": {
+   "loo_rmse": 0.011677576594811081,
+   "loo_mae": 0.009752997890994838,
+   "pi90_halfwidth": 0.015959076438677167,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "quadratic": {
+   "loo_rmse": 0.02289372264560791,
+   "loo_mae": 0.016694723626103507,
+   "pi90_halfwidth": 0.032947132126580236,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "logistic": {
+   "loo_rmse": 0.015206698987033232,
+   "loo_mae": 0.013750122569253084,
+   "pi90_halfwidth": 0.021692149301949237,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "power": {
+   "loo_rmse": 0.013813718982218351,
+   "loo_mae": 0.011005870356276315,
+   "pi90_halfwidth": 0.020148585481607695,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  }
+ },
+ "win15-fill fix32_perchan framed :: album-5": {
+  "linear": {
+   "loo_rmse": 0.07225379040442108,
+   "loo_mae": 0.06667817712528806,
+   "pi90_halfwidth": 0.08877652035205791,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "quadratic": {
+   "loo_rmse": 0.07716371763015152,
+   "loo_mae": 0.05799600255100209,
+   "pi90_halfwidth": 0.11445433651152714,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "logistic": {
+   "loo_rmse": 0.056315250607473416,
+   "loo_mae": 0.051952641830501724,
+   "pi90_halfwidth": 0.07651369959778725,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "power": {
+   "loo_rmse": 0.0484919586902884,
+   "loo_mae": 0.04695534965796764,
+   "pi90_halfwidth": 0.058323415304814163,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  }
+ },
+ "win15-fill fix32_perchan fill :: segment": {
+  "linear": {
+   "loo_rmse": 0.010636240675491694,
+   "loo_mae": 0.008917822929535931,
+   "pi90_halfwidth": 0.014844600683500908,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "quadratic": {
+   "loo_rmse": 0.022554481614336565,
+   "loo_mae": 0.016284473733788534,
+   "pi90_halfwidth": 0.032611074134815454,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "logistic": {
+   "loo_rmse": 0.01615906775976618,
+   "loo_mae": 0.014524697936968053,
+   "pi90_halfwidth": 0.021762269614077734,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "power": {
+   "loo_rmse": 0.012541183029396462,
+   "loo_mae": 0.010168302193530173,
+   "pi90_halfwidth": 0.018506776874575748,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  }
+ },
+ "win15-fill fix32_perchan fill :: album-5": {
+  "linear": {
+   "loo_rmse": 0.07520550169140397,
+   "loo_mae": 0.06838580404834971,
+   "pi90_halfwidth": 0.09497737312084031,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "quadratic": {
+   "loo_rmse": 0.08333068218981973,
+   "loo_mae": 0.06172073897778765,
+   "pi90_halfwidth": 0.12316978959965491,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "logistic": {
+   "loo_rmse": 0.0567567290262584,
+   "loo_mae": 0.052593110321004055,
+   "pi90_halfwidth": 0.07666283678285074,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "power": {
+   "loo_rmse": 0.049812826059477726,
+   "loo_mae": 0.047971601170029375,
+   "pi90_halfwidth": 0.058884197682702255,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  }
+ },
+ "win15-fill lukeskywalker1 framed :: segment": {
+  "linear": {
+   "loo_rmse": 0.033031545852527475,
+   "loo_mae": 0.024040226070534798,
+   "pi90_halfwidth": 0.05390693788978618,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "quadratic": {
+   "loo_rmse": 0.03681098443617404,
+   "loo_mae": 0.027555443054524693,
+   "pi90_halfwidth": 0.05589102544093416,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "logistic": {
+   "loo_rmse": 0.026965175614451296,
+   "loo_mae": 0.02108336139073406,
+   "pi90_halfwidth": 0.04257123260944079,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "power": {
+   "loo_rmse": 0.03682063497848941,
+   "loo_mae": 0.030196157848922434,
+   "pi90_halfwidth": 0.05501802007476364,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  }
+ },
+ "win15-fill lukeskywalker1 framed :: album-5": {
+  "linear": {
+   "loo_rmse": 0.048857288483944133,
+   "loo_mae": 0.042037028110714546,
+   "pi90_halfwidth": 0.07109120443067968,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "quadratic": {
+   "loo_rmse": 0.079233862526333,
+   "loo_mae": 0.06348299964552007,
+   "pi90_halfwidth": 0.12145724733844399,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "logistic": {
+   "loo_rmse": 0.06019859498409115,
+   "loo_mae": 0.04540205695645091,
+   "pi90_halfwidth": 0.09078934880569256,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "power": {
+   "loo_rmse": 0.05440181859951738,
+   "loo_mae": 0.04605788698609157,
+   "pi90_halfwidth": 0.07963870143465668,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  }
+ },
+ "win15-fill lukeskywalker1 fill :: segment": {
+  "linear": {
+   "loo_rmse": 0.031831530930136374,
+   "loo_mae": 0.02314418587439886,
+   "pi90_halfwidth": 0.051719590743463995,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "quadratic": {
+   "loo_rmse": 0.03569890295604365,
+   "loo_mae": 0.026599280430158283,
+   "pi90_halfwidth": 0.053811215122904266,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "logistic": {
+   "loo_rmse": 0.024704159561943606,
+   "loo_mae": 0.01948500162841532,
+   "pi90_halfwidth": 0.03858008076970326,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "power": {
+   "loo_rmse": 0.035062956703323565,
+   "loo_mae": 0.02859292859414464,
+   "pi90_halfwidth": 0.05277271316013732,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  }
+ },
+ "win15-fill lukeskywalker1 fill :: album-5": {
+  "linear": {
+   "loo_rmse": 0.04500271480700851,
+   "loo_mae": 0.0392721416265551,
+   "pi90_halfwidth": 0.06239846018242373,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "quadratic": {
+   "loo_rmse": 0.07658186226427312,
+   "loo_mae": 0.06162752414495959,
+   "pi90_halfwidth": 0.11784844891909835,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "logistic": {
+   "loo_rmse": 0.05823115828083168,
+   "loo_mae": 0.0438934999219445,
+   "pi90_halfwidth": 0.0898319469179239,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "power": {
+   "loo_rmse": 0.0508333172346001,
+   "loo_mae": 0.0435137697770114,
+   "pi90_halfwidth": 0.07182856600010051,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  }
+ },
+ "win15-fill sith_perchan framed :: segment": {
+  "linear": {
+   "loo_rmse": 0.05555411153727091,
+   "loo_mae": 0.04422528500399869,
+   "pi90_halfwidth": 0.08319184413289932,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "quadratic": {
+   "loo_rmse": 0.03939623828218173,
+   "loo_mae": 0.03292208948462571,
+   "pi90_halfwidth": 0.05751638101106285,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "logistic": {
+   "loo_rmse": 0.0646682393180864,
+   "loo_mae": 0.05135439934684096,
+   "pi90_halfwidth": 0.09484244031766903,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "power": {
+   "loo_rmse": 0.053266432322918604,
+   "loo_mae": 0.04158625529629911,
+   "pi90_halfwidth": 0.07963616716578181,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  }
+ },
+ "win15-fill sith_perchan framed :: album-5": {
+  "linear": {
+   "loo_rmse": 0.06804931908415532,
+   "loo_mae": 0.05820090117587591,
+   "pi90_halfwidth": 0.09499413118296834,
+   "pi90_coverage_loo": 0.8,
+   "n": 5
+  },
+  "quadratic": {
+   "loo_rmse": 0.07058567380670625,
+   "loo_mae": 0.05986161483951162,
+   "pi90_halfwidth": 0.10093172646183443,
+   "pi90_coverage_loo": 0.8,
+   "n": 5
+  },
+  "logistic": {
+   "loo_rmse": 0.04032105879375771,
+   "loo_mae": 0.03386146430921697,
+   "pi90_halfwidth": 0.05634538860096618,
+   "pi90_coverage_loo": 0.8,
+   "n": 5
+  },
+  "power": {
+   "loo_rmse": 0.07404733441644454,
+   "loo_mae": 0.06007405554690988,
+   "pi90_halfwidth": 0.10784482413948329,
+   "pi90_coverage_loo": 0.8,
+   "n": 5
+  }
+ },
+ "win15-fill sith_perchan fill :: segment": {
+  "linear": {
+   "loo_rmse": 0.04875488791855791,
+   "loo_mae": 0.03908048884961152,
+   "pi90_halfwidth": 0.07464875486825401,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "quadratic": {
+   "loo_rmse": 0.04220709749644406,
+   "loo_mae": 0.03725203437203995,
+   "pi90_halfwidth": 0.06001473440166244,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "logistic": {
+   "loo_rmse": 0.05398854442336456,
+   "loo_mae": 0.044632884569177377,
+   "pi90_halfwidth": 0.08057712982373327,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "power": {
+   "loo_rmse": 0.04704276058887698,
+   "loo_mae": 0.0368655056299968,
+   "pi90_halfwidth": 0.07150264738814982,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  }
+ },
+ "win15-fill sith_perchan fill :: album-5": {
+  "linear": {
+   "loo_rmse": 0.07769180788533821,
+   "loo_mae": 0.06398016190919242,
+   "pi90_halfwidth": 0.11047136777678156,
+   "pi90_coverage_loo": 0.8,
+   "n": 5
+  },
+  "quadratic": {
+   "loo_rmse": 0.07714945597958739,
+   "loo_mae": 0.06384792026491704,
+   "pi90_halfwidth": 0.11279807789348535,
+   "pi90_coverage_loo": 0.8,
+   "n": 5
+  },
+  "logistic": {
+   "loo_rmse": 0.042285217274650934,
+   "loo_mae": 0.036459565614016864,
+   "pi90_halfwidth": 0.056743556388629844,
+   "pi90_coverage_loo": 0.8,
+   "n": 5
+  },
+  "power": {
+   "loo_rmse": 0.08433069972699953,
+   "loo_mae": 0.06737259250951444,
+   "pi90_halfwidth": 0.1231819504335666,
+   "pi90_coverage_loo": 0.8,
+   "n": 5
+  }
+ },
+ "filter-order width8 :: segment": {
+  "linear": {
+   "loo_rmse": 0.01024070063697682,
+   "loo_mae": 0.008521236927095962,
+   "pi90_halfwidth": 0.014434210526315772,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "quadratic": {
+   "loo_rmse": 0.01930585220319709,
+   "loo_mae": 0.015342164347765383,
+   "pi90_halfwidth": 0.030551515151515163,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "logistic": {
+   "loo_rmse": 0.015075224752486776,
+   "loo_mae": 0.013233296886378828,
+   "pi90_halfwidth": 0.022445245148678905,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "power": {
+   "loo_rmse": 0.010647957745751644,
+   "loo_mae": 0.008670542199897472,
+   "pi90_halfwidth": 0.01522631905602434,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  }
+ },
+ "filter-order width8 :: album-5": {
+  "linear": {
+   "loo_rmse": 0.05911119571467069,
+   "loo_mae": 0.047911892469807704,
+   "pi90_halfwidth": 0.08960540540540524,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "quadratic": {
+   "loo_rmse": 0.039735963062205316,
+   "loo_mae": 0.03672595384988048,
+   "pi90_halfwidth": 0.05234925373134286,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "logistic": {
+   "loo_rmse": 0.059570745867756555,
+   "loo_mae": 0.04842805094478344,
+   "pi90_halfwidth": 0.09032480279233435,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  },
+  "power": {
+   "loo_rmse": 0.07330040180973996,
+   "loo_mae": 0.05924851019087657,
+   "pi90_halfwidth": 0.11543801264052422,
+   "pi90_coverage_loo": 0.8333333333333334,
+   "n": 6
+  }
+ },
+ "filter-order width12 :: segment": {
+  "linear": {
+   "loo_rmse": 0.03566833252569645,
+   "loo_mae": 0.031161654135338307,
+   "pi90_halfwidth": 0.045733834586466085,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  },
+  "quadratic": {
+   "loo_rmse": 0.2213808483134878,
+   "loo_mae": 0.18419999999999906,
+   "pi90_halfwidth": 0.3069999999999987,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  },
+  "logistic": {
+   "loo_rmse": 0.04455906212166075,
+   "loo_mae": 0.03726824090073466,
+   "pi90_halfwidth": 0.06160242983504516,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  },
+  "power": {
+   "loo_rmse": 0.0804250231981685,
+   "loo_mae": 0.058853504317875976,
+   "pi90_halfwidth": 0.11909423509761484,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  }
+ },
+ "filter-order width12 :: album-5": {
+  "linear": {
+   "loo_rmse": 0.1592602889803598,
+   "loo_mae": 0.14422180451127803,
+   "pi90_halfwidth": 0.21389999999999992,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  },
+  "quadratic": {
+   "loo_rmse": 0.07860101780511328,
+   "loo_mae": 0.06539999999999868,
+   "pi90_halfwidth": 0.10899999999999824,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  },
+  "logistic": {
+   "loo_rmse": 0.045769337310800455,
+   "loo_mae": 0.03814504768187171,
+   "pi90_halfwidth": 0.06486086039331915,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  },
+  "power": {
+   "loo_rmse": 0.06360743728982705,
+   "loo_mae": 0.05041504752524606,
+   "pi90_halfwidth": 0.09434216540044811,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  }
+ },
+ "filter-order fft8 :: segment": {
+  "linear": {
+   "loo_rmse": 0.017489193299497958,
+   "loo_mae": 0.016388812392426864,
+   "pi90_halfwidth": 0.023720481927710747,
+   "pi90_coverage_loo": 0.8,
+   "n": 5
+  },
+  "quadratic": {
+   "loo_rmse": 0.1032722621896699,
+   "loo_mae": 0.0660753674461907,
+   "pi90_halfwidth": 0.15107237569060744,
+   "pi90_coverage_loo": 0.8,
+   "n": 5
+  },
+  "logistic": {
+   "loo_rmse": 0.017212607637188827,
+   "loo_mae": 0.016234416175794287,
+   "pi90_halfwidth": 0.02300610088884141,
+   "pi90_coverage_loo": 0.8,
+   "n": 5
+  },
+  "power": {
+   "loo_rmse": 0.016393477361047216,
+   "loo_mae": 0.015249965212113682,
+   "pi90_halfwidth": 0.0226021215734755,
+   "pi90_coverage_loo": 0.8,
+   "n": 5
+  }
+ },
+ "filter-order fft8 :: album-5": {
+  "linear": {
+   "loo_rmse": 0.06594903721453316,
+   "loo_mae": 0.058279557085484754,
+   "pi90_halfwidth": 0.0924371428571428,
+   "pi90_coverage_loo": 0.8,
+   "n": 5
+  },
+  "quadratic": {
+   "loo_rmse": 0.25893666339002575,
+   "loo_mae": 0.16647133023810426,
+   "pi90_halfwidth": 0.3830349723756913,
+   "pi90_coverage_loo": 0.8,
+   "n": 5
+  },
+  "logistic": {
+   "loo_rmse": 0.06676799557426248,
+   "loo_mae": 0.05884872331117845,
+   "pi90_halfwidth": 0.09399623778931043,
+   "pi90_coverage_loo": 0.8,
+   "n": 5
+  },
+  "power": {
+   "loo_rmse": 0.07986550408684563,
+   "loo_mae": 0.06772352983006738,
+   "pi90_halfwidth": 0.11583825538991173,
+   "pi90_coverage_loo": 0.8,
+   "n": 5
+  }
+ },
+ "filter-order fft12 :: segment": {
+  "linear": {
+   "loo_rmse": 0.018837306324144043,
+   "loo_mae": 0.0167964743589743,
+   "pi90_halfwidth": 0.025374999999999936,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  },
+  "quadratic": {
+   "loo_rmse": 0.10691106644530307,
+   "loo_mae": 0.08084374999999933,
+   "pi90_halfwidth": 0.1591999999999985,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  },
+  "logistic": {
+   "loo_rmse": 0.028684410054751648,
+   "loo_mae": 0.023726125614923876,
+   "pi90_halfwidth": 0.041983210810021036,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  },
+  "power": {
+   "loo_rmse": 0.028227184333853374,
+   "loo_mae": 0.024079578825160097,
+   "pi90_halfwidth": 0.04017645603604524,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  }
+ },
+ "filter-order fft12 :: album-5": {
+  "linear": {
+   "loo_rmse": 0.2586473624397858,
+   "loo_mae": 0.23447275641025653,
+   "pi90_halfwidth": 0.3482833333333336,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  },
+  "quadratic": {
+   "loo_rmse": 0.47975669515404856,
+   "loo_mae": 0.36278124999999756,
+   "pi90_halfwidth": 0.7143999999999935,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  },
+  "logistic": {
+   "loo_rmse": 0.24479263715045438,
+   "loo_mae": 0.22421724587710629,
+   "pi90_halfwidth": 0.3232749164663004,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  },
+  "power": {
+   "loo_rmse": 0.2602484700566345,
+   "loo_mae": 0.23700684071726055,
+   "pi90_halfwidth": 0.3453447788640862,
+   "pi90_coverage_loo": 0.75,
+   "n": 4
+  }
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "dynamics segment linear-features": {
+  "n": 31,
+  "cv_rmse": 0.031678433483121805,
+  "cv_mae": 0.026208161370476404,
+  "pi90_halfwidth": 0.04804448692792766,
+  "y_sd": 0.029825040066072946
+ },
+ "dynamics album-5 linear-features": {
+  "n": 31,
+  "cv_rmse": 0.12999212196634718,
+  "cv_mae": 0.11025087480264191,
+  "pi90_halfwidth": 0.18626861987083307,
+  "y_sd": 0.11297944786534574
+ },
+ "dynamics segment quadratic-features": {
+  "n": 31,
+  "cv_rmse": 0.029841851974432353,
+  "cv_mae": 0.025053080871381715,
+  "pi90_halfwidth": 0.04773015308023635,
+  "y_sd": 0.029825040066072946
+ },
+ "dynamics album-5 quadratic-features": {
+  "n": 31,
+  "cv_rmse": 0.12472427631274338,
+  "cv_mae": 0.10689650596619212,
+  "pi90_halfwidth": 0.17838776790656188,
+  "y_sd": 0.11297944786534574
+ },
+ "dynamics class LOO": {
+  "n": 31,
+  "exact_accuracy": 0.22580645161290322,
+  "within_one_class": 0.7741935483870968
+ },
+ "multiband segment linear-features": {
+  "n": 55,
+  "cv_rmse": 0.036977735325459116,
+  "cv_mae": 0.028630886126309294,
+  "pi90_halfwidth": 0.05498006161584048,
+  "y_sd": 0.05183399844672656
+ },
+ "multiband album-5 linear-features": {
+  "n": 55,
+  "cv_rmse": 0.10867018036474611,
+  "cv_mae": 0.08531542187497,
+  "pi90_halfwidth": 0.16509228190249092,
+  "y_sd": 0.14552344612433016
+ },
+ "multiband segment quadratic-features": {
+  "n": 55,
+  "cv_rmse": 0.03682096770134147,
+  "cv_mae": 0.02808962737455909,
+  "pi90_halfwidth": 0.05245289549063843,
+  "y_sd": 0.05183399844672656
+ },
+ "multiband album-5 quadratic-features": {
+  "n": 55,
+  "cv_rmse": 0.1088103378141528,
+  "cv_mae": 0.08503858958316494,
+  "pi90_halfwidth": 0.16996368380164795,
+  "y_sd": 0.14552344612433016
+ },
+ "multiband class LOO": {
+  "n": 55,
+  "exact_accuracy": 0.509090909090909,
+  "within_one_class": 0.7818181818181819
+ }
+}

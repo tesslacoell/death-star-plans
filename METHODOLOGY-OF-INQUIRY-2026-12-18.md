@@ -517,6 +517,15 @@ could have misled, during the inquiry:
 12. **Bounds travel with headlines.** Any summary number carries
     its adversary scope, corpus size, and failure counts, or it
     does not ship.
+13. **Equations screen, measurements certify.** Within-scheme
+    AUC-vs-framed-rate curves are smooth, near-parabolic, and
+    predict segment/album AUC locally (LOO RMSE ≈0.003/0.022 at
+    win15); across randomized profiles, album prediction
+    intervals (≈±0.17) exceed a stealth class and exact-class
+    prediction is ≤51%. Fitted shapes are reproducible;
+    coefficients are adversary- and corpus-scoped, and no
+    equation substitutes for measuring album AUC per config
+    (`PARABOLIC-EQUATIONS-2026-12-18.md`).
 
 ## 10. Bounds and unmeasured cells
 
