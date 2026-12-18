@@ -803,33 +803,6 @@ Bias-corrected prospective sigma ~0.014 segment / ~0.082 album.
 Coefficient shift with album above segment in 11/11 cells remains
 inside bag-gain/square-root-law shape bounds.
 
-#### Future work: minimum-deflection sender (untested)
-
-**Hypothesis only -- not implemented, not measured.** A future
-minimum-deflection sender would assign per-frame/bin statistical
-distortion costs `rho_i` and route payload with syndrome-trellis or
-polar codes to minimize total deflection, rather than optimizing
-psychoacoustic masking alone. Low cost would go to spectrally flat,
-phase-chaotic, dense transient material; high cost to predictable
-tonal/smooth frames; near-infinite cost to silence, decay tails, and
-sparse passages. Stereo costs would be coupled, with terms for
-time-domain residual/Markov statistics, mel-cepstral derivatives,
-phase/sub-band correlation, and spectrogram texture. Allocation would
-use a bag horizon long enough to wait for high-entropy material but
-capped so payload does not cluster into a local anomaly.
-
-This is plausible against measured data -- framed rate drove AUC,
-dilution helped, album aggregation bound stealth, per-file
-coefficients varied, sparse carriers were frame-starved, per-channel
-fills leaked more, and excess chaff hurt -- but it is bounded by
-unmeasured MFCC/CNN adversaries, unmeasured ABX, possible
-detector-cost overfitting, and possible max-segment clustering.
-Success would mean lower coefficient/alpha and higher
-capacity-at-class at the same framed bits/min on held-out carriers,
-not a repeal of square-root-law shape. Detail:
-`METHODOLOGY-OF-INQUIRY-2026-12-18.md` section 10.1 and
-`PARABOLIC-EQUATIONS-2026-12-18.md`.
-
 #### Randomized interaction sweep
 
 120 randomized configurations (48 dynamics, 72 multiband); 98 usable for
