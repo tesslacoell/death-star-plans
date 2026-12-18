@@ -18,13 +18,15 @@ No claim is stated more strongly than the measurement behind it.
 ## 1. Origin and question
 
 The idea dates to about Y2K: a conversation with Ted Tso outside
-the VA Linux/Andover.net offices in Acton, in which Tess LaCoell
-ran the idea past him and he agreed it was feasible. It was not
-revisited until roughly 2025, and was built and measured over
-2026-12-14 to 2026-12-17.
+the VA Linux/Andover.net offices in Acton about winnow-and-chaff
+in music files, in which Tess LaCoell ran the idea past him and he
+agreed it was feasible. The Bandcamp framing was a joke from last
+year (2025), not the origin of the idea. The system was built and
+measured over 2026-12-14 to 2026-12-17.
 
-The question, as posed in the README title: *could we transmit the
-plans to the Death Star over Bandcamp?* In research terms: can a
+The question, as posed in the README title — the 2025 Bandcamp
+joke: *could we transmit the plans to the Death Star over
+Bandcamp?* In research terms: can a
 message be carried in the **dynamics and stereo image** of music —
 statistics a mastering engineer already manipulates, at roughly the
 100 ms timescale where manipulation is indistinguishable from

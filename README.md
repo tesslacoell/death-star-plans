@@ -22,6 +22,10 @@ Selection of which windows carry message bits is keyed (HMAC-SHA256,
 key transmitted out of band). The remaining windows carry chaff, in
 the spirit of Rivest's winnow-and-chaff.
 
+The winnow-and-chaff-in-music-files idea dates to about Y2K, from a
+conversation with Ted Tso; the Bandcamp title above is a joke from
+2025, not the origin of the idea.
+
 An analyst can detect that *something* is embedded. Without the key,
 the crossings are just noise. **Detection is not decoding.**
 
