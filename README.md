@@ -762,6 +762,15 @@ equations, certify by measurement. Full equations, coefficients,
 R²/residuals, cross-validation and prediction intervals:
 `PARABOLIC-EQUATIONS-2026-12-18.md`, graph
 `graphs/parabolic-fits.png`.
+Per-file tolerance: excess segment AUC grows as ~sqrt(framed rate)
+per file too (beta 0.48-0.68), but a new file lands in a band, not
+on the curve: LOCO RMSE 0.059-0.074, PI90 +/-0.10-0.12, residual
+SD sigma(x)=sqrt(0.021^2+(0.0032*sqrt(x))^2) calibrating at
+68.0%/95.9% within 1/2 SD. Duration is the consistent residual
+driver; carrier-feature alpha prediction mostly fails out-of-sample.
+Graphs: `graphs/percarrier-curves.png`,
+`graphs/percarrier-pred-vs-meas.png`,
+`graphs/percarrier-residual-sd.png`.
 
 #### Randomized interaction sweep
 

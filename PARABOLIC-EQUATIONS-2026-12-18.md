@@ -142,6 +142,42 @@ Group holdout (framed-rate equations):
 - **Bands/order:** essentially no univariate law (bands segment R²≤0.042, order R²≤0.028 randomized; filter-order series n=4–6, album swings are resampling noise). Bands buy slots, order buys function; neither buys predictable stealth.
 - **Reproducibility limits:** single draws per randomized config; album-5 from 5-of-6/18-track resampling is intrinsically noisy; worst-classifier folding biases AUC upward near chance; equations inherit carrier set, adversary suite, and geometry. Coefficients will move with a stronger adversary (CNN unmeasured) — the *shape* (sublinear framed-rate rise, album-first break, chaff interior optimum, window saturation) is the reproducible part, not the third decimal.
 
+
+## Per-file dynamics tolerance (hierarchical, 2026-12-18)
+
+Question: exactly what is the relationship once each file's own dynamics differ — i.e. per-carrier coefficients and the tolerance for a *new* file?
+
+Method: per-track worst-classifier folded segment AUC (18 carriers; win15 fill 6 schemes × 6 payloads, plus sith payload-fill windows 7.5–35 ms). Whole-track per-file AUC is degenerate (single pair: 0/0.5/1) and excluded. Model per scheme: `log(AUC-0.5+0.005) = alpha_i + beta_i*log(framed_bits_per_min/x0)`, i.e. `AUC_i(x) = 0.5 - 0.005 + exp(alpha_i)*(x/x0)^beta_i`, with per-carrier (alpha_i,beta_i), empirical partial pooling toward the population, leave-one-carrier-out (LOCO) prediction for a new file, known-carrier leave-one-level-out, and 1-point calibration. Carrier features measured from the clean files: crest factor, RMS/peak, 15 ms window peak-ratio distribution (SD/IQR/entropy/near-unity/sign balance), spectral centroid/bandwidth/rolloff/flatness/entropy, stereo width/correlation, side/mid log-ratio SD/IQR. Full data: `percarrier-results.json`, script `percarrier_hierarchical.py`, graphs `graphs/percarrier-curves.png`, `graphs/percarrier-pred-vs-meas.png`, `graphs/percarrier-residual-sd.png`.
+
+| Group | n | x0 framed/min | excess at x0 | beta mean±SD (per file) | alpha SD | LOCO RMSE | LOCO PI90 | known-file LOLO RMSE | 1-pt cal RMSE |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| win15-darthvader-seg30 | 106 | 238 | 0.090 | 0.49±0.35 | 0.34 | 0.066 | ±0.097 | 0.045 | 0.071 |
+| win15-fix32-seg30 | 106 | 238 | 0.095 | 0.48±0.25 | 0.34 | 0.059 | ±0.099 | 0.061 | 0.061 |
+| win15-lukeskywalker1-seg30 | 94 | 185 | 0.089 | 0.61±0.23 | 0.39 | 0.065 | ±0.107 | 0.055 | 0.069 |
+| win15-darthvader_perchan-seg30 | 106 | 476 | 0.132 | 0.64±0.20 | 0.33 | 0.074 | ±0.120 | 0.059 | 0.072 |
+| win15-fix32_perchan-seg30 | 106 | 476 | 0.133 | 0.64±0.23 | 0.26 | 0.069 | ±0.109 | 0.062 | 0.071 |
+| win15-sith_perchan-seg30 | 87 | 324 | 0.106 | 0.68±0.35 | 0.33 | 0.072 | ±0.121 | 0.087 | 0.079 |
+| sith-win7.5-seg30 | 72 | 135 | 0.062 | 0.41±0.42 | 0.41 | 0.045 | ±0.063 | 0.066 | 0.043 |
+| sith-win10-seg30 | 72 | 135 | 0.060 | 0.36±0.44 | 0.37 | 0.048 | ±0.071 | 0.079 | 0.052 |
+| sith-win15-seg30 | 54 | 166 | 0.081 | 0.48±0.53 | 0.33 | 0.059 | ±0.088 | — | 0.064 |
+| sith-win25-seg30 | 47 | 155 | 0.095 | 0.27±0.38 | 0.33 | 0.051 | ±0.080 | — | 0.055 |
+| sith-win35-seg30 | 35 | 131 | 0.091 | 0.69±0.00 | 0.00 | 0.042 | ±0.054 | — | 0.033 |
+
+**Exact relationship, with tolerance.** The population exponent is consistently beta ≈ 0.48–0.68 (single-lane dynamics ≈0.48–0.49, width ≈0.61, per-channel ≈0.64–0.68): excess segment AUC grows as roughly the square root of framed rate, per file as in aggregate. Per-file alpha SD ≈0.26–0.39 in log space means a new file's excess AUC at fixed framed rate varies by a factor of about exp(±0.33) ≈ ×/÷1.4 (1 SD) around the population curve before measurement noise. Beta SD 0.21–0.36 is mostly estimation noise from 6 coarse per-file points (partial-pooling tau_beta ≈0 for win15 groups); the data do not establish real per-file exponent differences at win15.
+
+**Why per-file tolerance is wide while aggregate equations are tight.** Per-file segment AUC is computed from ~4–9 segment pairs and then max-folded over 4 classifiers, so its sampling noise alone is SD ≈0.05–0.08. LOCO RMSE for a new file is therefore 0.059–0.074 (win15 schemes), PI90 ±0.10–0.12 — versus ±0.004 for the 18-carrier aggregate darthvader curve. The aggregate equation is exact about the *mean file*; no equation can make a single file's measured segment AUC that precise. Known-file leave-one-level-out improves RMSE only modestly (0.045–0.087), and 1-point calibration at the lowest payload does not beat the population equation (calibration point is itself noise-dominated).
+
+**Normalization.** Framed bits/min and fill are equivalent within a scheme (LOCO RMSE within 0.001); both beat raw payload bytes (worse by 0.006–0.015) because duration/capacity normalization is real. Null amplitude is comparable for width/per-channel (lukeskywalker 0.061 vs 0.065 framed; sith_perchan 0.067 vs 0.072) but worse for single-lane dynamics — null is a useful covariate, not the driver.
+
+**Residual SD map and calibration.** LOCO residual SD overall 0.061 AUC (n=885, bias +0.013 from log/folding; bias-correct before use). By payload: 18 B: 0.035, 36 B: 0.043, 72 B: 0.047, 144 B: 0.060, 216 B: 0.080, 288 B: 0.081, 432 B: 0.094, 576 B: 0.108. By scheme/window SD ranges 0.042 (sith win35) to 0.072 (per-channel win15). By carrier SD ranges 0.034 (midnightride-master) to 0.085 (neon-funeral-avolition), with carrier biases -0.014 to +0.061 — some files are systematically more detectable than the population curve at every payload.
+
+Hypothesized SD law `sigma(x)=sqrt(0.021^2+(0.0032*sqrt(x))^2)`, x=framed bits/min (sigma = 0.032 at 54, 0.060 at 308, 0.080 at 583, 0.111 at 1167 framed bits/min), calibrates well on held-out carriers: 68.0% within ±1 SD (expected 68.3%), 95.9% within ±2 SD (expected 95.4%), z SD 1.00. Residuals are right-skewed (z median -0.22, 95th percentile 1.85) from the folding floor at AUC 0.5. A constant global sigma is miscalibrated by payload (too wide at low payload, too narrow at high); the sqrt-rate SD law is the reproducible tolerance statement. Predicted-vs-measured scatter with ±1/2 SD bands: `graphs/percarrier-pred-vs-meas.png`.
+
+**Residual drivers.** Duration is the strongest alpha correlate (Spearman -0.60 darthvader, -0.69 fix32): longer files are stealthier at fixed framed rate, consistent with dilution over more segments and finer AUC granularity. Side/mid log-ratio spread correlates negatively with alpha for fix32 (-0.60 IQR) and crest factor for lukeskywalker (-0.60). But multivariate carrier-feature models do not predict a new file's alpha out-of-sample except fix32 (LOCO skill 0.42; darthvader/lukeskywalker/sith-win15 skill ≤0). With n=18 carriers and ~20 features, feature equations are hypothesis-generating only; duration is the one driver consistent across schemes.
+
+**Bottom line per file:** `AUC_new(x) ≈ 0.5 + a_scheme*(x/x0)^beta_scheme + 0.013 ± sigma(x)`, a≈0.09–0.13 excess at x0, beta≈0.5–0.68, sigma(x) as above — a tolerance band, not a point prediction. Certifying a specific file still requires measuring it; the equation tells you the band it should land in and flags files outside ±2 SD as genuinely different dynamics.
+
+
 ## Bottom line
 
 The math is reproducible as *shape + local equation*: within-scheme framed-rate curves predict segment AUC to ±0.01 and album to ±0.03–0.06. It is not reproducible as a universal profile predictor: across randomized parameters, album PI90 ≈ ±0.17 and exact-class accuracy ≤51%. Screen with equations, certify by measurement.
