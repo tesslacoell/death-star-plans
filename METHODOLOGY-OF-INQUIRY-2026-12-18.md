@@ -611,6 +611,110 @@ The honest list, as of 2026-12-18:
   handling is by candidate geometry and CRC failure, not
   correction.
 
+### 10.1 Extra-credit hypothesis: minimum-deflection sender (untested)
+
+**Status: hypothesis / future work only. Not implemented and not
+measured.** The current tool has keyed candidate selection, chaff,
+sign-preservation fixes, and (3,2) matrix syndrome embedding. It does
+not have per-frame statistical distortion costs, syndrome-trellis-code
+(STC) routing, polar-code routing, spectral-flatness/phase-chaos cost
+terms, or a phrase-level bag-horizon allocator. Nothing in this
+section is a result.
+
+The hypothesis is to formalize the observed dilution / bag-gain
+behavior as a minimum-deflection sender. Assign each frame, window,
+or frequency bin `i` a statistical distortion cost `rho_i`, then use
+STCs or polar codes to route a fixed framed payload while minimizing
+total cost `sum rho_i`, subject to decode geometry, key protection,
+capacity, and audibility constraints. The objective is not primarily
+psychoacoustic masking; it is minimizing Kullback-Leibler divergence /
+Fisher-information deflection in the feature spaces a steganalyzer
+inspects.
+
+Proposed cost structure:
+
+- **Low cost:** high spectral flatness, noise-like transients, dense
+  percussion, rapid phase decorrelation, and other high-entropy
+  regions whose clean statistics are hard to model tightly.
+- **High cost:** sustained tonal peaks and smooth predictable frames,
+  even when psychoacoustic masking would permit larger changes there.
+  Predictability, not loudness alone, is the statistical risk.
+- **Near-infinite cost:** digital silence, decay tails, sparse solo
+  passages, and other low-entropy regions where a small change can
+  dominate local statistics or disturb calibration baselines.
+- **Coupled stereo cost:** left/right or mid/side changes are costed
+  jointly so width and inter-channel phase relationships are not
+  disturbed independently.
+- **Feature-space terms:** time-domain residual / Markov transition
+  statistics, mel-cepstral envelope and derivatives, phase and
+  sub-band correlation, and local log-spectrogram texture variance.
+  A cost model that only matches waveform amplitude or masking
+  threshold is explicitly not the hypothesis.
+
+The allocation horizon is part of the hypothesis. A horizon that is
+too short forces payload into predictable frames; a phrase-level
+horizon (the proposal suggests roughly 2-8 seconds, untested here)
+could wait for dense/high-entropy material; a whole-track horizon
+could over-cluster changes into percussion or transients and create a
+local max-segment anomaly even while lowering global deflection.
+Per-frame density caps and calibration/dither terms would therefore
+need to be part of the design, not afterthoughts. This bag horizon is
+distinct from the measured 15 ms decision-window geometry.
+
+Why the measured data make the hypothesis plausible:
+
+- Framed payload rate, not slot capacity, was the stealth cost
+  driver; dilution across more decisions improved stealth at fixed
+  payload, and album aggregation was the binding adversary. That is
+  the behavior a deflection-minimizing allocator is meant to exploit.
+- Per-file coefficient variation was real (alpha SD about 0.26-0.39
+  log units), and duration was the consistent residual driver. A
+  useful cost model should explain part of that carrier-to-carrier
+  coefficient variance instead of treating every frame as equal.
+- Sparse carriers were frame-starved in pilot work, consistent with
+  silence/sparse regions having very high or infinite effective cost.
+- Per-channel embedding leaked more than single-lane embedding at
+  equal total payload, consistent with coupled stereo costs being
+  necessary rather than optional.
+- Chaff had an interior optimum and excess chaff degraded stealth,
+  consistent with total statistical deflection, not change count
+  alone, being the quantity to minimize.
+
+Why the measured data also bound the hypothesis:
+
+- Spectral flatness, phase chaos, MFCC/mel-cepstral deflection, and
+  spectrogram-CNN deflection were not measured covariates or
+  adversaries in this inquiry. The data-rich CNN adversary and blind
+  ABX remain unmeasured, so feature-space evasion cannot be claimed.
+- Detector-informed costs can overfit the known adversary suite.
+  Transfer and unknown-geometry cells were near chance for measured
+  schemes, but a cost model tuned to known features could create a
+  new signature for an unknown detector.
+- Clustering payload into transients could improve segment/album
+  averages while worsening max-segment or local-texture detection.
+  The full stealth vector, not a single AUC, would have to improve.
+- Infinite cost for silence/tails reduces usable capacity and may be
+  especially costly on sparse carriers; capacity-at-class, embed
+  fit, decode, and wrong-key behavior must be reported with AUC.
+- Psychoacoustics are secondary for statistical evasion, not
+  irrelevant: audibility ABX remains a separate gate, especially if
+  statistical costs concentrate changes in perceptually exposed
+  transients.
+
+Falsifiable predictions, if implemented later: at the same framed
+bits/min, carrier set, payload, and adversary suite, a
+minimum-deflection allocator should lower effective coefficient /
+Fisher-information-like alpha, shift segment and album AUC downward,
+and raise capacity-at-class relative to uniform keyed allocation and
+to a psychoacoustic-cost control. The exponent should remain near the
+square-root-law shape if the mechanism is unchanged; a claimed
+exponent change would require separate evidence. Residual SD should
+narrow only if the costs actually capture carrier dynamics; otherwise
+the prospective widened bands remain the honest tolerance. Failure on
+held-out carriers, max-segment, transfer/unknown-geometry, CNN/MFCC
+adversaries, decode/wrong-key, or ABX would falsify or bound the
+hypothesis even if known-suite segment AUC improved.
+
 ## 11. Reproducibility
 
 - **One tool, all knobs exposed.** `deathstar.py` consolidates the

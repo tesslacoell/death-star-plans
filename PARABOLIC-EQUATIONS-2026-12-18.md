@@ -276,3 +276,57 @@ variance, not exponent change: measured/predicted excess-AUC
 geomean 0.72 segment / 1.48 album, album above segment in 11/11
 cells -- inside bag-gain/square-root-law shape bounds, outside
 point-prediction bounds. Detail: PROSPECTIVE-VALIDATION-2026-12-18.md.
+
+## Extra-credit hypothesis: minimum-deflection costs (untested)
+
+**Status: untested future work; no implementation or measurement is
+claimed.** This section states how the hypothesis would enter the
+equations above if it were built and measured later.
+
+In deflection form, the literature model used in this report is
+`d^2 ~ I * m^2 / n`, where `m` is total payload, `n` is the number of
+available decisions/covers, and `I` is an effective Fisher-information
+rate. The measured dynamics exponent beta ~= 0.48-0.49 and the
+album-first break are consistent with that shape. A
+minimum-deflection sender would try to reduce `I_eff`, not repeal the
+square-root shape: assign per-frame/bin costs `rho_i`, route payload
+with STCs or polar codes to minimize `sum rho_i`, give low cost to
+spectrally flat / phase-chaotic / dense transient material, high cost
+to predictable tonal or smooth frames, and near-infinite cost to
+silence, decay tails, and sparse passages. Stereo costs would be
+coupled across channels/mid-side, and cost terms would target
+time-domain residual/Markov statistics, mel-cepstral envelope
+derivatives, phase/sub-band correlation, and local spectrogram
+texture variance.
+
+Translated into this report's empirical equation, success would look
+like a smaller coefficient/alpha at the same framed rate `x`, a
+downward shift of segment and album curves, and higher
+capacity-at-class, with beta remaining near 1/2 unless new data show
+otherwise. It would not by itself justify narrower prospective SD
+bands. Those bands failed transfer once already: segment coverage was
+5/12 within +/-1 SD and album 2/11, with album widening k ~= 4 needed
+post-hoc. A cost model earns narrower bands only by predicting
+held-out carriers prospectively, with locked costs and locked
+equations before measurement.
+
+Measured support is indirect: framed rate drove AUC, dilution helped,
+album aggregation bound stealth, per-file alpha varied by about
+x/div 1.4 at 1 SD, duration drove residuals, sparse carriers were
+frame-starved, per-channel fills leaked more at equal total payload,
+and excess chaff degraded stealth. Measured bounds are equally
+direct: spectral flatness/phase chaos were not fitted covariates;
+MFCC and data-rich CNN adversaries are unmeasured; ABX is unmeasured;
+clustering into transients could worsen max-segment/local detection;
+and detector-informed costs can overfit the known suite. The existing
+(3,2) matrix syndrome embedding is not STC routing and should not be
+described as such.
+
+A decisive test would lock the cost function, compare uniform keyed
+allocation, psychoacoustic-cost allocation, and minimum-deflection
+allocation at identical framed bits/min on fitting and held-out
+carriers, then report decode/wrong-key, embed fit, null, full stealth
+vector (segment/whole/max-segment/album/transfer/unknown-geometry),
+MFCC/CNN adversaries if available, ABX, capacity-at-class, and
+prospective SD coverage. Until then, equations screen, measurements
+certify, and this remains a hypothesis.
